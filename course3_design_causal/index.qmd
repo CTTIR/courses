@@ -1,5 +1,5 @@
 ---
-title: "Course 3 — Study Design, Longitudinal Data & Causal Inference"
+title: "Course 3"
 toc: true
 ---
 

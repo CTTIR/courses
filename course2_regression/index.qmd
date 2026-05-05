@@ -1,5 +1,5 @@
 ---
-title: "Course 2 — Regression, ANOVA & Model Diagnostics"
+title: "Course 2"
 toc: true
 ---
 
