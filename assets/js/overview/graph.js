@@ -16,15 +16,23 @@ export function createGraph({ container, graph, controller, root, topicById }) {
   const idToIndex = new Map();
   graph.nodes.forEach((n, i) => idToIndex.set(n.id, i));
 
-  const visNodes = graph.nodes.map((n, i) => ({
-    id: i,
-    label: n.title.length > 28 ? n.title.slice(0, 26) + "…" : n.title,
-    title: `${n.title}\n${topicById.get(n.topic)?.label ?? n.topic}\n${(n.tags || []).slice(0, 6).join(", ")}`,
-    color: topicById.get(n.topic)?.color || "#888",
-    group: n.topic,
-    nodeRef: n,
-    url: root + n.url,
-  }));
+  const visNodes = graph.nodes.map((n, i) => {
+    const hex = topicById.get(n.topic)?.color || "#888";
+    return {
+      id: i,
+      label: n.title.length > 28 ? n.title.slice(0, 26) + "…" : n.title,
+      title: `${n.title}\n${topicById.get(n.topic)?.label ?? n.topic}\n${(n.tags || []).slice(0, 6).join(", ")}`,
+      // Pin background and border to the same hex used by the topic
+      // chip swatches so the legend and the network read identically.
+      // vis-network's string-color shortcut otherwise derives a
+      // slightly darker border, making the rendered dot drift from
+      // the swatch colour.
+      color: { background: hex, border: hex, highlight: { background: hex, border: hex }, hover: { background: hex, border: hex } },
+      group: n.topic,
+      nodeRef: n,
+      url: root + n.url,
+    };
+  });
 
   const visEdges = graph.edges.map((e, i) => {
     const edge = {
@@ -86,7 +94,11 @@ export function createGraph({ container, graph, controller, root, topicById }) {
       return ((n >> 16 & 255) + (n >> 8 & 255) + (n & 255)) / 3 < 128;
     })();
     return {
-      nodes: { shape: "dot", size: 8, font: { size: 10, color: fg }, borderWidth: 1 },
+      // size matches the .chip-swatch (0.65rem ≈ 10px) so the network
+      // dot reads as the same circle as the legend swatch.
+      // borderWidth: 0 — any visible 1px stroke darkens a small dot
+      // and made the rendered colour drift from the chip swatch hex.
+      nodes: { shape: "dot", size: 10, font: { size: 10, color: fg }, borderWidth: 0 },
       edges: {
         color: { color: isDark ? "rgba(200,200,200,0.18)" : "rgba(80,80,80,0.22)", highlight: accent },
         smooth: false,
