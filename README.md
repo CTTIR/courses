@@ -58,13 +58,18 @@ BibTeX:
 
 ## Use of LLM tools
 
-Portions of these materials were prepared with assistance from large language model tooling for
-narrowly defined, non-authorial tasks: copyediting, prose smoothing, Markdown/LaTeX formatting,
-scaffolding of boilerplate files (CI configs, build scripts), code refactoring. The tools used were [Chat AI](https://kisski.gwdg.de/leistungen/2-02-llm-service/),
-the LLM service of KISSKI (GWDG), and a self-hosted **Mistral Small (24B, Apache-2.0)** run locally via
-[Ollama](https://ollama.com/) and the `ollamar` R package — local inference only, with no data sent to
-third parties for the self-hosted model.
+Where applicable, LLM tools were used for narrowly defined, non-authorial tasks:
+copyediting, prose refinement, Markdown/LaTeX formatting, boilerplate scaffolding
+(such as CI configurations and build scripts), and code refactoring. Tools included
+[Chat AI](https://kisski.gwdg.de/leistungen/2-02-llm-service/), the KISSKI
+(GWDG) service, and self-hosted **Mistral Small (24B, Apache-2.0)** served through
+a local **vLLM architecture** on an Ubuntu Linux workstation with Intel
+processors and NVIDIA GPUs. The self-hosted model ran locally, with no data sent
+to third parties.
 
-All scientific claims, methodological choices, analyses, interpretations, and conclusions are the
-author's own. No LLM-generated text was incorporated without review and revision, and every reference
-was verified against its DOI, arXiv ID, or ISBN.
+All scientific claims, methodological choices, analyses, interpretations and
+conclusions remain the authors' own. Where applicable, LLM-generated material
+must be reviewed and revised before inclusion, and references must be verified
+against their DOI, arXiv ID or ISBN.
+
+Local software setup: vLLM with Python/PyTorch, plus R and RStudio.
