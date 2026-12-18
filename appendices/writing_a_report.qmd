@@ -9,8 +9,8 @@ APPENDIX · WRITING A REPORT
 :::
 # Writing a report
 ::: {.lead}
-How to turn an analysis into a document a reviewer, a PI, or a future
-version of yourself will trust.
+Report the analysis in sufficient detail for a reviewer, a PI or the
+original investigator to assess it at a later stage.
 :::
 :::
 

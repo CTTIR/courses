@@ -51,7 +51,7 @@ pwr.r.test(r = 0.3, power = 0.80)
 pwr.anova.test(k = 4, f = 0.25, power = 0.80)
 ```
 
-Effect-size conventions (Cohen): small $d$ = 0.2, medium 0.5, large 0.8.
+Conventional effect sizes according to Cohen are small $d$ = 0.2, medium 0.5, large 0.8.
 
 ## Power — simulation
 

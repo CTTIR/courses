@@ -188,7 +188,7 @@ If this curriculum is useful in your teaching or research, please cite it.
 ```bibtex
 @misc{heller2026courses,
   author       = {Heller, Raban},
-  title        = {{\#}courses: A four-course biostatistics programme in R and Quarto},
+  title        = {{\#}courses: A ten-course research programme in R and Quarto},
   year         = {2026},
   publisher    = {CTTIR},
   howpublished = {\url{https://cttir.github.io/courses/}},

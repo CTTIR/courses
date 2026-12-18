@@ -1,0 +1,13 @@
+---
+title: "Course 7 schedule"
+---
+
+[Return to HyperLoom](index.qmd) · [All courses](../schedule.qmd)
+
+| Week | # | Topic | Article | Slides | Script |
+|---|---|---|---|---|---|
+| 1 | 1 | Keep wavelength and array axes aligned | [lab](labs/lab_week1_session1.qmd) | [slides](labs/lab_week1_session1_slides.html) | [R](code/lab_week1_session1.R) |
+| 1 | 2 | Dark and white references for reflectance | [lab](labs/lab_week1_session2.qmd) | [slides](labs/lab_week1_session2_slides.html) | [R](code/lab_week1_session2.R) |
+| 1 | 3 | Smoothing a spectrum without losing its peaks | [lab](labs/lab_week1_session3.qmd) | [slides](labs/lab_week1_session3_slides.html) | [R](code/lab_week1_session3.R) |
+| 1 | 4 | Region boundaries and spectral summaries | [lab](labs/lab_week1_session4.qmd) | [slides](labs/lab_week1_session4_slides.html) | [R](code/lab_week1_session4.R) |
+| 1 | 5 | Group-aware validation for repeated spectra | [lab](labs/lab_week1_session5.qmd) | [slides](labs/lab_week1_session5_slides.html) | [R](code/lab_week1_session5.R) |

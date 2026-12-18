@@ -9,8 +9,9 @@ SPECIALIST · 4 WEEKS · 20 LABS
 :::
 # Modern Statistical Learning & High-Dimensional Biomedicine
 ::: {.lead}
-Regularisation, tree ensembles, Bayesian modelling, omics, and the
-discipline that keeps modern methods from becoming modern folklore.
+Evaluate regularisation, tree ensembles and Bayesian modelling, with
+particular attention to the reproducibility of analyses of high-dimensional
+omics data.
 :::
 :::
 

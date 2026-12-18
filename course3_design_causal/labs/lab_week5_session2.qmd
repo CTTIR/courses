@@ -1,0 +1,143 @@
+---
+title: "Week 5, Session 2 — Plan power and verify the integer solution"
+subtitle: "Course 3 · Design & Causal"
+date: "2026-12-18"
+date-modified: "2026-12-18"
+description: "How many independent observations per arm support a prespecified contrast?"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    code-overflow: wrap
+    date-format: "YYYY-MM-DD"
+  revealjs:
+    output-file: "lab_week5_session2_slides.html"
+    theme: [default, ../../assets/slides.scss]
+    slide-number: c/t
+    scrollable: true
+    progress: true
+    transition: none
+    preview-links: auto
+---
+
+## How many independent observations per arm support a prespecified contrast?
+
+Before using a solver, plot the anticipated relationship between power and sample size for two plausible differences. A larger standard deviation makes the same raw difference harder to detect. Divide a meaningful difference by a plausible common standard deviation to place it on the standardised scale. Explain the origin of each value before proceeding.
+
+## Design the comparison
+
+Use two independent arms, equal allocation and a two-sided test at five percent. The table crosses four standardised differences with two desired probabilities of rejecting the null under the specified alternative. A pair of numbers such as 0.3 and 0.8 refers to a scenario, not to an observed result. Check that the design assumptions match the planned analysis before comparing candidate sizes.
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<figure class="example-lab" aria-label="Plan power and verify the integer solution">
+<h3>Explore the comparison</h3>
+<img class="example-static" src="../examples/lab_week5_session2/figure.png" alt="PerArm, Total, Achieved by Scenario. The complete data table follows.">
+<details><summary>Results table · 8 rows</summary>
+<div class="example-table" tabindex="0" role="region" aria-label="Comparison values"><table><thead><tr><th scope="col">Scenario</th><th scope="col">PerArm</th><th scope="col">Total</th><th scope="col">Achieved</th></tr></thead><tbody><tr><th scope="row">0.3/0.8</th><td>176</td><td>352</td><td>0.801379</td></tr><tr><th scope="row">0.4/0.8</th><td>100</td><td>200</td><td>0.803648</td></tr><tr><th scope="row">0.5/0.8</th><td>64</td><td>128</td><td>0.80146</td></tr><tr><th scope="row">0.6/0.8</th><td>45</td><td>90</td><td>0.803697</td></tr><tr><th scope="row">0.3/0.9</th><td>235</td><td>470</td><td>0.900653</td></tr><tr><th scope="row">0.4/0.9</th><td>133</td><td>266</td><td>0.901483</td></tr><tr><th scope="row">0.5/0.9</th><td>86</td><td>172</td><td>0.90323</td></tr><tr><th scope="row">0.6/0.9</th><td>60</td><td>120</td><td>0.903115</td></tr></tbody></table></div></details>
+<div class="example-links"><a href="../code/lab_week5_session2.R" download>R script</a><a href="../examples/lab_week5_session2/data.csv" download>Input CSV</a><a href="../examples/lab_week5_session2/table.csv" download>Results CSV</a><a href="../examples/lab_week5_session2/figure.png" download>Figure PNG</a></div>
+</figure>
+```
+
+:::
+
+::: {.content-visible when-format="revealjs"}
+
+## Inspect the data
+
+![PerArm, Total, Achieved by Scenario](../examples/lab_week5_session2/figure.png){height=440}
+
+:::
+
+## Interpret the result
+
+The equation solved by the numerical routine permits fractional sample sizes. Round upwards and check both the resulting size and the next smaller integer. For an effect of one half and target 0.8 the plan needs 64 observations per group. The modest reduction to an effect of 0.3 raises the requirement to 176 per group. Reading a total as a per-arm value would double the intended recruitment.
+
+## Change one assumption
+
+Use inferguidR to encode the same alternative and tail choice, then pass the per-arm solution to pwr. Compare achieved probabilities with the base calculation. Next simulate complete studies at the chosen size and record the fraction of significant results along with its Monte Carlo error. State whether the paired example from the previous day would require a different variance input.
+
+::: {.content-visible when-format="html"}
+
+## Peer review exercise
+
+Select the row corresponding to an effect of 0.4 and a target of 80 per cent. The proposed design assigns 100 observations to each arm. Recalculate power with 99 in each arm. Give the boundary values to four decimal places so a rounded percentage cannot hide the distinction. Add a column that shows the impact on the total budget if the target rises to 90 per cent.
+
+
+
+## Reproduce the calculation
+
+Run the script in a new working directory to save the input records, the comparison table and the figure. The main calculation runs independently of the optional extension, for which the required packages are listed in the final block.
+
+```r
+set.seed(2032)
+dat <- expand.grid(Effect=c(.3,.4,.5,.6),Target=c(.8,.9))
+solve_n <- function(d,target) {
+ n <- ceiling(power.t.test(delta=d,sd=1,power=target,
+    sig.level=.05,type="two.sample",strict=TRUE)$n)
+ power_at <- function(k) power.t.test(n=k,delta=d,sd=1,
+    sig.level=.05,type="two.sample",strict=TRUE)$power
+ stopifnot(power_at(n)>=target,power_at(n-1)<target)
+ c(PerArm=n,Total=2*n,Achieved=power_at(n))
+}
+numbers <- t(mapply(solve_n,dat$Effect,dat$Target))
+tab <- data.frame(Scenario=paste(dat$Effect,dat$Target,sep="/"),numbers)
+
+stopifnot(nrow(tab)>1,all(is.finite(as.matrix(tab[-1]))))
+print(tab,row.names=FALSE,digits=5)
+
+write.csv(dat, "data.csv", row.names = FALSE)
+write.csv(tab, "table.csv", row.names = FALSE)
+draw_panels <- function(t) {
+  cols <- c("#006F73", "#9B4431", "#494E9D", "#764170")
+  old <- par(mfrow = c(ncol(t) - 1, 1), mar = c(3, 5, 2, 1),
+             las = 1, fg = "#21434A", col.axis = "#21434A")
+  on.exit(par(old))
+  rows <- seq_len(nrow(t))
+  ticks <- unique(round(seq(1, nrow(t), length.out = min(7, nrow(t)))))
+  for (j in seq_len(ncol(t) - 1)) {
+    y <- t[[j + 1]]
+    plot(rows, y, type = "n", xlab = "", ylab = "", xaxt = "n",
+         bty = "n", ylim = range(c(0, y)))
+    abline(h = axTicks(2), col = "#DFE9E9")
+    axis(1, at = ticks, labels = t[[1]][ticks], tick = FALSE)
+    segments(rows, 0, rows, y, col = cols[j], lwd = 2)
+    points(rows, y, pch = 19, cex = 1.3, col = cols[j])
+    title(main = names(t)[j + 1], adj = 0, col.main = cols[j])
+  }
+}
+png("figure.png", width = 1120, height = 340 * (ncol(tab) - 1),
+    res = 130, bg = "white")
+draw_panels(tab)
+dev.off()
+
+# Optional cross-check or extension in a separate package environment.
+needed <- c("inferguidR", "pwr")
+if (all(vapply(needed,requireNamespace,logical(1),quietly=TRUE))) {
+  spec <- inferguidR::analysis_spec("t_means_two_independent","a_priori",
+   inputs=list(alpha=.05,power=.8,d=.5,allocation_ratio=1),
+   options=list(tails="two"))
+  plan <- inferguidR::solve_design(spec)
+  stopifnot(plan$status$code=="ok")
+  n <- plan$solved$n_total/2
+  external <- pwr::pwr.t.test(n=n,d=.5,type="two.sample")
+  stopifnot(n==tab$PerArm[3],abs(external$power-plan$achieved$power)<1e-5)
+} else {
+  message("Optional extension skipped. Packages needed: ",paste(needed,collapse=", "))
+}
+```
+
+:::
+
+## Hand-in
+
+Submit three planning scenarios with their units, sizes, achieved power and a short justification of the smallest effect worth detecting.
+
+## Continue
+
+- [Sample Size for a Two-Sample t-Test](https://cttir.github.io/tutorials/tutorials/sample-size/power-two-sample-t.html)
+- [Assurance when the effect is uncertain](https://cttir.github.io/tutorials/tutorials/sample-size/assurance-uncertain-effect.html)
+
+[Course 3](../index.qmd) · [Schedule](../schedule.qmd) · [R script](../code/lab_week5_session2.R) · [Next session](lab_week5_session3.qmd)

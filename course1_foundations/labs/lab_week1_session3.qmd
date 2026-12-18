@@ -40,9 +40,9 @@ Lab 1.2 (toolchain).
 
 ## Background
 
-Statistics is largely the study of variation, and variation must be
-measured. Before we calculate anything we need to say what kind of
-variable we are looking at. A *nominal* variable labels groups
+The measurement of variation is central to statistical analysis. Before any
+calculation, specify the type of variable under investigation. A *nominal*
+variable labels groups
 without order. An *ordinal* variable orders them but does not quantify
 the distance between them. *Interval* and *ratio* variables do quantify
 distances, and ratio variables have a true zero. Tools that average an
@@ -199,8 +199,8 @@ use for a single reading, and which for a large calibration study.
 
 ## Common pitfalls
 
-- Treating ordinal codes (1 = mild, 2 = moderate, 3 = severe) as if
-  the steps were equal.
+- Assuming equally spaced categories when analysing ordinal codes (1 = mild, 2
+  = moderate, 3 = severe).
 - Forcing data to stay wide because that is how the spreadsheet
   happened to arrive.
 - Judging a measurement by precision alone. A small SD with a big bias

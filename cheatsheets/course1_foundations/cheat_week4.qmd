@@ -38,7 +38,7 @@ fisher.test(matrix(c(tA, nA - tA,
                      tB, nB - tB), 2))  # exact, small cells
 ```
 
-Report RR (or OR) with 95% CI, not just the *p*-value.
+Report the RR (or OR) and the corresponding 95% CI alongside the *p*-value.
 
 ## Correlation
 

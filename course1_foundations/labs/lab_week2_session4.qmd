@@ -39,8 +39,9 @@ Lab 2.2 (probability).
 
 ## Background
 
-The Bernoulli distribution is the simplest non-trivial distribution:
-one coin, two outcomes, a single probability *p*. The binomial adds
+The Bernoulli distribution describes the simplest non-trivial case of a
+single coin toss with two possible outcomes and a single probability *p*.
+The binomial adds
 structure — *n* independent Bernoulli trials with the same *p* — and
 gives the distribution of the count of successes. The Poisson arises
 in the limit where *n* is large, *p* is small, and *np* stays fixed;
@@ -184,7 +185,7 @@ same axes at decreasing *p* and watch them converge.
 
 ## Common pitfalls
 
-- Using the normal approximation to the binomial when *n* is small.
+- Approximating the binomial distribution by the normal distribution for small *n*.
   For small *n* use `pbinom()` directly.
 - Modelling a rate as a proportion when the denominator is
   person-time, not persons.

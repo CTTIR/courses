@@ -9,8 +9,8 @@ COURSE 1 · FOUNDATIONS
 :::
 # Schedule
 ::: {.lead}
-Every lab, every deck, every R script — in the order they are meant to
-be read.
+The sequence below links each lab to its corresponding slide deck and R
+script.
 :::
 :::
 

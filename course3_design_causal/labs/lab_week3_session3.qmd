@@ -38,8 +38,8 @@ Conceptual knowledge of confounding.
 
 ## Background
 
-A DAG is a set of variables joined by arrows that encode assumed
-causal directions. The graph distinguishes three kinds of third
+In a DAG, arrows connecting the variables represent the assumed directions
+of causal relationships. The graph distinguishes three kinds of third
 variable on a path between exposure and outcome: a *confounder* is
 a common cause; a *mediator* lies on the causal path from exposure
 to outcome; a *collider* is a common effect of two variables on the
@@ -165,7 +165,7 @@ procedures.
 
 ## Common pitfalls
 
-- Listing "every variable we measured" as the adjustment set.
+- Selecting "every variable we measured" for adjustment.
 - Adjusting for a mediator and calling the result a total effect.
 - Using automated variable selection on observational data without
   a DAG.

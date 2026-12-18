@@ -40,9 +40,9 @@ Multiple testing from Course 1; RNA-seq DE results from Session 1.
 
 ## Background
 
-Pathway or gene-set enrichment analyses take a list of candidate genes
-— from a differential-expression analysis, say — and ask whether any
-annotated set contains more of them than expected by chance. Over-
+Pathway or gene-set enrichment analyses assess whether an annotated set
+contains more candidate genes than expected by chance. The candidate genes
+may originate from a differential-expression analysis. Over-
 representation analysis (ORA) is the simplest version: given a universe
 of *N* genes, *k* of which are in a pathway, and a shortlist of *n*
 genes of which *m* are in that pathway, the hypergeometric distribution
@@ -166,7 +166,7 @@ gene symbols, but your measured genes may be a biased subset.
 
 ## Common pitfalls
 
-- Using the full genome as the ORA universe when only a subset was
+- Specifying the entire genome as the ORA universe when only a subset was
   assayed.
 - Double-counting overlapping pathways as independent discoveries.
 - Reporting a GSEA *p*-value without the normalised enrichment score.

@@ -38,8 +38,8 @@ Course 1 t-tests; Course 2 Week 1 regression basics.
 
 ## Background
 
-Analysis of variance is linear regression with a categorical predictor
-and a tradition. The omnibus *F*-test asks whether any group means
+Analysis of variance can be expressed as a linear regression model with a
+categorical predictor. The omnibus *F*-test asks whether any group means
 differ; the follow-up contrasts ask which ones. The correct order is
 omnibus first, then targeted contrasts, preferably with a multiple
 testing correction that respects the family of tests you intended
@@ -124,8 +124,8 @@ mostly about what functions you want on top.
 
 ## Common pitfalls
 
-- Stopping at a significant *F* without reporting which contrasts drive
-  it.
+- Reporting a significant *F*-test without identifying the contrasts
+  responsible for the finding.
 - Reporting unadjusted pairwise *p*-values after the omnibus test.
 - Treating a non-significant Bartlett test as proof of equal variances.
 

@@ -2,7 +2,7 @@
 """Build the Pagefind static search index over docs/.
 
 Quarto `post-render` step (wired in _quarto.yml). Cross-platform via npx.
-Index scope: lab detail pages only — courseN_*/labs/*.html. The four
+Index scope: lab detail pages only — courseN_*/labs/*.html. The ten
 course-index files are stamped with `data-pagefind-ignore="all"` so
 they don't dilute search relevance with their auto-listing of all labs.
 
@@ -38,7 +38,7 @@ def main() -> int:
     cmd = [
         str(executable),
         "--site", str(DOCS),
-        "--glob", "course*/labs/lab_week[1-4]_session[1-5].html",
+        "--glob", "course*/labs/lab_week[1-5]_session[1-5].html",
         "--output-subdir", "pagefind",
     ]
     print("build_pagefind: " + " ".join(cmd))

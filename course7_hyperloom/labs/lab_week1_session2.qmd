@@ -1,0 +1,139 @@
+---
+title: "Week 1, Session 2 — Dark and white references for reflectance"
+subtitle: "Course 7 · HyperLoom"
+date: "2026-12-18"
+date-modified: "2026-12-18"
+description: "What happens when the two reference signals are nearly identical?"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    code-overflow: wrap
+    date-format: "YYYY-MM-DD"
+  revealjs:
+    output-file: "lab_week1_session2_slides.html"
+    theme: [default, ../../assets/slides.scss]
+    slide-number: c/t
+    scrollable: true
+    progress: true
+    transition: none
+    preview-links: auto
+---
+
+## What happens when the two reference signals are nearly identical?
+
+Plot the raw spectrum together with the dark and bright references on a common axis. In most bands the gap between the references is large. At one band the bright value is only one recorded unit above the dark reading. This artificial fault allows us to inspect the denominator of a calibration before interpreting any ratio.
+
+## Design the comparison
+
+Subtract the dark reading from both the raw value and the bright reference. Divide the first difference by the second. The calculation assumes that the references apply to the same observation conditions and that the response is adequately linear over the working range. An uncertainty of one unit in a tiny denominator can overwhelm the result.
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<figure class="example-lab" aria-label="Dark and white references for reflectance">
+<h3>Explore the comparison</h3>
+<img class="example-static" src="../examples/lab_week1_session2/figure.png" alt="Raw, Ratio, Span by Band. The complete data table follows.">
+<details><summary>Results table · 14 rows</summary>
+<div class="example-table" tabindex="0" role="region" aria-label="Comparison values"><table><thead><tr><th scope="col">Band</th><th scope="col">Raw</th><th scope="col">Ratio</th><th scope="col">Span</th></tr></thead><tbody><tr><th scope="row">450</th><td>65</td><td>0.278947</td><td>190</td></tr><tr><th scope="row">475</th><td>72</td><td>0.315789</td><td>190</td></tr><tr><th scope="row">500</th><td>79</td><td>0.352632</td><td>190</td></tr><tr><th scope="row">525</th><td>87</td><td>0.394737</td><td>190</td></tr><tr><th scope="row">575</th><td>100</td><td>0.463158</td><td>190</td></tr><tr><th scope="row">600</th><td>103</td><td>0.478947</td><td>190</td></tr><tr><th scope="row">625</th><td>105</td><td>0.489474</td><td>190</td></tr><tr><th scope="row">650</th><td>104</td><td>0.484211</td><td>190</td></tr><tr><th scope="row">675</th><td>101</td><td>0.468421</td><td>190</td></tr><tr><th scope="row">700</th><td>96</td><td>0.442105</td><td>190</td></tr><tr><th scope="row">725</th><td>89</td><td>0.405263</td><td>190</td></tr><tr><th scope="row">750</th><td>81</td><td>0.363158</td><td>190</td></tr><tr><th scope="row">775</th><td>74</td><td>0.326316</td><td>190</td></tr><tr><th scope="row">800</th><td>66</td><td>0.284211</td><td>190</td></tr></tbody></table></div></details>
+<div class="example-links"><a href="../code/lab_week1_session2.R" download>R script</a><a href="../examples/lab_week1_session2/data.csv" download>Input CSV</a><a href="../examples/lab_week1_session2/table.csv" download>Results CSV</a><a href="../examples/lab_week1_session2/figure.png" download>Figure PNG</a></div>
+</figure>
+```
+
+:::
+
+::: {.content-visible when-format="revealjs"}
+
+## Inspect the data
+
+![Raw, Ratio, Span by Band](../examples/lab_week1_session2/figure.png){height=440}
+
+:::
+
+## Interpret the result
+
+The exercise flags spans below twenty units, an illustrative rule chosen for the simulation. One band is excluded. Its original measurements and flag remain in the input table so the omission can be audited. At wavelength 450 the retained ratio is approximately 0.279. Check this by dividing the corrected raw signal of 53 by the span of 190.
+
+## Change one assumption
+
+Construct compatible cubes for the retained bands and compare the explicit ratios with hyperspectR. Vary the threshold, then perturb the dark reference alone. Explain why clipping every ratio to the interval from zero to one could hide a poor reference. When the instrument response changes over time, record when and under which settings the references were obtained.
+
+::: {.content-visible when-format="html"}
+
+## Peer review exercise
+
+Compare two different reference spans at the same observed intensity. Add one count of noise and calculate the resulting change in the ratio. Plot that change against the reciprocal of the span. Document how a small denominator can create a striking peak and specify what a masked band will look like in your exported data.
+
+
+
+## Reproduce the calculation
+
+Run the script in a new working directory to save the input records, the comparison table and the figure. The main calculation runs independently of the optional extension, for which the required packages are listed in the final block.
+
+```r
+set.seed(2072)
+dat <- data.frame(Band=seq(450,800,25),Dark=12,White=202)
+dat$Raw <- round(80+25*sin(dat$Band/80))
+dat$White[5] <- 13
+span <- dat$White-dat$Dark
+raw_ratio <- (dat$Raw-dat$Dark)/span
+dat$valid <- span>=20
+tab <- data.frame(Band=dat$Band[dat$valid],Raw=dat$Raw[dat$valid],
+                  Ratio=raw_ratio[dat$valid],Span=span[dat$valid])
+stopifnot(nrow(tab)==nrow(dat)-1)
+print(dat[!dat$valid,])
+
+stopifnot(nrow(tab)>1,all(is.finite(as.matrix(tab[-1]))))
+print(tab,row.names=FALSE,digits=5)
+
+write.csv(dat, "data.csv", row.names = FALSE)
+write.csv(tab, "table.csv", row.names = FALSE)
+draw_panels <- function(t) {
+  cols <- c("#006F73", "#9B4431", "#494E9D", "#764170")
+  old <- par(mfrow = c(ncol(t) - 1, 1), mar = c(3, 5, 2, 1),
+             las = 1, fg = "#21434A", col.axis = "#21434A")
+  on.exit(par(old))
+  rows <- seq_len(nrow(t))
+  ticks <- unique(round(seq(1, nrow(t), length.out = min(7, nrow(t)))))
+  for (j in seq_len(ncol(t) - 1)) {
+    y <- t[[j + 1]]
+    plot(rows, y, type = "n", xlab = "", ylab = "", xaxt = "n",
+         bty = "n", ylim = range(c(0, y)))
+    abline(h = axTicks(2), col = "#DFE9E9")
+    axis(1, at = ticks, labels = t[[1]][ticks], tick = FALSE)
+    segments(rows, 0, rows, y, col = cols[j], lwd = 2)
+    points(rows, y, pch = 19, cex = 1.3, col = cols[j])
+    title(main = names(t)[j + 1], adj = 0, col.main = cols[j])
+  }
+}
+png("figure.png", width = 1120, height = 340 * (ncol(tab) - 1),
+    res = 130, bg = "white")
+draw_panels(tab)
+dev.off()
+
+# Optional cross-check or extension in a separate package environment.
+needed <- c("hyperspectR")
+if (all(vapply(needed,requireNamespace,logical(1),quietly=TRUE))) {
+  x <- dat[dat$valid,]
+  build <- function(v) hyperspectR::hsi_cube(
+   array(rep(v,each=9),c(3,3,length(v))),x$Band)
+  result <- hyperspectR::hs_calibrate(build(x$Raw),build(x$Dark),build(x$White))
+  stopifnot(max(abs(result$data[1,1,]-tab$Ratio))<1e-6)
+} else {
+  message("Optional extension skipped. Packages needed: ",paste(needed,collapse=", "))
+}
+```
+
+:::
+
+## Hand-in
+
+Hand in the excluded-band list and the calibrated spectrum. Include the reference definition and distinguish the demonstration threshold from a justified instrument-specific rule.
+
+## Continue
+
+- [Calibrate Raw HSI Data to Reflectance · hyperspectR](https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-calibrate.html)
+- [Compute reflectance and standard uncertainty from matched raw exposures · hyperspectR](https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-reference-calibrate.html)
+
+[Course 7](../index.qmd) · [Schedule](../schedule.qmd) · [R script](../code/lab_week1_session2.R) · [Next session](lab_week1_session3.qmd)

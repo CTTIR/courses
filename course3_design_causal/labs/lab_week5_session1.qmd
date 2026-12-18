@@ -1,0 +1,141 @@
+---
+title: "Week 5, Session 1 — Define the estimand and identify the independent unit"
+subtitle: "Course 3 · Design & Causal"
+date: "2026-12-18"
+date-modified: "2026-12-18"
+description: "Which measurements can be exchanged without changing the question?"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    code-overflow: wrap
+    date-format: "YYYY-MM-DD"
+  revealjs:
+    output-file: "lab_week5_session1_slides.html"
+    theme: [default, ../../assets/slides.scss]
+    slide-number: c/t
+    scrollable: true
+    progress: true
+    transition: none
+    preview-links: auto
+---
+
+## Which measurements can be exchanged without changing the question?
+
+Begin the planning week by drawing eighteen lines by hand, each connecting the two measurements obtained from one unit. Mark the vertical change on each line. A comparison of the two clouds of endpoints ignores which observation belongs with which. That pairing is part of the design, even when both sets of readings have the same size.
+
+## Design the comparison
+
+Write down the target as the mean of the second reading minus the first over comparable units. Before calculating a difference, require one row per identifier and decide how to handle a missing occasion. Independence is assumed between units. Within a unit the two readings can be strongly related. For a small number of pairs inspect the distribution of the differences and any influential units.
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<figure class="example-lab" aria-label="Define the estimand and identify the independent unit">
+<h3>Explore the comparison</h3>
+<img class="example-static" src="../examples/lab_week5_session1/figure.png" alt="Estimate, Low, High by Design. The complete data table follows.">
+<details><summary>Results table · 2 rows</summary>
+<div class="example-table" tabindex="0" role="region" aria-label="Comparison values"><table><thead><tr><th scope="col">Design</th><th scope="col">Estimate</th><th scope="col">Low</th><th scope="col">High</th></tr></thead><tbody><tr><th scope="row">Paired</th><td>1.74425</td><td>0.692536</td><td>2.79597</td></tr><tr><th scope="row">Independent</th><td>1.74425</td><td>-1.28414</td><td>4.77265</td></tr></tbody></table></div></details>
+<div class="example-links"><a href="../code/lab_week5_session1.R" download>R script</a><a href="../examples/lab_week5_session1/data.csv" download>Input CSV</a><a href="../examples/lab_week5_session1/table.csv" download>Results CSV</a><a href="../examples/lab_week5_session1/figure.png" download>Figure PNG</a></div>
+</figure>
+```
+
+:::
+
+::: {.content-visible when-format="revealjs"}
+
+## Inspect the data
+
+![Estimate, Low, High by Design](../examples/lab_week5_session1/figure.png){height=440}
+
+:::
+
+## Interpret the result
+
+Compute the paired interval from the vector of changes. Then ask what the analysis would have reported if the link between occasions had been lost. The estimated difference stays near 1.74 because subtraction and averaging commute for complete pairs. The paired interval runs from about 0.69 to 2.80. Ignoring the pairing gives an interval from about minus 1.28 to 4.77. Compare the widths before making any claim about precision.
+
+## Change one assumption
+
+The infercalcR specification expects a data frame with an identifier and two columns. Confirm the order of subtraction and compare its probability with the tidy output from the one-sample test. Shuffle the second column once to manufacture an incorrect match. Show which quantities remain unchanged and explain why agreement of the two means cannot detect a faulty join.
+
+::: {.content-visible when-format="html"}
+
+## Peer review exercise
+
+For each pair, draw an arrow from the first to the second occasion. Indicate the direction of change by the colour of the arrow. Now let two identifiers trade second readings. The marginal histograms will look identical. Check the standard deviation of the changes and explain which feature of the joint distribution the histograms discard.
+
+
+
+## Reproduce the calculation
+
+Run the script in a new working directory to save the input records, the comparison table and the figure. The main calculation runs independently of the optional extension, for which the required packages are listed in the final block.
+
+```r
+set.seed(2031)
+dat <- data.frame(id=1:18, before=rnorm(18,30,4))
+dat$after <- dat$before + rnorm(18,1.3,2)
+stopifnot(!anyDuplicated(dat$id))
+difference <- dat$after - dat$before
+paired <- t.test(difference)
+unpaired <- t.test(dat$after,dat$before)
+interval <- function(m) c(Estimate=unname(m$estimate[1]),
+                          Low=m$conf.int[1],High=m$conf.int[2])
+a <- interval(paired)
+b <- interval(unpaired)
+b[1] <- diff(rev(unpaired$estimate))
+tab <- data.frame(Design=c("Paired","Independent"),rbind(a,b),row.names=NULL)
+stopifnot(abs(a[1]-b[1])<1e-10)
+
+stopifnot(nrow(tab)>1,all(is.finite(as.matrix(tab[-1]))))
+print(tab,row.names=FALSE,digits=5)
+
+write.csv(dat, "data.csv", row.names = FALSE)
+write.csv(tab, "table.csv", row.names = FALSE)
+draw_panels <- function(t) {
+  cols <- c("#006F73", "#9B4431", "#494E9D", "#764170")
+  old <- par(mfrow = c(ncol(t) - 1, 1), mar = c(3, 5, 2, 1),
+             las = 1, fg = "#21434A", col.axis = "#21434A")
+  on.exit(par(old))
+  rows <- seq_len(nrow(t))
+  ticks <- unique(round(seq(1, nrow(t), length.out = min(7, nrow(t)))))
+  for (j in seq_len(ncol(t) - 1)) {
+    y <- t[[j + 1]]
+    plot(rows, y, type = "n", xlab = "", ylab = "", xaxt = "n",
+         bty = "n", ylim = range(c(0, y)))
+    abline(h = axTicks(2), col = "#DFE9E9")
+    axis(1, at = ticks, labels = t[[1]][ticks], tick = FALSE)
+    segments(rows, 0, rows, y, col = cols[j], lwd = 2)
+    points(rows, y, pch = 19, cex = 1.3, col = cols[j])
+    title(main = names(t)[j + 1], adj = 0, col.main = cols[j])
+  }
+}
+png("figure.png", width = 1120, height = 340 * (ncol(tab) - 1),
+    res = 130, bg = "white")
+draw_panels(tab)
+dev.off()
+
+# Optional cross-check or extension in a separate package environment.
+needed <- c("infercalcR", "broom")
+if (all(vapply(needed,requireNamespace,logical(1),quietly=TRUE))) {
+  fit <- infercalcR::run_inference(infercalcR::method_spec("t_means_paired"),
+                                   data=data.frame(id=as.character(dat$id),x=dat$after,y=dat$before))
+  check <- broom::tidy(paired)
+  stopifnot(abs(infercalcR::result_data(fit)$p.value[1]-check$p.value)<1e-6)
+} else {
+  message("Optional extension skipped. Packages needed: ",paste(needed,collapse=", "))
+}
+```
+
+:::
+
+## Hand-in
+
+Hand in the estimand, the signed difference, an identifier check and a rule for a pair with a missing second observation.
+
+## Continue
+
+- [From a study plan to a rebuilt report](https://cttir.github.io/tutorials/tutorials/research-workflows/workflow-paired-report.html)
+- [Paired t-Test](https://cttir.github.io/tutorials/tutorials/inference/paired-t-test.html)
+
+[Course 3](../index.qmd) · [Schedule](../schedule.qmd) · [R script](../code/lab_week5_session1.R) · [Next session](lab_week5_session2.qmd)

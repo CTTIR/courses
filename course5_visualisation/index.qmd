@@ -1,0 +1,76 @@
+---
+title: "Course 5"
+toc: true
+---
+
+::: {.hero}
+::: {.kicker}
+SPECIALISATION · ONE WEEK · FIVE LABS
+:::
+# Visual reasoning and interactive graphics
+::: {.lead}
+Assess how spatial position, area, scale and colour affect the interpretation of a comparison. Prepare linked displays and a corresponding static figure for print.
+:::
+:::
+
+[Week schedule](schedule.qmd) · [Session one](labs/lab_week1_session1.qmd) · [Weekly checklist](../cheatsheets/course5_visualisation/cheat_week1.qmd)
+
+## What you will produce
+
+Design a figure that identifies the comparison and its uncertainty and allows each highlighted observation to be traced to the underlying data.
+
+## Five days of practice
+
+::: {.card-grid}
+
+::: {.card}
+::: {.kicker}
+Day 1
+:::
+### [Position, length and area as quantitative encodings](labs/lab_week1_session1.qmd)
+When does a circle exaggerate a difference in counts?
+:::
+
+::: {.card}
+::: {.kicker}
+Day 2
+:::
+### [Facets and the meaning of a common scale](labs/lab_week1_session2.qmd)
+Which comparisons survive when each panel is allowed to choose its own axis limits?
+:::
+
+::: {.card}
+::: {.kicker}
+Day 3
+:::
+### [Uncertainty as intervals, densities and quantile dots](labs/lab_week1_session3.qmd)
+How many probability dots make a decision threshold readable?
+:::
+
+::: {.card}
+::: {.kicker}
+Day 4
+:::
+### [Linking multiple views through selection](labs/lab_week1_session4.qmd)
+How can a reader select the same records after one view has been sorted?
+:::
+
+::: {.card}
+::: {.kicker}
+Day 5
+:::
+### [Colour, luminance and alternatives for print](labs/lab_week1_session5.qmd)
+Can a label be read on every part of a sequential colour scale?
+:::
+
+:::
+
+## Tools and preparation
+
+ggplot2, grDevices, colorspace, plotly and crosstalk. Each lab includes a reproducible R calculation, the corresponding data, a table and a figure. The extensions name any additional packages. Start with [the setup guide](../get_started.qmd) and keep each session in its own directory.
+
+## Assessment
+
+Compare your final submission with the [weekly checklist](../cheatsheets/course5_visualisation/cheat_week1.qmd). Ask a colleague to reconstruct a numerical result from the source records, identify one assumption that changes the answer and explain a failure case.
+
+[All ten courses](../index.qmd) · [Find a related lab](../overview.qmd)

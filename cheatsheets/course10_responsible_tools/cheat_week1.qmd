@@ -1,0 +1,34 @@
+---
+title: "Course 10 · Week 1 — Responsible research tools"
+subtitle: "Research practice · Practical checklist"
+author: "R. Heller"
+format:
+  html: {toc: true, toc-depth: 2, page-layout: full}
+  typst: {papersize: a4, margin: {x: 1.8cm, y: 1.7cm}, fontsize: 10pt}
+---
+
+Document permitted inputs, extraction quality, evidence checks, reproducible code and disclosure decisions in a review dossier.
+
+## 1 · Set boundaries for augmented research work
+
+Write a permitted-use statement and a stop rule. Identify the reviewer, the allowable input fields and the evidence required before the result enters a research record.
+
+## 2 · Evaluate extraction against a held-out reference
+
+Submit the two confusion tables, a decision justified by the costs of errors and a plan for blinded review of disagreements. Record how a repeated document would be kept out of both development and assessment sets.
+
+## 3 · Check citations against the underlying evidence
+
+Deliver a claim-by-claim ledger with explicit decisions to keep, revise or withdraw. Preserve a brief record of the evidence you actually inspected and identify the person responsible for each retained statement.
+
+## 4 · Audit a suggested calculation with counterexamples
+
+Submit a small regression test suite and a corrected implementation. State which requirement each test protects and identify a case where agreement with one library would still be insufficient evidence of correctness.
+
+## 5 · Review changes and document scientific responsibility
+
+Complete the week's dossier with a version comparison, unresolved cases, a repeatable evaluation protocol and a disclosure draft for a hypothetical project. Distinguish writing support from any use that influenced data selection, analysis or interpretation.
+
+## Tools
+
+R, yardstick, dplyr, matrixStats and irr for independent evaluation.

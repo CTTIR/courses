@@ -1,0 +1,137 @@
+---
+title: "Week 1, Session 2 — Map row and column offsets to physical space"
+subtitle: "Course 8 · DICOM imaging"
+date: "2026-12-18"
+date-modified: "2026-12-18"
+description: "Which physical displacement corresponds to moving one column across a displayed image?"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    code-overflow: wrap
+    date-format: "YYYY-MM-DD"
+  revealjs:
+    output-file: "lab_week1_session2_slides.html"
+    theme: [default, ../../assets/slides.scss]
+    slide-number: c/t
+    scrollable: true
+    progress: true
+    transition: none
+    preview-links: auto
+---
+
+## Which physical displacement corresponds to moving one column across a displayed image?
+
+Sketch a plane with its first row extending along the positive second physical axis and its first column along the negative first axis. Mark the centre of its first pixel. In the DICOM image plane description, the first direction vector describes travel along the row. Moving along that row changes the column index. This is a frequent source of transposition errors.
+
+## Design the comparison
+
+Use a zero-based row and column offset in the geometric formula. Multiply the column offset by the column spacing of 0.8 and the row-direction vector. Multiply the row offset by the row spacing of 0.5 and the column-direction vector. Add both displacements to the origin. A regular through-plane displacement is introduced separately for this example.
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<figure class="example-lab" aria-label="Map row and column offsets to physical space">
+<h3>Explore the comparison</h3>
+<img class="example-static" src="../examples/lab_week1_session2/figure.png" alt="X, Y, Z by Index. The complete data table follows.">
+<details><summary>Results table · 9 rows</summary>
+<div class="example-table" tabindex="0" role="region" aria-label="Comparison values"><table><thead><tr><th scope="col">Index</th><th scope="col">X</th><th scope="col">Y</th><th scope="col">Z</th></tr></thead><tbody><tr><th scope="row">1</th><td>10</td><td>30</td><td>-5</td></tr><tr><th scope="row">2</th><td>9.5</td><td>31.6</td><td>-3</td></tr><tr><th scope="row">3</th><td>9</td><td>33.2</td><td>-1</td></tr><tr><th scope="row">4</th><td>8.5</td><td>34.8</td><td>1</td></tr><tr><th scope="row">5</th><td>8</td><td>36.4</td><td>3</td></tr><tr><th scope="row">6</th><td>7.5</td><td>38</td><td>5</td></tr><tr><th scope="row">7</th><td>7</td><td>39.6</td><td>7</td></tr><tr><th scope="row">8</th><td>6.5</td><td>41.2</td><td>9</td></tr><tr><th scope="row">9</th><td>6</td><td>42.8</td><td>11</td></tr></tbody></table></div></details>
+<div class="example-links"><a href="../code/lab_week1_session2.R" download>R script</a><a href="../examples/lab_week1_session2/data.csv" download>Input CSV</a><a href="../examples/lab_week1_session2/table.csv" download>Results CSV</a><a href="../examples/lab_week1_session2/figure.png" download>Figure PNG</a></div>
+</figure>
+```
+
+:::
+
+::: {.content-visible when-format="revealjs"}
+
+## Inspect the data
+
+![X, Y, Z by Index](../examples/lab_week1_session2/figure.png){height=440}
+
+:::
+
+## Interpret the result
+
+The first output is exactly the origin at ten, thirty and minus five. At the final row, eight row steps decrease the first coordinate by four. Sixteen column steps add 12.8 to the second coordinate. Eight slice steps add sixteen to the third coordinate. Checking each axis separately is more informative than a single distance comparison.
+
+## Change one assumption
+
+Compare the calculation with the one-based voxel convention in the sonographR extension. That separate example uses an axis-aligned volume. Its first array position maps to the origin. For acquired stacks estimate the normal from the orientation vectors and inspect the projected positions. Nominal slice thickness alone does not establish a uniform step between adjacent planes.
+
+::: {.content-visible when-format="html"}
+
+## Peer review exercise
+
+Starting at the coordinate origin of the first pixel, advance one column at a time. Repeat for the rows. The lengths of the two displacement vectors should equal the respective spacings and their dot product should be near zero. Rotate the axes together and verify that the lengths remain unchanged. Mark where the one-based R index enters the formula.
+
+
+
+## Reproduce the calculation
+
+Run the script in a new working directory to save the input records, the comparison table and the figure. The main calculation runs independently of the optional extension, for which the required packages are listed in the final block.
+
+```r
+set.seed(2082)
+dat <- data.frame(row=0:8,column=seq(0,16,2),slice=0:8)
+origin <- c(10,30,-5)
+along_row <- c(0,1,0)
+along_column <- c(-1,0,0)
+normal <- c(0,0,1)
+world <- t(apply(dat,1,function(v)
+ origin+along_row*v[2]*.8+along_column*v[1]*.5+normal*v[3]*2))
+tab <- data.frame(Index=1:nrow(dat),X=world[,1],Y=world[,2],Z=world[,3])
+stopifnot(all(world[1,]==origin),all(diff(tab$Z)==2))
+
+stopifnot(nrow(tab)>1,all(is.finite(as.matrix(tab[-1]))))
+print(tab,row.names=FALSE,digits=5)
+
+write.csv(dat, "data.csv", row.names = FALSE)
+write.csv(tab, "table.csv", row.names = FALSE)
+draw_panels <- function(t) {
+  cols <- c("#006F73", "#9B4431", "#494E9D", "#764170")
+  old <- par(mfrow = c(ncol(t) - 1, 1), mar = c(3, 5, 2, 1),
+             las = 1, fg = "#21434A", col.axis = "#21434A")
+  on.exit(par(old))
+  rows <- seq_len(nrow(t))
+  ticks <- unique(round(seq(1, nrow(t), length.out = min(7, nrow(t)))))
+  for (j in seq_len(ncol(t) - 1)) {
+    y <- t[[j + 1]]
+    plot(rows, y, type = "n", xlab = "", ylab = "", xaxt = "n",
+         bty = "n", ylim = range(c(0, y)))
+    abline(h = axTicks(2), col = "#DFE9E9")
+    axis(1, at = ticks, labels = t[[1]][ticks], tick = FALSE)
+    segments(rows, 0, rows, y, col = cols[j], lwd = 2)
+    points(rows, y, pch = 19, cex = 1.3, col = cols[j])
+    title(main = names(t)[j + 1], adj = 0, col.main = cols[j])
+  }
+}
+png("figure.png", width = 1120, height = 340 * (ncol(tab) - 1),
+    res = 130, bg = "white")
+draw_panels(tab)
+dev.off()
+
+# Optional cross-check or extension in a separate package environment.
+needed <- c("sonographR")
+if (all(vapply(needed,requireNamespace,logical(1),quietly=TRUE))) {
+  v <- sonographR::sono_volume(array(0,c(3,4,5)),c(1,2,3))
+  p <- sonographR::voxel_to_world(v,rbind(c(1,1,1),c(3,4,5)))
+  print(p)
+  stopifnot(all(is.finite(p)))
+} else {
+  message("Optional extension skipped. Packages needed: ",paste(needed,collapse=", "))
+}
+```
+
+:::
+
+## Hand-in
+
+Provide a labelled axis diagram and a round trip for two points. Record the index origin, order of spacing values, orientation and length unit beside the result.
+
+## Continue
+
+- [Map voxel centres to world coordinates · sonographR](https://cttir.github.io/tutorials/tutorials/dicom-imaging/sonographr-voxel-to-world.html)
+- [DICOM image plane geometry](https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.7.6.2.html)
+
+[Course 8](../index.qmd) · [Schedule](../schedule.qmd) · [R script](../code/lab_week1_session2.R) · [Next session](lab_week1_session3.qmd)

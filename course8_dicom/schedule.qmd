@@ -1,0 +1,13 @@
+---
+title: "Course 8 schedule"
+---
+
+[Return to DICOM imaging](index.qmd) · [All courses](../schedule.qmd)
+
+| Week | # | Topic | Article | Slides | Script |
+|---|---|---|---|---|---|
+| 1 | 1 | Read a DICOM header and group a series | [lab](labs/lab_week1_session1.qmd) | [slides](labs/lab_week1_session1_slides.html) | [R](code/lab_week1_session1.R) |
+| 1 | 2 | Map row and column offsets to physical space | [lab](labs/lab_week1_session2.qmd) | [slides](labs/lab_week1_session2_slides.html) | [R](code/lab_week1_session2.R) |
+| 1 | 3 | Separate stored values from display windows | [lab](labs/lab_week1_session3.qmd) | [slides](labs/lab_week1_session3_slides.html) | [R](code/lab_week1_session3.R) |
+| 1 | 4 | Measure mask area with unequal pixel spacing | [lab](labs/lab_week1_session4.qmd) | [slides](labs/lab_week1_session4_slides.html) | [R](code/lab_week1_session4.R) |
+| 1 | 5 | Compare overlap and volume in a stack | [lab](labs/lab_week1_session5.qmd) | [slides](labs/lab_week1_session5_slides.html) | [R](code/lab_week1_session5.R) |

@@ -40,8 +40,8 @@ intuition.
 
 ## Background
 
-Dimension reduction is often described as "finding structure", but each
-of these methods has a concrete question behind it. PCA asks which
+The objective of "finding structure" by dimension reduction depends on the
+specific question addressed by each method. PCA asks which
 directions in feature space have the largest variance; its axes are
 eigenvectors of the covariance matrix. Factor analysis asks which latent
 factors, plus unique variance per feature, reproduce the observed
@@ -150,7 +150,7 @@ supervised (LDA) to two-view (CCA) — is the point.
 
 ## Common pitfalls
 
-- Reporting "PC1 is age" because age happens to correlate with it.
+- Concluding that "PC1 is age" from a correlation between age and the first principal component.
 - Running LDA when classes are hugely imbalanced; use QDA or a proper
   classifier instead.
 - Comparing variance-explained across datasets as if it were a quality

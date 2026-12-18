@@ -39,8 +39,9 @@ logistic-regression fit.
 
 ## Background
 
-A prediction model is useful when its decisions, weighted by clinical
-consequence, beat any alternative policy. Decision-curve analysis makes
+The clinical utility of a prediction model depends on whether decisions
+based on the model outperform alternative policies after weighting their
+clinical consequences. Decision-curve analysis makes
 that comparison explicit: across a range of threshold probabilities, it
 plots *net benefit* — true positives minus false positives, weighted by
 the threshold — against the "treat all" and "treat none" default
@@ -156,7 +157,7 @@ criticised for optimism under misspecification — do not rely on it.
 
 ## Common pitfalls
 
-- Reporting NRI without an interval or decision-curve context.
+- Reporting the NRI without an interval or the context of a decision-curve analysis.
 - Choosing the threshold range post-hoc to maximise apparent gain.
 - Forgetting that decision curves assume the cost/benefit ratio implied
   by the threshold is clinically reasonable.

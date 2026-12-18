@@ -40,7 +40,7 @@ Sessions 2–4 of this week.
 
 ## Background
 
-Classical OLS is optimal under a narrow set of assumptions. When
+The optimality of classical OLS depends on a restrictive set of assumptions. When
 residuals have heavy tails, a few observations can dominate the fit;
 M-estimators such as those in `rlm` downweight extreme residuals and
 return coefficients that reflect the bulk of the data. When variance
@@ -156,8 +156,8 @@ variance pattern → sandwich.
 
 ## Common pitfalls
 
-- Using `rlm` and then testing coefficients with classical OLS code
-  that does not know the residuals were reweighted.
+- Fitting the model with `rlm` and testing coefficients with conventional OLS
+  code that fails to account for the reweighting of residuals.
 - Choosing weights from the residuals of an earlier fit without
   acknowledging the circularity.
 - Quoting HC standard errors without saying which HC flavour was used.

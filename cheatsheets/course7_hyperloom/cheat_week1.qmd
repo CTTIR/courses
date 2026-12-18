@@ -1,0 +1,34 @@
+---
+title: "Course 7 · Week 1 — HyperLoom"
+subtitle: "Specialisation · Practical checklist"
+author: "R. Heller"
+format:
+  html: {toc: true, toc-depth: 2, page-layout: full}
+  typst: {papersize: a4, margin: {x: 1.8cm, y: 1.7cm}, fontsize: 10pt}
+---
+
+Provide a labelled spectrum and a validation table. For both, specify the excluded bands, the region definition and the split identifiers required for reproduction.
+
+## 1 · Keep wavelength and array axes aligned
+
+Submit the axis contract, a round trip for a chosen pixel and a labelled spectrum. Record the enabled components of the environment separately from the numerical data.
+
+## 2 · Dark and white references for reflectance
+
+Hand in the excluded-band list and the calibrated spectrum. Include the reference definition and distinguish the demonstration threshold from a justified instrument-specific rule.
+
+## 3 · Smoothing a spectrum without losing its peaks
+
+Deliver an overlay with the original measurements visible. Justify one window for a stated task and include a separate account of how you treated the endpoints.
+
+## 4 · Region boundaries and spectral summaries
+
+Submit the membership rule and a sensitivity plot. Distinguish the effect of boundary placement from a change in signal at a fixed point. Preserve the region definition alongside the reported curve.
+
+## 5 · Group-aware validation for repeated spectra
+
+Hand in the actual split identifiers and two error profiles. State which profile estimates the performance needed for the proposed use and describe where calibration would be fitted.
+
+## Tools
+
+hyperloom, hyperspectR, hyperannotatR, hypermodR and signal.

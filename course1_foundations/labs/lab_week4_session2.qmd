@@ -39,8 +39,9 @@ Labs 2.4, 3.4.
 
 ## Background
 
-Two-proportion tests ask whether the rate of an event differs between
-two groups. In a 2x2 table, two exposure groups (say, treatment and
+Two-proportion tests assess whether the proportion of units with an event
+differs between two groups. In a 2x2 table, two exposure groups (say,
+treatment and
 control) each produce a fraction of events. The chi-square test
 compares the observed counts to those expected under independence;
 Fisher's exact test computes the probability of a table as extreme
@@ -190,7 +191,7 @@ This is the single most-quoted basic epidemiology point in Course 2.
 
 ## Common pitfalls
 
-- Reporting an OR when a RR is meaningful and more interpretable.
+- Reporting an OR when an RR would be meaningful and easier to interpret.
 - Using the continuity correction (the default in `prop.test` and
   `chisq.test`) by habit; it is conservative.
 - Running a chi-square when expected counts are small; use Fisher.

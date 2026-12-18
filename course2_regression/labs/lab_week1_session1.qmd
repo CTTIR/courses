@@ -39,7 +39,7 @@ Course 1, or equivalent exposure to hypothesis testing and basic R.
 
 ## Background
 
-Correlation and regression answer related but different questions.
+The distinction between correlation and regression concerns the question under investigation.
 Correlation asks *how tightly do two variables track each other?* and is
 symmetric in X and Y. Regression asks *how does the mean of Y change
 with X?* and treats the two axes asymmetrically: X is assumed to be
@@ -173,7 +173,7 @@ drives the choice, not a preference for one method.
 
 ## Common pitfalls
 
-- Reporting a correlation when a slope is what the reader needs.
+- Reporting a correlation when the quantity of interest is the slope.
 - Using OLS to compare two noisy measurements and concluding the
   slope differs from 1 when the attenuation is an artefact.
 - Forgetting that *r* has no units and therefore cannot substitute for

@@ -50,7 +50,7 @@ netrank(net, small.values = "good", method = "SUCRA", nsim = 10000)
 decomp.design(net)                     # inconsistency
 ```
 
-Transitivity + consistency are the core assumptions.
+Transitivity and consistency are the two principal assumptions.
 
 ## Infectious disease — SIR / SEIR
 

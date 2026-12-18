@@ -5,20 +5,22 @@ toc: true
 
 ::: {.hero}
 ::: {.kicker}
-FOUR COURSES · SIXTEEN WEEKS · EIGHTY LABS
+TEN COURSES · 23 WEEKS · 115 LABS
 :::
 # Every lab, deck, and script in one table
 ::: {.lead}
-A linked index of every lab, every slide deck, and every R script.
+Each lab is listed with links to the corresponding slide deck and R script.
 :::
 :::
 
-The schedule below is a dependency graph, not a rigid calendar.
-Dates and pacing are deliberately left blank: work through it at the
-speed your week allows, skip labs whose topic you already know, and
-revisit the ones that sting. Each row links to three artefacts —
+The schedule indicates which labs depend on earlier sessions. No dates are
+prescribed. Adjust the pace to your prior experience, omit familiar topics
+and repeat the labs that require further practice. Each row links to three
+artefacts —
 the HTML article for reading, the Reveal.js deck for presenting,
 and the plain R script for experimenting.
+
+## Core curriculum
 
 ## Course 1 — Foundations of Biostatistics with R
 
@@ -94,6 +96,11 @@ and the plain R script for experimenting.
 | 4 | 18 | Network meta-analysis | [lab](course3_design_causal/labs/lab_week4_session3.qmd) | [slides](course3_design_causal/labs/lab_week4_session3_slides.html) | [R](course3_design_causal/code/lab_week4_session3.R) |
 | 4 | 19 | SIR / SEIR with deSolve | [lab](course3_design_causal/labs/lab_week4_session4.qmd) | [slides](course3_design_causal/labs/lab_week4_session4_slides.html) | [R](course3_design_causal/code/lab_week4_session4.R) |
 | 4 | 20 | Pre-registration and SAPs | [lab](course3_design_causal/labs/lab_week4_session5.qmd) | [slides](course3_design_causal/labs/lab_week4_session5_slides.html) | [R](course3_design_causal/code/lab_week4_session5.R) |
+| 5 | 21 | Define the estimand and identify the independent unit | [lab](course3_design_causal/labs/lab_week5_session1.qmd) | [slides](course3_design_causal/labs/lab_week5_session1_slides.html) | [R](course3_design_causal/code/lab_week5_session1.R) |
+| 5 | 22 | Plan power and verify the integer solution | [lab](course3_design_causal/labs/lab_week5_session2.qmd) | [slides](course3_design_causal/labs/lab_week5_session2_slides.html) | [R](course3_design_causal/code/lab_week5_session2.R) |
+| 5 | 23 | Plan recruitment for incomplete observations | [lab](course3_design_causal/labs/lab_week5_session3.qmd) | [slides](course3_design_causal/labs/lab_week5_session3_slides.html) | [R](course3_design_causal/code/lab_week5_session3.R) |
+| 5 | 24 | Execute and check a prespecified comparison | [lab](course3_design_causal/labs/lab_week5_session4.qmd) | [slides](course3_design_causal/labs/lab_week5_session4_slides.html) | [R](course3_design_causal/code/lab_week5_session4.R) |
+| 5 | 25 | Report planned contrasts and their uncertainty | [lab](course3_design_causal/labs/lab_week5_session5.qmd) | [slides](course3_design_causal/labs/lab_week5_session5_slides.html) | [R](course3_design_causal/code/lab_week5_session5.R) |
 
 ## Course 4 — Modern Statistical Learning & High-Dimensional Biomedicine
 
@@ -119,3 +126,67 @@ and the plain R script for experimenting.
 | 4 | 18 | scRNA-seq with Seurat | [lab](course4_ml_highdim/labs/lab_week4_session3.qmd) | [slides](course4_ml_highdim/labs/lab_week4_session3_slides.html) | [R](course4_ml_highdim/code/lab_week4_session3.R) |
 | 4 | 19 | FDR, knockoffs, replication crisis | [lab](course4_ml_highdim/labs/lab_week4_session4.qmd) | [slides](course4_ml_highdim/labs/lab_week4_session4_slides.html) | [R](course4_ml_highdim/code/lab_week4_session4.R) |
 | 4 | 20 | TRIPOD-AI, fairness, reproducibility at scale | [lab](course4_ml_highdim/labs/lab_week4_session5.qmd) | [slides](course4_ml_highdim/labs/lab_week4_session5_slides.html) | [R](course4_ml_highdim/code/lab_week4_session5.R) |
+
+## Specialisations · Courses 5–8
+
+## Course 5 — Visual reasoning and interactive graphics
+
+| Week | # | Topic | Article | Slides | Script |
+|---|---|---|---|---|---|
+| 1 | 1 | Position, length and area as quantitative encodings | [lab](course5_visualisation/labs/lab_week1_session1.qmd) | [slides](course5_visualisation/labs/lab_week1_session1_slides.html) | [R](course5_visualisation/code/lab_week1_session1.R) |
+| 1 | 2 | Facets and the meaning of a common scale | [lab](course5_visualisation/labs/lab_week1_session2.qmd) | [slides](course5_visualisation/labs/lab_week1_session2_slides.html) | [R](course5_visualisation/code/lab_week1_session2.R) |
+| 1 | 3 | Uncertainty as intervals, densities and quantile dots | [lab](course5_visualisation/labs/lab_week1_session3.qmd) | [slides](course5_visualisation/labs/lab_week1_session3_slides.html) | [R](course5_visualisation/code/lab_week1_session3.R) |
+| 1 | 4 | Linking multiple views through selection | [lab](course5_visualisation/labs/lab_week1_session4.qmd) | [slides](course5_visualisation/labs/lab_week1_session4_slides.html) | [R](course5_visualisation/code/lab_week1_session4.R) |
+| 1 | 5 | Colour, luminance and alternatives for print | [lab](course5_visualisation/labs/lab_week1_session5.qmd) | [slides](course5_visualisation/labs/lab_week1_session5_slides.html) | [R](course5_visualisation/code/lab_week1_session5.R) |
+
+## Course 6 — PhenoLoom and spatial image analysis
+
+| Week | # | Topic | Article | Slides | Script |
+|---|---|---|---|---|---|
+| 1 | 1 | From tiles to an object table | [lab](course6_phenoloom/labs/lab_week1_session1.qmd) | [slides](course6_phenoloom/labs/lab_week1_session1_slides.html) | [R](course6_phenoloom/code/lab_week1_session1.R) |
+| 1 | 2 | Audit segmentation with controlled mask displacement | [lab](course6_phenoloom/labs/lab_week1_session2.qmd) | [slides](course6_phenoloom/labs/lab_week1_session2_slides.html) | [R](course6_phenoloom/code/lab_week1_session2.R) |
+| 1 | 3 | Thresholds, missing signals and denominators | [lab](course6_phenoloom/labs/lab_week1_session3.qmd) | [slides](course6_phenoloom/labs/lab_week1_session3_slides.html) | [R](course6_phenoloom/code/lab_week1_session3.R) |
+| 1 | 4 | Nearest neighbours and edge effects | [lab](course6_phenoloom/labs/lab_week1_session4.qmd) | [slides](course6_phenoloom/labs/lab_week1_session4_slides.html) | [R](course6_phenoloom/code/lab_week1_session4.R) |
+| 1 | 5 | Summarise fields at the independent-unit level | [lab](course6_phenoloom/labs/lab_week1_session5.qmd) | [slides](course6_phenoloom/labs/lab_week1_session5_slides.html) | [R](course6_phenoloom/code/lab_week1_session5.R) |
+
+## Course 7 — HyperLoom and hyperspectral data
+
+| Week | # | Topic | Article | Slides | Script |
+|---|---|---|---|---|---|
+| 1 | 1 | Keep wavelength and array axes aligned | [lab](course7_hyperloom/labs/lab_week1_session1.qmd) | [slides](course7_hyperloom/labs/lab_week1_session1_slides.html) | [R](course7_hyperloom/code/lab_week1_session1.R) |
+| 1 | 2 | Dark and white references for reflectance | [lab](course7_hyperloom/labs/lab_week1_session2.qmd) | [slides](course7_hyperloom/labs/lab_week1_session2_slides.html) | [R](course7_hyperloom/code/lab_week1_session2.R) |
+| 1 | 3 | Smoothing a spectrum without losing its peaks | [lab](course7_hyperloom/labs/lab_week1_session3.qmd) | [slides](course7_hyperloom/labs/lab_week1_session3_slides.html) | [R](course7_hyperloom/code/lab_week1_session3.R) |
+| 1 | 4 | Region boundaries and spectral summaries | [lab](course7_hyperloom/labs/lab_week1_session4.qmd) | [slides](course7_hyperloom/labs/lab_week1_session4_slides.html) | [R](course7_hyperloom/code/lab_week1_session4.R) |
+| 1 | 5 | Group-aware validation for repeated spectra | [lab](course7_hyperloom/labs/lab_week1_session5.qmd) | [slides](course7_hyperloom/labs/lab_week1_session5_slides.html) | [R](course7_hyperloom/code/lab_week1_session5.R) |
+
+## Course 8 — DICOM image analysis and measurement
+
+| Week | # | Topic | Article | Slides | Script |
+|---|---|---|---|---|---|
+| 1 | 1 | Read a DICOM header and group a series | [lab](course8_dicom/labs/lab_week1_session1.qmd) | [slides](course8_dicom/labs/lab_week1_session1_slides.html) | [R](course8_dicom/code/lab_week1_session1.R) |
+| 1 | 2 | Map row and column offsets to physical space | [lab](course8_dicom/labs/lab_week1_session2.qmd) | [slides](course8_dicom/labs/lab_week1_session2_slides.html) | [R](course8_dicom/code/lab_week1_session2.R) |
+| 1 | 3 | Separate stored values from display windows | [lab](course8_dicom/labs/lab_week1_session3.qmd) | [slides](course8_dicom/labs/lab_week1_session3_slides.html) | [R](course8_dicom/code/lab_week1_session3.R) |
+| 1 | 4 | Measure mask area with unequal pixel spacing | [lab](course8_dicom/labs/lab_week1_session4.qmd) | [slides](course8_dicom/labs/lab_week1_session4_slides.html) | [R](course8_dicom/code/lab_week1_session4.R) |
+| 1 | 5 | Compare overlap and volume in a stack | [lab](course8_dicom/labs/lab_week1_session5.qmd) | [slides](course8_dicom/labs/lab_week1_session5_slides.html) | [R](course8_dicom/code/lab_week1_session5.R) |
+
+## Research environments and responsible practice · Courses 9–10
+
+## Course 9 — Servers, containers and research environments
+
+| Week | # | Topic | Article | Slides | Script |
+|---|---|---|---|---|---|
+| 1 | 1 | Size a small research server and choose its services | [lab](course9_environments/labs/lab_week1_session1.qmd) | [slides](course9_environments/labs/lab_week1_session1_slides.html) | [R](course9_environments/code/lab_week1_session1.R) |
+| 1 | 2 | Build a repeatable analysis container | [lab](course9_environments/labs/lab_week1_session2.qmd) | [slides](course9_environments/labs/lab_week1_session2_slides.html) | [R](course9_environments/code/lab_week1_session2.R) |
+| 1 | 3 | Compose services with limited access | [lab](course9_environments/labs/lab_week1_session3.qmd) | [slides](course9_environments/labs/lab_week1_session3_slides.html) | [R](course9_environments/code/lab_week1_session3.R) |
+| 1 | 4 | Maintain a service and investigate a failed check | [lab](course9_environments/labs/lab_week1_session4.qmd) | [slides](course9_environments/labs/lab_week1_session4_slides.html) | [R](course9_environments/code/lab_week1_session4.R) |
+| 1 | 5 | Restore a project and prove that it works | [lab](course9_environments/labs/lab_week1_session5.qmd) | [slides](course9_environments/labs/lab_week1_session5_slides.html) | [R](course9_environments/code/lab_week1_session5.R) |
+
+## Course 10 — Responsible use of augmented and artificial intelligence in research
+
+| Week | # | Topic | Article | Slides | Script |
+|---|---|---|---|---|---|
+| 1 | 1 | Set boundaries for augmented research work | [lab](course10_responsible_tools/labs/lab_week1_session1.qmd) | [slides](course10_responsible_tools/labs/lab_week1_session1_slides.html) | [R](course10_responsible_tools/code/lab_week1_session1.R) |
+| 1 | 2 | Evaluate extraction against a held-out reference | [lab](course10_responsible_tools/labs/lab_week1_session2.qmd) | [slides](course10_responsible_tools/labs/lab_week1_session2_slides.html) | [R](course10_responsible_tools/code/lab_week1_session2.R) |
+| 1 | 3 | Check citations against the underlying evidence | [lab](course10_responsible_tools/labs/lab_week1_session3.qmd) | [slides](course10_responsible_tools/labs/lab_week1_session3_slides.html) | [R](course10_responsible_tools/code/lab_week1_session3.R) |
+| 1 | 4 | Audit a suggested calculation with counterexamples | [lab](course10_responsible_tools/labs/lab_week1_session4.qmd) | [slides](course10_responsible_tools/labs/lab_week1_session4_slides.html) | [R](course10_responsible_tools/code/lab_week1_session4.R) |
+| 1 | 5 | Review changes and document scientific responsibility | [lab](course10_responsible_tools/labs/lab_week1_session5.qmd) | [slides](course10_responsible_tools/labs/lab_week1_session5_slides.html) | [R](course10_responsible_tools/code/lab_week1_session5.R) |

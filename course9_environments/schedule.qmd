@@ -1,0 +1,13 @@
+---
+title: "Course 9 schedule"
+---
+
+[Return to Research infrastructure](index.qmd) · [All courses](../schedule.qmd)
+
+| Week | # | Topic | Article | Slides | Script |
+|---|---|---|---|---|---|
+| 1 | 1 | Size a small research server and choose its services | [lab](labs/lab_week1_session1.qmd) | [slides](labs/lab_week1_session1_slides.html) | [R](code/lab_week1_session1.R) |
+| 1 | 2 | Build a repeatable analysis container | [lab](labs/lab_week1_session2.qmd) | [slides](labs/lab_week1_session2_slides.html) | [R](code/lab_week1_session2.R) |
+| 1 | 3 | Compose services with limited access | [lab](labs/lab_week1_session3.qmd) | [slides](labs/lab_week1_session3_slides.html) | [R](code/lab_week1_session3.R) |
+| 1 | 4 | Maintain a service and investigate a failed check | [lab](labs/lab_week1_session4.qmd) | [slides](labs/lab_week1_session4_slides.html) | [R](code/lab_week1_session4.R) |
+| 1 | 5 | Restore a project and prove that it works | [lab](labs/lab_week1_session5.qmd) | [slides](labs/lab_week1_session5_slides.html) | [R](code/lab_week1_session5.R) |

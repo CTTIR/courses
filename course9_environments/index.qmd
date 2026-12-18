@@ -1,0 +1,76 @@
+---
+title: "Course 9"
+toc: true
+---
+
+::: {.hero}
+::: {.kicker}
+RESEARCH PRACTICE · ONE WEEK · FIVE LABS
+:::
+# Servers, containers and research environments
+::: {.lead}
+Specify the requirements of a small research service, reproduce it locally and restrict access to its resources. Test recovery in a disposable directory.
+:::
+:::
+
+[Week schedule](schedule.qmd) · [Session one](labs/lab_week1_session1.qmd) · [Weekly checklist](../cheatsheets/course9_environments/cheat_week1.qmd)
+
+## What you will produce
+
+Provide a service diagram, a reproducible container recipe, a maintenance schedule and the results of a recovery exercise conducted in isolation.
+
+## Five days of practice
+
+::: {.card-grid}
+
+::: {.card}
+::: {.kicker}
+Day 1
+:::
+### [Size a small research server and choose its services](labs/lab_week1_session1.qmd)
+Which services need to run together and how much capacity do they need at peak use?
+:::
+
+::: {.card}
+::: {.kicker}
+Day 2
+:::
+### [Build a repeatable analysis container](labs/lab_week1_session2.qmd)
+What evidence would let another researcher rebuild a report six months later?
+:::
+
+::: {.card}
+::: {.kicker}
+Day 3
+:::
+### [Compose services with limited access](labs/lab_week1_session3.qmd)
+Which service actually needs each network connection, writable directory and credential?
+:::
+
+::: {.card}
+::: {.kicker}
+Day 4
+:::
+### [Maintain a service and investigate a failed check](labs/lab_week1_session4.qmd)
+How does a team distinguish a transient failure from a maintenance problem that needs action?
+:::
+
+::: {.card}
+::: {.kicker}
+Day 5
+:::
+### [Restore a project and prove that it works](labs/lab_week1_session5.qmd)
+Could a colleague recover the analysis from a copy if the original server disappeared?
+:::
+
+:::
+
+## Tools and preparation
+
+Linux, Docker Compose, Podman, JupyterHub, PostgreSQL, restic and R. Each lab includes a reproducible R calculation, the corresponding data, a table and a figure. The extensions name any additional packages. Start with [the setup guide](../get_started.qmd) and keep each session in its own directory.
+
+## Assessment
+
+Compare your final submission with the [weekly checklist](../cheatsheets/course9_environments/cheat_week1.qmd). Ask a colleague to reconstruct a numerical result from the source records, identify one assumption that changes the answer and explain a failure case.
+
+[All ten courses](../index.qmd) · [Find a related lab](../overview.qmd)

@@ -40,9 +40,9 @@ Propensity-score and IPTW basics (W3 S4).
 
 ## Background
 
-Traditional regression adjustment fails for time-varying confounders
-that are affected by prior treatment — adjusting for them blocks part of
-the treatment effect, failing to adjust leaves residual confounding.
+Traditional regression adjustment fails when time-varying confounders are
+affected by prior treatment. Adjustment blocks part of the treatment
+effect, whereas omission leaves residual confounding.
 Robins's g-methods solve this by reweighting or standardising in a way
 that respects the temporal order. IV methods exploit a variable that
 affects treatment but not outcome directly; DiD compares changes over
@@ -162,7 +162,7 @@ restriction; DiD: parallel trends; RDD: continuity at the cutoff.
 
 ## Common pitfalls
 
-- Using ordinary regression adjustment for time-varying confounders.
+- Applying conventional regression adjustment to time-varying confounders.
 - Trimming extreme weights silently, hiding model misspecification.
 - Reporting subgroup p-values without multiplicity control as HTE
   evidence.

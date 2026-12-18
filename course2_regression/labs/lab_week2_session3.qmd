@@ -40,8 +40,8 @@ Sessions 1–2 of this week.
 
 ## Background
 
-Blocks and repeated measures share a single idea: some units are more
-similar to themselves than to the rest of the data. In an RCBD, the
+Both blocking and repeated measurement account for the greater similarity
+of observations within a block or an individual unit. In an RCBD, the
 block absorbs nuisance variation (plots in a field, litter in an
 experiment) so the treatment effect can be estimated against a smaller
 error. In repeated-measures designs, subjects serve as their own
@@ -135,7 +135,7 @@ unbalanced designs and longitudinal data.
 
 ## Common pitfalls
 
-- Ignoring the pairing and fitting a two-sample *t*-test.
+- Applying a two-sample *t*-test without accounting for the paired observations.
 - Fitting a random slope that the data cannot identify (tiny cluster
   sizes).
 - Reporting only fixed-effect estimates and omitting the variance

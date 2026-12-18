@@ -40,8 +40,8 @@ Lab 2.4.
 
 ## Background
 
-The continuous distributions in this lab cover the majority of
-routine parametric inference. The normal is the distribution of means
+The continuous distributions examined here form the basis of most routine
+parametric inference. The normal is the distribution of means
 under the central limit theorem. The *t* is what happens to the normal
 when the variance is itself estimated from the data — with more
 uncertainty (smaller *n*), heavier tails. The chi-square is the
@@ -205,7 +205,7 @@ significant even when the distribution is wrong.
 
 ## Common pitfalls
 
-- Reading the centre of a Q-Q plot and ignoring the tails. The tails
+- Restricting assessment of a Q-Q plot to its centre and disregarding the tails. The tails
   are where the interesting departures live.
 - Declaring a distribution wrong on Shapiro-Wilk in a sample of 5000
   when the Q-Q plot is straight.

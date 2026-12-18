@@ -3,7 +3,7 @@
 // vis-network with opacity-based filtering, Pagefind search, native
 // dual-handle range slider (no-op when min==max), heatmap, mobile nav.
 // The data shape is identical (artifacts/graph.json) — only the data
-// model differs (4 courses, no labels axis).
+// model differs (10 courses, no labels axis).
 
 import { createState } from "./state.js";
 import { createGraph, bindResetButton } from "./graph.js";

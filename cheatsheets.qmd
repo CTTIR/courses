@@ -7,19 +7,18 @@ toc: true
 ::: {.kicker}
 ONE PAGE PER WEEK · HTML + PDF
 :::
-# Sixteen one-pagers, one per week
+# Weekly reference sheets
 ::: {.lead}
-Sixteen dense one-pagers — one per week, across the four courses.
+23 reference sheets cover all ten courses.
 View in the browser or download the PDF for printing.
 :::
 :::
 
-Each cheatsheet condenses a week's five sessions into: the key
-decisions, the R functions, the effect sizes or diagnostics to
-report, and a short list of pitfalls. They are not a substitute for
-the labs — but they are what you want next to you when you are
-analysing real data at 6 pm and cannot remember which `glm` family
-you want.
+Each reference sheet summarises the five sessions of a week, including the
+main decisions, R functions, effect sizes or diagnostics to report and
+common sources of error. The sheets complement the labs. Use them,
+for example, to check which `glm` family is appropriate when analysing
+data at 6 pm.
 
 ## Course 1 — Foundations
 
@@ -188,6 +187,18 @@ WEEK 4
 :::
 
 :::
+
+## Additional planning and specialist weeks
+
+| Course | Week | Topic | Download |
+|---|---|---|---|
+| 3 | 5 | Planning with the infer packages | [HTML](cheatsheets/course3_design_causal/cheat_week5.qmd) · [PDF](cheatsheets/course3_design_causal/cheat_week5.pdf) |
+| 5 | 1 | Visual reasoning and interactive graphics | [HTML](cheatsheets/course5_visualisation/cheat_week1.qmd) · [PDF](cheatsheets/course5_visualisation/cheat_week1.pdf) |
+| 6 | 1 | PhenoLoom and spatial image analysis | [HTML](cheatsheets/course6_phenoloom/cheat_week1.qmd) · [PDF](cheatsheets/course6_phenoloom/cheat_week1.pdf) |
+| 7 | 1 | HyperLoom and hyperspectral data | [HTML](cheatsheets/course7_hyperloom/cheat_week1.qmd) · [PDF](cheatsheets/course7_hyperloom/cheat_week1.pdf) |
+| 8 | 1 | DICOM image analysis and measurement | [HTML](cheatsheets/course8_dicom/cheat_week1.qmd) · [PDF](cheatsheets/course8_dicom/cheat_week1.pdf) |
+| 9 | 1 | Servers, containers and research environments | [HTML](cheatsheets/course9_environments/cheat_week1.qmd) · [PDF](cheatsheets/course9_environments/cheat_week1.pdf) |
+| 10 | 1 | Responsible use of augmented and artificial intelligence in research | [HTML](cheatsheets/course10_responsible_tools/cheat_week1.qmd) · [PDF](cheatsheets/course10_responsible_tools/cheat_week1.pdf) |
 
 ## How they're built
 

@@ -38,8 +38,8 @@ Session 1 of this week; basic comfort with ggplot2.
 
 ## Background
 
-Simple linear regression models the mean of a response Y as a linear
-function of a single predictor X. The model is Y = β₀ + β₁X + ε with
+In simple linear regression, the mean of the response Y is modelled as a
+linear function of a single predictor X. The model is Y = β₀ + β₁X + ε with
 the error term ε assumed independent, zero-mean, and of constant
 variance. The slope β₁ is the expected change in Y for a one-unit
 change in X; the intercept β₀ is the expected Y at X = 0, which is
@@ -136,7 +136,7 @@ story, not the variance explained.
 
 ## Common pitfalls
 
-- Extrapolating beyond the range of X.
+- Extrapolating beyond the observed range of X.
 - Interpreting the intercept when X = 0 is nonsensical.
 - Quoting R² without reporting the slope and its interval.
 

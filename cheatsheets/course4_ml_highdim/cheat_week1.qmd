@@ -51,7 +51,7 @@ pc <- prcomp(x, scale. = TRUE)
 summary(pc)   # proportion of variance per PC
 ```
 
-Scale before PCA when variables are on different units.
+Before PCA, scale variables measured in different units.
 
 ## Clustering
 

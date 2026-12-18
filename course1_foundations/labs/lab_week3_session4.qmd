@@ -39,8 +39,9 @@ Labs 2.5, 3.3.
 
 ## Background
 
-The one-sample *t*-test asks whether the mean of a continuous outcome
-differs from a pre-specified value μ₀. It is the inference analogue of
+The one-sample *t*-test assesses whether the population mean of a
+continuous outcome differs from a pre-specified value μ₀. It is the
+inference analogue of
 Table 1: a single-column calculation asking whether the sample is
 consistent with a named population mean. The test statistic is
 (x̄ − μ₀) / (s/√*n*), compared to a *t* distribution on *n* − 1
@@ -169,8 +170,7 @@ riff on it; the rigidity at this stage is the anchor.
 
 ## Common pitfalls
 
-- Running a one-sided test to "rescue" a borderline two-sided
-  *p*-value.
+- Choosing a one-sided test to "rescue" a borderline two-sided *p*-value.
 - Reporting the *p*-value without the mean difference and its CI.
 - Using `prop.test` when the expected count of either outcome is very
   small; use `binom.test` there.

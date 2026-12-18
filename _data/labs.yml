@@ -1,4 +1,4 @@
-# Single source of truth for the 80 lab pages in the four-course
+# Single source of truth for the 115 lab pages in the ten-course
 # curriculum. Each lab is hand-tagged with 4–6 content keywords that
 # reflect the methods, tools, and concepts covered. Build_graph.py
 # additionally derives cross-cutting "method-family" tags from each
@@ -578,3 +578,248 @@ labs:
     week: 4
     session: 5
     tags: ["reporting", "fairness", "reproducibility", "ml", "tripod", "ai-ethics"]
+
+  - id: course3/lab_week5_session1
+    title: "Define the estimand and identify the independent unit"
+    course: course3
+    week: 5
+    session: 1
+    tags: ["paired-data", "effect-size", "inference", "study-design"]
+
+  - id: course3/lab_week5_session2
+    title: "Plan power and verify the integer solution"
+    course: course3
+    week: 5
+    session: 2
+    tags: ["power", "sample-size", "t-test", "simulation"]
+
+  - id: course3/lab_week5_session3
+    title: "Plan recruitment for incomplete observations"
+    course: course3
+    week: 5
+    session: 3
+    tags: ["attrition", "binomial", "design", "missing-data"]
+
+  - id: course3/lab_week5_session4
+    title: "Execute and check a prespecified comparison"
+    course: course3
+    week: 5
+    session: 4
+    tags: ["welch", "inference", "variance", "confidence-interval"]
+
+  - id: course3/lab_week5_session5
+    title: "Report planned contrasts and their uncertainty"
+    course: course3
+    week: 5
+    session: 5
+    tags: ["reporting", "multiplicity", "ggplot2", "inference"]
+
+  - id: course5/lab_week1_session1
+    title: "Position, length and area as quantitative encodings"
+    course: course5
+    week: 1
+    session: 1
+    tags: ["perception", "scales", "graphics", "ggplot2"]
+
+  - id: course5/lab_week1_session2
+    title: "Facets and the meaning of a common scale"
+    course: course5
+    week: 1
+    session: 2
+    tags: ["facets", "regression", "ggplot2", "distributions"]
+
+  - id: course5/lab_week1_session3
+    title: "Uncertainty as intervals, densities and quantile dots"
+    course: course5
+    week: 1
+    session: 3
+    tags: ["uncertainty", "quantiles", "simulation", "visualisation"]
+
+  - id: course5/lab_week1_session4
+    title: "Linking multiple views through selection"
+    course: course5
+    week: 1
+    session: 4
+    tags: ["plotly", "crosstalk", "interaction", "identifiers"]
+
+  - id: course5/lab_week1_session5
+    title: "Colour, luminance and alternatives for print"
+    course: course5
+    week: 1
+    session: 5
+    tags: ["colour", "contrast", "accessibility", "graphics"]
+
+  - id: course6/lab_week1_session1
+    title: "From tiles to an object table"
+    course: course6
+    week: 1
+    session: 1
+    tags: ["phenoloom", "cellspecr", "identifiers", "spatial-data"]
+
+  - id: course6/lab_week1_session2
+    title: "Audit segmentation with controlled mask displacement"
+    course: course6
+    week: 1
+    session: 2
+    tags: ["phenoloom", "segmentation", "dice", "agreement"]
+
+  - id: course6/lab_week1_session3
+    title: "Thresholds, missing signals and denominators"
+    course: course6
+    week: 1
+    session: 3
+    tags: ["phenoloom", "threshold", "gatekeepr", "missing-data"]
+
+  - id: course6/lab_week1_session4
+    title: "Nearest neighbours and edge effects"
+    course: course6
+    week: 1
+    session: 4
+    tags: ["phenoloom", "phenoscapr", "point-patterns", "neighbours"]
+
+  - id: course6/lab_week1_session5
+    title: "Summarise fields at the independent-unit level"
+    course: course6
+    week: 1
+    session: 5
+    tags: ["phenoloom", "cellreportr", "bootstrap", "clustered-data"]
+
+  - id: course7/lab_week1_session1
+    title: "Keep wavelength and array axes aligned"
+    course: course7
+    week: 1
+    session: 1
+    tags: ["hyperloom", "hyperspectr", "arrays", "wavelength"]
+
+  - id: course7/lab_week1_session2
+    title: "Dark and white references for reflectance"
+    course: course7
+    week: 1
+    session: 2
+    tags: ["hyperloom", "calibration", "hyperspectr", "reference"]
+
+  - id: course7/lab_week1_session3
+    title: "Smoothing a spectrum without losing its peaks"
+    course: course7
+    week: 1
+    session: 3
+    tags: ["hyperloom", "smoothing", "signal", "filters"]
+
+  - id: course7/lab_week1_session4
+    title: "Region boundaries and spectral summaries"
+    course: course7
+    week: 1
+    session: 4
+    tags: ["hyperloom", "hyperannotatr", "masks", "sensitivity"]
+
+  - id: course7/lab_week1_session5
+    title: "Group-aware validation for repeated spectra"
+    course: course7
+    week: 1
+    session: 5
+    tags: ["hyperloom", "hypermodr", "validation", "grouped-folds"]
+
+  - id: course8/lab_week1_session1
+    title: "Read a DICOM header and group a series"
+    course: course8
+    week: 1
+    session: 1
+    tags: ["dicom", "metadata", "series", "identifiers"]
+
+  - id: course8/lab_week1_session2
+    title: "Map row and column offsets to physical space"
+    course: course8
+    week: 1
+    session: 2
+    tags: ["dicom", "geometry", "spacing", "coordinates"]
+
+  - id: course8/lab_week1_session3
+    title: "Separate stored values from display windows"
+    course: course8
+    week: 1
+    session: 3
+    tags: ["dicom", "display", "intensity", "visualisation"]
+
+  - id: course8/lab_week1_session4
+    title: "Measure mask area with unequal pixel spacing"
+    course: course8
+    week: 1
+    session: 4
+    tags: ["dicom", "masks", "measurement", "pixel-spacing"]
+
+  - id: course8/lab_week1_session5
+    title: "Compare overlap and volume in a stack"
+    course: course8
+    week: 1
+    session: 5
+    tags: ["dicom", "segmentation", "validation", "volume"]
+
+  - id: course9/lab_week1_session1
+    title: "Size a small research server and choose its services"
+    course: course9
+    week: 1
+    session: 1
+    tags: ["server", "capacity", "infrastructure", "reproducibility"]
+
+  - id: course9/lab_week1_session2
+    title: "Build a repeatable analysis container"
+    course: course9
+    week: 1
+    session: 2
+    tags: ["docker", "podman", "reproducibility", "environments"]
+
+  - id: course9/lab_week1_session3
+    title: "Compose services with limited access"
+    course: course9
+    week: 1
+    session: 3
+    tags: ["compose", "containers", "permissions", "deployment"]
+
+  - id: course9/lab_week1_session4
+    title: "Maintain a service and investigate a failed check"
+    course: course9
+    week: 1
+    session: 4
+    tags: ["operations", "updates", "monitoring", "reliability"]
+
+  - id: course9/lab_week1_session5
+    title: "Restore a project and prove that it works"
+    course: course9
+    week: 1
+    session: 5
+    tags: ["backup", "recovery", "integrity", "reproducibility"]
+
+  - id: course10/lab_week1_session1
+    title: "Set boundaries for augmented research work"
+    course: course10
+    week: 1
+    session: 1
+    tags: ["research-integrity", "language-models", "privacy", "governance"]
+
+  - id: course10/lab_week1_session2
+    title: "Evaluate extraction against a held-out reference"
+    course: course10
+    week: 1
+    session: 2
+    tags: ["evaluation", "recall", "precision", "language-models"]
+
+  - id: course10/lab_week1_session3
+    title: "Check citations against the underlying evidence"
+    course: course10
+    week: 1
+    session: 3
+    tags: ["citations", "source-verification", "evidence", "reporting"]
+
+  - id: course10/lab_week1_session4
+    title: "Audit a suggested calculation with counterexamples"
+    course: course10
+    week: 1
+    session: 4
+    tags: ["code-review", "testing", "weighted-mean", "reproducibility"]
+
+  - id: course10/lab_week1_session5
+    title: "Review changes and document scientific responsibility"
+    course: course10
+    week: 1
+    session: 5
+    tags: ["reproducibility", "agreement", "disclosure", "reporting"]

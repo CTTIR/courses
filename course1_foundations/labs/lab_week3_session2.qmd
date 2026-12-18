@@ -39,8 +39,8 @@ Lab 3.1.
 
 ## Background
 
-Classical inference writes down the sampling distribution of an
-estimator analytically, usually by invoking the central limit theorem
+In classical inference, the sampling distribution of an estimator is
+derived analytically, usually by invoking the central limit theorem
 and assuming a parametric family for the data. Resampling methods
 replace this step with computation. A bootstrap confidence interval
 for a statistic is built by drawing repeated samples *with replacement*

@@ -39,8 +39,9 @@ Probability basics and conjugacy from Course 1.
 
 ## Background
 
-Frequentist testing controls the long-run rate of falsely rejecting a
-true null across repeated experiments; the α = 0.05 convention is a
+Frequentist testing controls the long-run rate of false rejections of a
+true null hypothesis across repeated experiments, and the α = 0.05
+convention is a
 statement about procedure, not about the current dataset. Bayesian
 inference instead returns a posterior distribution of the unknown and
 turns that into a decision by weighing costs. For a binomial proportion
@@ -157,8 +158,8 @@ interest.
 
 ## Common pitfalls
 
-- Treating a 95% credible interval as a 95% confidence interval; they
-  are calibrated for different inferences.
+- Interpreting a 95% credible interval as a 95% confidence interval. The two
+  intervals are calibrated for different types of inference.
 - Choosing a prior that pushes the posterior toward the desired
   decision and not reporting the sensitivity.
 - Comparing a one-sided Bayesian tail probability to a two-sided

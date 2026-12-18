@@ -1,0 +1,136 @@
+---
+title: "Week 1, Session 4 — Region boundaries and spectral summaries"
+subtitle: "Course 7 · HyperLoom"
+date: "2026-12-18"
+date-modified: "2026-12-18"
+description: "How strongly does a regional summary depend on the chosen boundary?"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    code-overflow: wrap
+    date-format: "YYYY-MM-DD"
+  revealjs:
+    output-file: "lab_week1_session4_slides.html"
+    theme: [default, ../../assets/slides.scss]
+    slide-number: c/t
+    scrollable: true
+    progress: true
+    transition: none
+    preview-links: auto
+---
+
+## How strongly does a regional summary depend on the chosen boundary?
+
+The simulated image plane has a smooth, bright central region and darker peripheral regions. Draw three concentric regions on the same image and predict which one will have the largest mean. A larger region represents a different spatial population even when it contains every point of the smaller region.
+
+## Design the comparison
+
+Calculate distance from the chosen centre for each pixel. A radius defines membership through an inclusive inequality. Count selected pixels, compute their mean and calculate their median. The positions are integer pixel centres, so the count changes in steps. A continuous formula for the area of a circle will not usually reproduce the exact count.
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<figure class="example-lab" aria-label="Region boundaries and spectral summaries">
+<h3>Explore the comparison</h3>
+<img class="example-static" src="../examples/lab_week1_session4/figure.png" alt="Count, Mean, Median by Radius. The complete data table follows.">
+<details><summary>Results table · 11 rows</summary>
+<div class="example-table" tabindex="0" role="region" aria-label="Comparison values"><table><thead><tr><th scope="col">Radius</th><th scope="col">Count</th><th scope="col">Mean</th><th scope="col">Median</th></tr></thead><tbody><tr><th scope="row">3</th><td>29</td><td>0.93125</td><td>0.925961</td></tr><tr><th scope="row">4</th><td>49</td><td>0.888623</td><td>0.884196</td></tr><tr><th scope="row">5</th><td>81</td><td>0.824489</td><td>0.818731</td></tr><tr><th scope="row">6</th><td>113</td><td>0.767719</td><td>0.769866</td></tr><tr><th scope="row">7</th><td>149</td><td>0.709707</td><td>0.680712</td></tr><tr><th scope="row">8</th><td>197</td><td>0.641335</td><td>0.611214</td></tr><tr><th scope="row">9</th><td>253</td><td>0.573171</td><td>0.540433</td></tr><tr><th scope="row">10</th><td>317</td><td>0.507584</td><td>0.463369</td></tr><tr><th scope="row">11</th><td>377</td><td>0.456143</td><td>0.391229</td></tr><tr><th scope="row">12</th><td>441</td><td>0.409633</td><td>0.351286</td></tr><tr><th scope="row">13</th><td>529</td><td>0.357021</td><td>0.270443</td></tr></tbody></table></div></details>
+<div class="example-links"><a href="../code/lab_week1_session4.R" download>R script</a><a href="../examples/lab_week1_session4/data.csv" download>Input CSV</a><a href="../examples/lab_week1_session4/table.csv" download>Results CSV</a><a href="../examples/lab_week1_session4/figure.png" download>Figure PNG</a></div>
+</figure>
+```
+
+:::
+
+::: {.content-visible when-format="revealjs"}
+
+## Inspect the data
+
+![Count, Mean, Median by Radius](../examples/lab_week1_session4/figure.png){height=440}
+
+:::
+
+## Interpret the result
+
+At a radius of three the region contains twenty-nine pixels with a mean near 0.931. A radius of thirteen gives 529 pixels and a mean near 0.357. The median also falls but follows a different path. Differences in the tails of the intensity distribution affect the mean and median in different ways.
+
+## Change one assumption
+
+Use the hyperannotatR extension to inspect label counts from its separate demonstration project. Keep the distinction between a multiclass label and a binary inclusion indicator. Try translating the centre of the synthetic region by two pixels. For a cube, apply each membership rule at the same coordinates across every band and check the registration first.
+
+::: {.content-visible when-format="html"}
+
+## Peer review exercise
+
+As the radius increases, mark the ring of newly included pixels in colour. Compute the mean for that ring alone and recover the mean of the larger region as a count-weighted average. Compare the same calculation with medians. Explain why the summary of the original region and the ring may be insufficient to reconstruct the larger median.
+
+
+
+## Reproduce the calculation
+
+Run the script in a new working directory to save the input records, the comparison table and the figure. The main calculation runs independently of the optional extension, for which the required packages are listed in the final block.
+
+```r
+set.seed(2074)
+dat <- expand.grid(x=1:30,y=1:30)
+dat$value <- with(dat,exp(-((x-15)^2+(y-15)^2)/65))
+dat$distance <- with(dat,sqrt((x-15)^2+(y-15)^2))
+compare <- function(r) {
+ v <- dat$value[dat$distance<=r]
+ data.frame(Radius=r,Count=length(v),Mean=mean(v),Median=median(v))
+}
+tab <- do.call(rbind,lapply(3:13,compare))
+stopifnot(all(diff(tab$Count)>0))
+
+stopifnot(nrow(tab)>1,all(is.finite(as.matrix(tab[-1]))))
+print(tab,row.names=FALSE,digits=5)
+
+write.csv(dat, "data.csv", row.names = FALSE)
+write.csv(tab, "table.csv", row.names = FALSE)
+draw_panels <- function(t) {
+  cols <- c("#006F73", "#9B4431", "#494E9D", "#764170")
+  old <- par(mfrow = c(ncol(t) - 1, 1), mar = c(3, 5, 2, 1),
+             las = 1, fg = "#21434A", col.axis = "#21434A")
+  on.exit(par(old))
+  rows <- seq_len(nrow(t))
+  ticks <- unique(round(seq(1, nrow(t), length.out = min(7, nrow(t)))))
+  for (j in seq_len(ncol(t) - 1)) {
+    y <- t[[j + 1]]
+    plot(rows, y, type = "n", xlab = "", ylab = "", xaxt = "n",
+         bty = "n", ylim = range(c(0, y)))
+    abline(h = axTicks(2), col = "#DFE9E9")
+    axis(1, at = ticks, labels = t[[1]][ticks], tick = FALSE)
+    segments(rows, 0, rows, y, col = cols[j], lwd = 2)
+    points(rows, y, pch = 19, cex = 1.3, col = cols[j])
+    title(main = names(t)[j + 1], adj = 0, col.main = cols[j])
+  }
+}
+png("figure.png", width = 1120, height = 340 * (ncol(tab) - 1),
+    res = 130, bg = "white")
+draw_panels(tab)
+dev.off()
+
+# Optional cross-check or extension in a separate package environment.
+needed <- c("hyperannotatR", "magick")
+if (all(vapply(needed,requireNamespace,logical(1),quietly=TRUE))) {
+  project <- hyperannotatR::at_example_project()
+  labels <- hyperannotatR::at_mask(project,type="multiclass")
+  print(table(as.integer(labels)))
+} else {
+  message("Optional extension skipped. Packages needed: ",paste(needed,collapse=", "))
+}
+```
+
+:::
+
+## Hand-in
+
+Submit the membership rule and a sensitivity plot. Distinguish the effect of boundary placement from a change in signal at a fixed point. Preserve the region definition alongside the reported curve.
+
+## Continue
+
+- [Per-value statistics of a mask · hyperannotatR](https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-mask-stats.html)
+- [Round trips between a rectangular mask and a padded canvas · qupflowR](https://cttir.github.io/tutorials/tutorials/spectral-imaging/qupflowr-qp-hsi-mask.html)
+
+[Course 7](../index.qmd) · [Schedule](../schedule.qmd) · [R script](../code/lab_week1_session4.R) · [Next session](lab_week1_session5.qmd)

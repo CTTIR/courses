@@ -44,7 +44,7 @@ Biological vs statistical significance: "*p* < 0.05" ≠ "effect matters".
 | Interval | °C | mean, SD |
 | Ratio | kg, time | mean, SD, ratios |
 
-Accuracy ≠ precision. Bias shifts the target; variance spreads the shots.
+Accuracy ≠ precision. Bias describes systematic deviation from the target. Variance describes dispersion.
 
 ## Tidy data
 

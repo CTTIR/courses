@@ -39,9 +39,10 @@ Multiple-testing basics from Course 1.
 
 ## Background
 
-Multiple-testing corrections come in two families: family-wise error
-rate (Bonferroni, Holm) control the probability of *any* false
-discovery; false-discovery rate methods (Benjamini–Hochberg, Storey's
+Multiple-testing corrections fall into two groups. Procedures controlling
+the family-wise error rate (Bonferroni, Holm) limit the probability of
+*any* false discovery, whereas false-discovery rate methods
+(Benjamini–Hochberg, Storey's
 *q*-value) control the *proportion* of false discoveries among the
 discoveries. FDR is the appropriate target for the typical screen with
 thousands of simultaneous tests and a tolerance for some false
@@ -152,7 +153,7 @@ for analyses that were tried but not reported.
 
 ## Common pitfalls
 
-- Reporting nominal *p* < 0.05 cut-offs in a high-dimensional screen.
+- Using nominal *p* < 0.05 thresholds to report the results of a high-dimensional screen.
 - Applying BH to a set of tests that are not approximately independent
   or positive-dependent.
 - Treating knockoffs as a drop-in for *p*-values without checking the

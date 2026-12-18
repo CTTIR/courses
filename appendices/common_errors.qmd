@@ -9,8 +9,7 @@ APPENDIX · COMMON ERRORS
 :::
 # Common errors
 ::: {.lead}
-A field guide to the R, Quarto, and `renv` errors that will bite you
-first.
+Common errors encountered when first using R, Quarto and `renv`.
 :::
 :::
 

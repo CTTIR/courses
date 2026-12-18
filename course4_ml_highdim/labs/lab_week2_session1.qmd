@@ -39,8 +39,9 @@ CV from Session 1; regularisation from Session 2.
 
 ## Background
 
-Tree-based models divide feature space by axis-aligned splits and fit a
-constant within each region. A single tree is interpretable but high
+In tree-based models, axis-aligned splits partition the feature space into
+regions. A constant is fitted within each region. A single tree is
+interpretable but high
 variance; averaging many trees with resampling and random feature
 subsets gives random forests, which are among the strongest off-the-shelf
 methods on tabular data. Gradient boosting takes a different route: it
@@ -160,7 +161,7 @@ variability. The example is pedagogical, not a benchmark.
 
 ## Common pitfalls
 
-- Reporting the training error of a forest; always use OOB or CV.
+- Reporting the training error of a forest. Always assess error using OOB or CV.
 - Trusting Gini/gain importance for correlated predictors.
 - Letting xgboost overfit with low `eta` and high `nrounds` without
   early stopping.

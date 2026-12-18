@@ -38,9 +38,9 @@ Course 2 regression; basic familiarity with the `ts` class.
 
 ## Background
 
-A time series differs from cross-sectional data in one crucial way:
-observations close in time are correlated with one another, so
-standard errors based on independence are wrong. Classical
+In a time series, observations obtained at short intervals are often
+correlated. In the presence of such correlation, standard errors calculated
+under the assumption of independence are inappropriate. Classical
 decomposition splits a series into a slowly varying trend, a
 periodic seasonal component, and a residual. ARIMA models capture
 the residual autocorrelation with autoregressive and moving-average
@@ -150,8 +150,8 @@ interpretation.
 
 ## Common pitfalls
 
-- Using daily ARIMA on weekly-seasonal data without telling the
-  model the period.
+- Fitting a daily ARIMA model to data with weekly seasonality without
+  specifying the period.
 - Calling every bump a change-point; penalise harder and re-run.
 - Using `lm()` on a time series as if residuals were independent.
 - Forecasting far beyond the observed period without widening the

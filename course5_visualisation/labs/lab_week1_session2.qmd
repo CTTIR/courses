@@ -1,0 +1,128 @@
+---
+title: "Week 1, Session 2 — Facets and the meaning of a common scale"
+subtitle: "Course 5 · Visualisation"
+date: "2026-12-18"
+date-modified: "2026-12-18"
+description: "Which comparisons survive when each panel is allowed to choose its own axis limits?"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    code-overflow: wrap
+    date-format: "YYYY-MM-DD"
+  revealjs:
+    output-file: "lab_week1_session2_slides.html"
+    theme: [default, ../../assets/slides.scss]
+    slide-number: c/t
+    scrollable: true
+    progress: true
+    transition: none
+    preview-links: auto
+---
+
+## Which comparisons survive when each panel is allowed to choose its own axis limits?
+
+Consider six scatter plots displayed side by side on a wall. From a distance, a positive relationship may be apparent in each panel. Moving closer reveals that their centres differ considerably. Decide whether the primary comparison concerns the relationship within a group or the absolute level across groups before choosing the scales.
+
+## Design the comparison
+
+Generate equal-sized groups and give each its own intercept shift. Estimate a simple slope separately within every group and store the mean and spread of the response alongside it. The summary table lets us distinguish a tall cloud of points from a steep line. Identical aspect ratios are necessary if visual angles are intended to carry meaning.
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<figure class="example-lab" aria-label="Facets and the meaning of a common scale">
+<h3>Explore the comparison</h3>
+<img class="example-static" src="../examples/lab_week1_session2/figure.png" alt="Mean, SD, Slope by Group. The complete data table follows.">
+<details><summary>Results table · 6 rows</summary>
+<div class="example-table" tabindex="0" role="region" aria-label="Comparison values"><table><thead><tr><th scope="col">Group</th><th scope="col">Mean</th><th scope="col">SD</th><th scope="col">Slope</th></tr></thead><tbody><tr><th scope="row">A</th><td>-1.20077</td><td>0.622619</td><td>0.440403</td></tr><tr><th scope="row">B</th><td>-0.844221</td><td>1.02836</td><td>0.893042</td></tr><tr><th scope="row">C</th><td>-0.258374</td><td>0.757685</td><td>0.608864</td></tr><tr><th scope="row">D</th><td>0.240513</td><td>0.56022</td><td>0.300866</td></tr><tr><th scope="row">E</th><td>0.802756</td><td>0.690833</td><td>0.514738</td></tr><tr><th scope="row">F</th><td>0.848114</td><td>0.400119</td><td>0.170234</td></tr></tbody></table></div></details>
+<div class="example-links"><a href="../code/lab_week1_session2.R" download>R script</a><a href="../examples/lab_week1_session2/data.csv" download>Input CSV</a><a href="../examples/lab_week1_session2/table.csv" download>Results CSV</a><a href="../examples/lab_week1_session2/figure.png" download>Figure PNG</a></div>
+</figure>
+```
+
+:::
+
+::: {.content-visible when-format="revealjs"}
+
+## Inspect the data
+
+![Mean, SD, Slope by Group](../examples/lab_week1_session2/figure.png){height=440}
+
+:::
+
+## Interpret the result
+
+The means in groups A and F are near minus 1.20 and plus 0.85. Their fitted slopes are approximately 0.44 and 0.17. In the shared-scale figure these two comparisons can coexist. Allowing a different vertical scale in every panel can enlarge local structure while hiding the shift in mean. Changing the plot height can also make the same slope appear steeper.
+
+## Change one assumption
+
+In the ggplot2 code replace the faceting call with a version using free vertical scales. Add the group means as horizontal reference lines and mark the sample count on each panel. Restore the common scales and introduce one extreme observation. Explain how clipping, coordinate zoom and filtering differ for a fitted line.
+
+::: {.content-visible when-format="html"}
+
+## Peer review exercise
+
+Print each panel on a separate sheet and align the lower edges. Exchange the vertical limits for the observed range in each panel and repeat the comparison. Record the change in vertical distance covered by a one-unit increase. Under what circumstances would this be useful for inspecting shape, and what warning belongs next to the figure?
+
+
+
+## Reproduce the calculation
+
+Run the script in a new working directory to save the input records, the comparison table and the figure. The main calculation runs independently of the optional extension, for which the required packages are listed in the final block.
+
+```r
+set.seed(2052)
+dat <- data.frame(group=rep(LETTERS[1:6],each=18),x=rnorm(108))
+dat$y <- dat$x*rnorm(108,.5,.25)+rnorm(108,sd=.5)+
+         rep(seq(-1,1,length.out=6),each=18)
+tab <- do.call(rbind,lapply(split(dat,dat$group),function(d)
+ data.frame(Group=d$group[1],Mean=mean(d$y),SD=sd(d$y),
+            Slope=unname(coef(lm(y~x,d))[2]))))
+if (requireNamespace("ggplot2",quietly=TRUE)) {
+ p <- ggplot2::ggplot(dat,ggplot2::aes(x,y))+ggplot2::geom_point()+
+  ggplot2::facet_wrap(~group)+ggplot2::geom_smooth(method="lm",formula=y~x,se=FALSE)
+ print(p)
+}
+
+stopifnot(nrow(tab)>1,all(is.finite(as.matrix(tab[-1]))))
+print(tab,row.names=FALSE,digits=5)
+
+write.csv(dat, "data.csv", row.names = FALSE)
+write.csv(tab, "table.csv", row.names = FALSE)
+draw_panels <- function(t) {
+  cols <- c("#006F73", "#9B4431", "#494E9D", "#764170")
+  old <- par(mfrow = c(ncol(t) - 1, 1), mar = c(3, 5, 2, 1),
+             las = 1, fg = "#21434A", col.axis = "#21434A")
+  on.exit(par(old))
+  rows <- seq_len(nrow(t))
+  ticks <- unique(round(seq(1, nrow(t), length.out = min(7, nrow(t)))))
+  for (j in seq_len(ncol(t) - 1)) {
+    y <- t[[j + 1]]
+    plot(rows, y, type = "n", xlab = "", ylab = "", xaxt = "n",
+         bty = "n", ylim = range(c(0, y)))
+    abline(h = axTicks(2), col = "#DFE9E9")
+    axis(1, at = ticks, labels = t[[1]][ticks], tick = FALSE)
+    segments(rows, 0, rows, y, col = cols[j], lwd = 2)
+    points(rows, y, pch = 19, cex = 1.3, col = cols[j])
+    title(main = names(t)[j + 1], adj = 0, col.main = cols[j])
+  }
+}
+png("figure.png", width = 1120, height = 340 * (ncol(tab) - 1),
+    res = 130, bg = "white")
+draw_panels(tab)
+dev.off()
+```
+
+:::
+
+## Hand-in
+
+Deliver two versions with the same observations. Write a precise question that each version answers well and identify one comparison the reader should avoid.
+
+## Continue
+
+- [Group means and changes within groups](https://cttir.github.io/tutorials/tutorials/regression-modelling/group-mean-centering.html)
+- [Faceting in ggplot2](https://ggplot2.tidyverse.org/reference/facet_wrap.html)
+
+[Course 5](../index.qmd) · [Schedule](../schedule.qmd) · [R script](../code/lab_week1_session2.R) · [Next session](lab_week1_session3.qmd)

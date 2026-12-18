@@ -38,23 +38,22 @@ R, RStudio, and Quarto installed (see [Get started](../../get_started.qmd)).
 
 ## Background
 
-Statistics is a thread running through a longer process that begins
-before a dataset exists. The research workflow — Question → Measurements
+Statistical considerations enter the research process before any data are
+available. The research workflow — Question → Measurements
 → Design → Acquisition → Description → Analysis → Interpretation →
-Validation → Knowledge — names the stages of that process and makes
-clear that errors made at one stage are paid for at the next. A
+Validation → Knowledge — illustrates how errors introduced at one stage
+affect the next. A
 well-posed question protects you from a bad design; a good design
 protects you from a noisy dataset; a clean dataset protects you from
-needing exotic methods. Much of what looks like statistical failure in
-the literature is in fact a workflow failure three stages earlier.
+needing exotic methods. Many apparent statistical errors in published
+studies originate three stages earlier in the research process.
 
 ::: {.content-visible when-format="html"}
-The workflow also organises how you write up the work. The Introduction
+The same sequence determines the structure of the study report. The Introduction
 names the question; the Methods describe the measurements, design, and
 analysis; the Results describe the data and the inference; the
-Discussion interprets. When you plan an analysis in this order, the
-paper nearly writes itself. When you skip a stage, reviewers notice
-exactly which one.
+Discussion interprets. Planning the analysis in this order facilitates
+reporting. A missing step is usually apparent during peer review.
 :::
 
 ## Setup
@@ -141,8 +140,8 @@ presentation. Most reviewers catch this, most readers do not.
 
 ## Common pitfalls
 
-- Skipping the description stage and running a test on data you have
-  never plotted.
+- Omitting the descriptive assessment and testing data without first plotting
+  them.
 - Reporting a *p*-value without an effect size and interval.
 - Conflating biological and statistical significance.
 - Treating the research workflow as optional once data are in hand.

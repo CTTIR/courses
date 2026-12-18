@@ -1,12 +1,21 @@
 # #courses
 
-A four-course biostatistics programme in R and Quarto, hosted on GitHub Pages.
+A ten-course research programme in R and Quarto, hosted on GitHub Pages.
 Standalone courses site, referenced from the owner's main website.
 
 - Course 1 — Foundations of Biostatistics with R
 - Course 2 — Regression, ANOVA & Model Diagnostics
 - Course 3 — Study Design, Longitudinal Data & Causal Inference
 - Course 4 — Modern Statistical Learning & High-Dimensional Biomedicine
+
+- Course 5 — Visual reasoning and interactive graphics
+- Course 6 — PhenoLoom and spatial image analysis
+- Course 7 — HyperLoom and hyperspectral data
+- Course 8 — DICOM image analysis and measurement
+- Course 9 — Servers, containers and research environments
+- Course 10 — Responsible use of augmented and artificial intelligence in research
+
+23 weeks and 115 labs. Course 3 includes a dedicated planning week. Courses 5 to 8 are specialisations. Courses 9 and 10 cover research environments and responsible practice.
 
 Every inference lab follows the five-step template:
 Hypothesis → Visualise → Assumptions → Conduct → Conclude.
@@ -82,14 +91,14 @@ The prose of this course is licensed under [CC BY 4.0](https://creativecommons.o
 
 If you use this curriculum in your own teaching or research, please cite it as:
 
-> Heller, R. (2026). *Biostatistics Courses: A Four-Course Programme in R and Quarto.* https://cttir.github.io/courses/
+> Heller, R. (2026). *Biostatistics Courses: A Ten-Course Programme in R and Quarto.* https://cttir.github.io/courses/
 
 BibTeX:
 
 ```bibtex
 @misc{heller2026courses,
   author       = {Heller, R.},
-  title        = {Biostatistics Courses: A Four-Course Programme in R and Quarto},
+  title        = {Biostatistics Courses: A Ten-Course Programme in R and Quarto},
   year         = {2026},
   howpublished = {\url{https://cttir.github.io/courses/}},
   note         = {CTTIR/courses; prose CC BY 4.0, code MIT}

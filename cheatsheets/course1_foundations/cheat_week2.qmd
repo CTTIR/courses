@@ -28,7 +28,7 @@ prop.table(table(df$x, df$y), margin = 1)
 
 $P(A \mid B) = \dfrac{P(B \mid A) P(A)}{P(B)}$
 
-In odds form: **posterior odds = prior odds × likelihood ratio.**
+Expressed in terms of odds, Bayes' theorem gives **posterior odds = prior odds × likelihood ratio.**
 
 ## Diagnostic testing
 

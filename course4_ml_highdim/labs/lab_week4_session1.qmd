@@ -39,7 +39,7 @@ GLMs from Course 2; multiple testing from Course 1.
 
 ## Background
 
-Bulk RNA-sequencing yields integer counts per gene per sample. Raw
+In bulk RNA-sequencing, an integer count is obtained for each gene in each sample. Raw
 counts are heteroscedastic — variance grows with the mean — and the
 distribution has a long tail. DESeq2 and edgeR model counts as
 negative-binomial, with a gene-specific dispersion shrunk toward a
@@ -207,7 +207,7 @@ PCA or clustering; raw counts should not be used for those tasks.
 
 ## Common pitfalls
 
-- Running a *t*-test on raw counts — the variance structure is wrong.
+- Applying a *t*-test to raw counts despite the inappropriate variance structure.
 - Filtering genes after seeing the results (data-driven filters are
   fine only if applied before testing).
 - Forgetting to include batch or library-size terms in the design.

@@ -40,9 +40,7 @@ Week 3 Session 1 on binary logistic regression.
 
 ## Background
 
-Ordinal outcomes — pain scales, tumour stages, Likert items — carry
-more information than a dichotomised version and usually less than a
-continuous version. The proportional-odds model (`polr`) assumes the
+Ordinal outcomes, such as pain scales, tumour stages and Likert items, retain more information than their dichotomised counterparts and usually less than continuous measurements. The proportional-odds model (`polr`) assumes the
 effect of each predictor is the same across all cumulative splits of
 the response; the single coefficient is the log cumulative odds ratio.
 Multinomial logistic regression makes no such constraint and fits a
@@ -157,8 +155,8 @@ A nice classroom moment: show both models side-by-side and note that
 
 ## Common pitfalls
 
-- Reporting only the odds ratio and ignoring whether proportional-odds
-  holds.
+- Reporting the odds ratio alone without assessing the proportional-odds
+  assumption.
 - Using a multinomial model with a tiny reference category.
 - Treating an ordered outcome as continuous and fitting a linear model.
 

@@ -39,8 +39,9 @@ Course 2 regression; familiarity with `lm()`.
 
 ## Background
 
-Longitudinal data have two sources of variation: differences between
-people and differences over time within a person. A random-intercept
+Variation in longitudinal data arises both from differences between
+individuals and from changes within individuals over time. A
+random-intercept
 model lets each person have their own average level; a random-slope
 model lets each person also have their own rate of change. When the
 slopes genuinely vary, omitting the random slope underestimates the
@@ -152,7 +153,7 @@ mixture of chi-squares. `lmerTest` and `anova()` do this for you.
 
 ## Common pitfalls
 
-- Testing random-effects with REML-based LRTs without refitting.
+- Testing random effects with REML-based LRTs without refitting the models.
 - Ignoring the random slope when slopes clearly vary.
 - Treating the `Intercept` variance as the within-subject error.
 - Using *p*-values from the Wald *z* on small samples.

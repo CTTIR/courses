@@ -39,9 +39,9 @@ The training loop from Session 3.
 
 ## Background
 
-Convolutional neural networks (CNNs) exploit the spatial locality of
-image data: a small filter is slid across the image, producing a
-feature map for each filter. Stacking convolutional layers lets the
+Convolutional neural networks (CNNs) use the local spatial relationships
+within an image. Applying each small filter across the image yields a
+corresponding feature map. Stacking convolutional layers lets the
 network learn increasingly abstract features, from edges to textures to
 whole tissue structures. In biomedical imaging — histopathology,
 radiology, dermatology — CNNs underpin the majority of deep-learning
@@ -183,7 +183,7 @@ is to learn filters that respond to salient features.
 
 ## Common pitfalls
 
-- Applying a CNN to tabular data; locality inductive bias is wasted.
+- Applying a CNN to tabular data without exploiting its inductive bias towards locality.
 - Forgetting input channel and batch dimensions in `torch`.
 - Comparing accuracy of sequence models without specifying the
   tokenisation used.

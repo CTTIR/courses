@@ -36,9 +36,9 @@ None beyond reading a paper.
 
 ## Background
 
-A systematic review is itself a study: it has a protocol, a pre-specified
-search strategy, explicit inclusion and exclusion criteria, and a plan
-for synthesis. The PRISMA 2020 statement is the reporting standard,
+A systematic review is a study with its own protocol, a pre-specified
+search strategy, explicit inclusion and exclusion criteria and a plan for
+synthesis. The PRISMA 2020 statement is the reporting standard,
 which means the diagram showing what you searched, what you excluded,
 and why is not optional. PROSPERO (<https://www.crd.york.ac.uk/prospero/>)
 is the standard registry for review protocols — registering early
@@ -136,7 +136,7 @@ Emphasise the two high-risk items: deduplication and full-text exclusions
 
 ## Common pitfalls
 
-- Ad-hoc searches that cannot be re-run.
+- Conducting ad hoc searches that cannot be reproduced.
 - Failing to double-screen at each stage (reviewer drift).
 - Reporting included-study counts without the flow that produced them.
 

@@ -38,8 +38,8 @@ Basic regression; ANCOVA from Week 3 Session 2.
 
 ## Background
 
-Dichotomising a continuous predictor — *high vs low* — loses
-information in proportion to the variability thrown away. A
+When a continuous predictor is dichotomised as *high vs low*, the loss of
+information is proportional to the variation discarded. A
 well-known rule of thumb is that the median split reduces power in a
 comparison equivalent to throwing away roughly a third of the sample.
 The only time a dichotomy is defensible is when the clinical decision
@@ -158,7 +158,7 @@ to make the power loss visceral.
 
 ## Common pitfalls
 
-- Dichotomising to avoid thinking about the slope.
+- Dichotomising a variable to avoid evaluating the slope.
 - Comparing pre-post within a high-baseline subgroup and calling the
   decline an effect.
 - Using a paired *t*-test on change in a selected subgroup.

@@ -19,7 +19,7 @@ execute: {echo: true, warning: false, message: false}
 For iid samples with finite variance, as $n \to \infty$:
 $\bar X \sim N\!\left(\mu, \sigma / \sqrt n\right)$
 
-Holds roughly by $n \approx 30$ for most non-pathological distributions.
+The approximation generally holds by $n \approx 30$ for most non-pathological distributions.
 
 ## Standard error
 

@@ -40,8 +40,8 @@ Sessions 1–2 of Week 1.
 
 ## Background
 
-Generalised additive models replace the linear term β·X in a regression
-with a smooth function f(X) estimated from the data. The smooth is
+In a generalised additive model, the linear regression term β·X is replaced
+by a smooth function f(X) estimated from the data. The smooth is
 regularised so that wiggliness is penalised; the penalty strength is
 chosen by restricted maximum likelihood or generalised cross-validation.
 The effective degrees of freedom (edf) of the smooth quantifies how
@@ -136,7 +136,7 @@ is approximate.
 
 ## Common pitfalls
 
-- Setting `k` too small and constraining the smooth.
+- Restricting the smooth by choosing too small a value of `k`.
 - Comparing GAMs with AIC as if it were a likelihood-ratio test.
 - Reporting only the smooth without showing its plot.
 

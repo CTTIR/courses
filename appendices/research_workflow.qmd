@@ -14,7 +14,7 @@ replication.
 :::
 :::
 
-Statistics is a thread running through a much longer process. The diagram
+Statistical considerations extend across the research process. The diagram
 below names the stages of that process and links each to the parts of
 the curriculum that cover it in detail. No stage is optional; errors
 made at one are paid for at the next.

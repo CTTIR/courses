@@ -60,7 +60,7 @@ fit <- lm(y ~ treat, data = match.data(m))
 ```
 
 IPTW: weight by $1/\hat{e}_i$ for treated, $1/(1-\hat{e}_i)$ for untreated.
-Stabilised weights stay closer to 1; trim extremes to avoid outliers.
+Stabilised weights remain closer to 1. Trim extreme weights to limit the influence of outliers.
 
 ## G-methods, IV, DiD, RDD
 

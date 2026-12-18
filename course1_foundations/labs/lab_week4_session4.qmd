@@ -39,8 +39,9 @@ Labs 3.4, 4.1.
 
 ## Background
 
-Non-parametric tests make weaker distributional assumptions than the
-parametric tests that dominate the preceding labs. They tend to test
+Compared with the parametric tests used in the preceding labs,
+non-parametric tests require fewer assumptions about the underlying
+distributions. They tend to test
 *exchangeability* of distributions rather than equality of means, and
 they operate on ranks of the data rather than on the raw values. When
 the data are heavily skewed, ordinal, or small-sample, the
@@ -179,7 +180,7 @@ often a cleaner answer than a Wilcoxon on the raw data.
 
 ## Common pitfalls
 
-- Reading a Wilcoxon as a test of medians. It is a test of
+- Interpreting the Wilcoxon test as a test of medians. It is a test of
   distributional shift.
 - Using a rank test when the data are fine on the raw scale, and
   sacrificing power unnecessarily.

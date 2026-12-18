@@ -39,7 +39,7 @@ Binary classification and ROC curves from Course 1; logistic regression.
 
 ## Background
 
-A candidate biomarker is not useful until it is tied to a decision.
+The utility of a candidate biomarker can only be assessed in relation to a specific decision.
 ROC-AUC summarises discrimination across all thresholds but is
 insensitive to *where* on the curve the action happens. Youden's index
 (sensitivity + specificity − 1) picks the threshold that maximises the
@@ -160,7 +160,7 @@ benefit with resampling.
 
 ## Common pitfalls
 
-- Reporting AUC without calibration or decision curves.
+- Reporting the AUC without an assessment of calibration or decision curves.
 - Computing NRI with a categorical risk cut-point and failing to
   disclose the cut-off.
 - Using the same data to develop and evaluate the biomarker (apparent

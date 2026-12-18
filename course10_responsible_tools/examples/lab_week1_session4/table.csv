@@ -1,0 +1,4 @@
+"Case","Candidate","Reference","Error"
+"ordinary",4,4,0
+"unequal",5,6.8,1.8
+"constant",4,4,0

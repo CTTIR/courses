@@ -1,0 +1,76 @@
+---
+title: "Course 8"
+toc: true
+---
+
+::: {.hero}
+::: {.kicker}
+SPECIALISATION · ONE WEEK · FIVE LABS
+:::
+# DICOM image analysis and measurement
+::: {.lead}
+Document the geometry underlying each measurement in a synthetic image series. Compare physical coordinates, display windows, overlap and volume.
+:::
+:::
+
+[Week schedule](schedule.qmd) · [Session one](labs/lab_week1_session1.qmd) · [Weekly checklist](../cheatsheets/course8_dicom/cheat_week1.qmd)
+
+## What you will produce
+
+Record the selected series, spatial units, viewing settings and results of an independent mask comparison on a measurement sheet.
+
+## Five days of practice
+
+::: {.card-grid}
+
+::: {.card}
+::: {.kicker}
+Day 1
+:::
+### [Read a DICOM header and group a series](labs/lab_week1_session1.qmd)
+Do the files in one directory really constitute one ordered image stack?
+:::
+
+::: {.card}
+::: {.kicker}
+Day 2
+:::
+### [Map row and column offsets to physical space](labs/lab_week1_session2.qmd)
+Which physical displacement corresponds to moving one column across a displayed image?
+:::
+
+::: {.card}
+::: {.kicker}
+Day 3
+:::
+### [Separate stored values from display windows](labs/lab_week1_session3.qmd)
+Why can two images with identical stored values appear to have very different contrast?
+:::
+
+::: {.card}
+::: {.kicker}
+Day 4
+:::
+### [Measure mask area with unequal pixel spacing](labs/lab_week1_session4.qmd)
+When does multiplying a pixel count by one squared spacing give the wrong area?
+:::
+
+::: {.card}
+::: {.kicker}
+Day 5
+:::
+### [Compare overlap and volume in a stack](labs/lab_week1_session5.qmd)
+Can two stacks have identical measured volumes and still disagree about location?
+:::
+
+:::
+
+## Tools and preparation
+
+fracimagR, thoraximagR, sonographR, stats and ggplot2. Each lab includes a reproducible R calculation, the corresponding data, a table and a figure. The extensions name any additional packages. Start with [the setup guide](../get_started.qmd) and keep each session in its own directory.
+
+## Assessment
+
+Compare your final submission with the [weekly checklist](../cheatsheets/course8_dicom/cheat_week1.qmd). Ask a colleague to reconstruct a numerical result from the source records, identify one assumption that changes the answer and explain a failure case.
+
+[All ten courses](../index.qmd) · [Find a related lab](../overview.qmd)

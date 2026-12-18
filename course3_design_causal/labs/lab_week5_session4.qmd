@@ -1,0 +1,138 @@
+---
+title: "Week 5, Session 4 — Execute and check a prespecified comparison"
+subtitle: "Course 3 · Design & Causal"
+date: "2026-12-18"
+date-modified: "2026-12-18"
+description: "How does the planned analysis change when the groups have unequal variance?"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    code-overflow: wrap
+    date-format: "YYYY-MM-DD"
+  revealjs:
+    output-file: "lab_week5_session4_slides.html"
+    theme: [default, ../../assets/slides.scss]
+    slide-number: c/t
+    scrollable: true
+    progress: true
+    transition: none
+    preview-links: auto
+---
+
+## How does the planned analysis change when the groups have unequal variance?
+
+Using the recruitment table from the previous session, determine the number of observations available for analysis. The two independent groups comprise thirty-five and twenty-four observations, respectively. Missing entries in the rectangular display are padding. They do not identify pairs. Start by plotting the two distributions separately and marking the scale on each axis.
+
+## Design the comparison
+
+Write the signed contrast as the first mean minus the second. The Welch calculation adds the two estimated variances of the means and approximates the degrees of freedom. A pooled calculation estimates a common residual variance. These assumptions should be considered when specifying the analysis, before inspecting which interval is narrower or which probability is smaller.
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<figure class="example-lab" aria-label="Execute and check a prespecified comparison">
+<h3>Explore the comparison</h3>
+<img class="example-static" src="../examples/lab_week5_session4/figure.png" alt="Difference, Low, High, P by Method. The complete data table follows.">
+<details><summary>Results table · 2 rows</summary>
+<div class="example-table" tabindex="0" role="region" aria-label="Comparison values"><table><thead><tr><th scope="col">Method</th><th scope="col">Difference</th><th scope="col">Low</th><th scope="col">High</th><th scope="col">P</th></tr></thead><tbody><tr><th scope="row">Welch</th><td>0.188629</td><td>-0.496882</td><td>0.874139</td><td>0.583589</td></tr><tr><th scope="row">Pooled</th><td>0.188629</td><td>-0.567486</td><td>0.944744</td><td>0.61931</td></tr></tbody></table></div></details>
+<div class="example-links"><a href="../code/lab_week5_session4.R" download>R script</a><a href="../examples/lab_week5_session4/data.csv" download>Input CSV</a><a href="../examples/lab_week5_session4/table.csv" download>Results CSV</a><a href="../examples/lab_week5_session4/figure.png" download>Figure PNG</a></div>
+</figure>
+```
+
+:::
+
+::: {.content-visible when-format="revealjs"}
+
+## Inspect the data
+
+![Difference, Low, High, P by Method](../examples/lab_week5_session4/figure.png){height=440}
+
+:::
+
+## Interpret the result
+
+In this simulation both methods give a mean difference near 0.19. The Welch interval extends from roughly minus 0.50 to 0.87 and the pooled interval is slightly wider. The more variable group is also the larger one. A common variance estimate can give the smaller group more uncertainty than its own sample variance would suggest. Reverse the group sizes and repeat the exercise.
+
+## Change one assumption
+
+Use the infercalcR method identifier for the Welch test and compare the result with broom on the same numeric vectors. Both inputs must exclude padding. Check that the sign, degrees of freedom, confidence level and alternative are comparable. If a planned sensitivity analysis yields a different conclusion, show both and identify the assumption responsible for the change.
+
+::: {.content-visible when-format="html"}
+
+## Peer review exercise
+
+Before comparing the methods, specify a column heading for each quantity to be reported. Place the sign of the effect in the heading, for example mean of B minus mean of A. Swap the labels in the analysis and check that the interval changes from lower to upper into negative upper to negative lower. Explain why a two-sided probability survives that swap.
+
+
+
+## Reproduce the calculation
+
+Run the script in a new working directory to save the input records, the comparison table and the figure. The main calculation runs independently of the optional extension, for which the required packages are listed in the final block.
+
+```r
+set.seed(2034)
+dat <- data.frame(x=rnorm(35,.5,1.8), y=c(rnorm(24),rep(NA,11)))
+x <- dat$x
+y <- na.omit(dat$y)
+compare <- function(equal) {
+ t <- t.test(x,y,var.equal=equal)
+ c(Difference=mean(x)-mean(y),Low=t$conf.int[1],
+   High=t$conf.int[2],P=t$p.value)
+}
+tab <- data.frame(Method=c("Welch","Pooled"),rbind(compare(FALSE),compare(TRUE)))
+stopifnot(diff(tab$Difference)==0)
+
+stopifnot(nrow(tab)>1,all(is.finite(as.matrix(tab[-1]))))
+print(tab,row.names=FALSE,digits=5)
+
+write.csv(dat, "data.csv", row.names = FALSE)
+write.csv(tab, "table.csv", row.names = FALSE)
+draw_panels <- function(t) {
+  cols <- c("#006F73", "#9B4431", "#494E9D", "#764170")
+  old <- par(mfrow = c(ncol(t) - 1, 1), mar = c(3, 5, 2, 1),
+             las = 1, fg = "#21434A", col.axis = "#21434A")
+  on.exit(par(old))
+  rows <- seq_len(nrow(t))
+  ticks <- unique(round(seq(1, nrow(t), length.out = min(7, nrow(t)))))
+  for (j in seq_len(ncol(t) - 1)) {
+    y <- t[[j + 1]]
+    plot(rows, y, type = "n", xlab = "", ylab = "", xaxt = "n",
+         bty = "n", ylim = range(c(0, y)))
+    abline(h = axTicks(2), col = "#DFE9E9")
+    axis(1, at = ticks, labels = t[[1]][ticks], tick = FALSE)
+    segments(rows, 0, rows, y, col = cols[j], lwd = 2)
+    points(rows, y, pch = 19, cex = 1.3, col = cols[j])
+    title(main = names(t)[j + 1], adj = 0, col.main = cols[j])
+  }
+}
+png("figure.png", width = 1120, height = 340 * (ncol(tab) - 1),
+    res = 130, bg = "white")
+draw_panels(tab)
+dev.off()
+
+# Optional cross-check or extension in a separate package environment.
+needed <- c("infercalcR", "broom")
+if (all(vapply(needed,requireNamespace,logical(1),quietly=TRUE))) {
+  fit <- infercalcR::run_inference(
+   infercalcR::method_spec("t_means_two_independent_welch"),x=x,y=as.numeric(y))
+  external <- broom::tidy(t.test(x,y))
+  stopifnot(abs(infercalcR::result_data(fit)$p.value[1]-external$p.value)<1e-6)
+} else {
+  message("Optional extension skipped. Packages needed: ",paste(needed,collapse=", "))
+}
+```
+
+:::
+
+## Hand-in
+
+Provide the planned result and the sensitivity analysis side by side. Give the estimate in its original units and describe which differences remain compatible with the observations.
+
+## Continue
+
+- [Choosing an analysis from the design](https://cttir.github.io/tutorials/tutorials/research-workflows/workflow-choose-a-test.html)
+- [Paired t-Test](https://cttir.github.io/tutorials/tutorials/inference/paired-t-test.html)
+
+[Course 3](../index.qmd) · [Schedule](../schedule.qmd) · [R script](../code/lab_week5_session4.R) · [Next session](lab_week5_session5.qmd)

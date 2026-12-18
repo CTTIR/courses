@@ -1,0 +1,140 @@
+---
+title: "Week 1, Session 5 — Compare overlap and volume in a stack"
+subtitle: "Course 8 · DICOM imaging"
+date: "2026-12-18"
+date-modified: "2026-12-18"
+description: "Can two stacks have identical measured volumes and still disagree about location?"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    code-overflow: wrap
+    date-format: "YYYY-MM-DD"
+  revealjs:
+    output-file: "lab_week1_session5_slides.html"
+    theme: [default, ../../assets/slides.scss]
+    slide-number: c/t
+    scrollable: true
+    progress: true
+    transition: none
+    preview-links: auto
+---
+
+## Can two stacks have identical measured volumes and still disagree about location?
+
+Construct a synthetic volume comprising five planes. In each plane, the radius of the circular cross-section depends on the distance from the central plane. Shift the entire object across columns without cropping it. Predict what will happen to the volume and the overlap as the shift grows.
+
+## Design the comparison
+
+Use a regular grid with two in-plane spacings of 0.7 millimetres and a through-plane step of two millimetres. Each included voxel contributes 0.98 cubic millimetres. Summation over the full foreground estimates a volume for this discrete object. It assumes contiguous slabs of equal thickness and a shared frame of reference for both masks.
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<figure class="example-lab" aria-label="Compare overlap and volume in a stack">
+<h3>Explore the comparison</h3>
+<img class="example-static" src="../examples/lab_week1_session5/figure.png" alt="Volume, Dice, Jaccard by Shift. The complete data table follows.">
+<details><summary>Results table · 9 rows</summary>
+<div class="example-table" tabindex="0" role="region" aria-label="Comparison values"><table><thead><tr><th scope="col">Shift</th><th scope="col">Volume</th><th scope="col">Dice</th><th scope="col">Jaccard</th></tr></thead><tbody><tr><th scope="row">0</th><td>926.1</td><td>1</td><td>1</td></tr><tr><th scope="row">1</th><td>926.1</td><td>0.912169</td><td>0.838521</td></tr><tr><th scope="row">2</th><td>926.1</td><td>0.834921</td><td>0.716621</td></tr><tr><th scope="row">3</th><td>926.1</td><td>0.757672</td><td>0.609881</td></tr><tr><th scope="row">4</th><td>926.1</td><td>0.680423</td><td>0.515638</td></tr><tr><th scope="row">5</th><td>926.1</td><td>0.603175</td><td>0.431818</td></tr><tr><th scope="row">6</th><td>926.1</td><td>0.525926</td><td>0.356784</td></tr><tr><th scope="row">7</th><td>926.1</td><td>0.448677</td><td>0.289222</td></tr><tr><th scope="row">8</th><td>926.1</td><td>0.379894</td><td>0.234487</td></tr></tbody></table></div></details>
+<div class="example-links"><a href="../code/lab_week1_session5.R" download>R script</a><a href="../examples/lab_week1_session5/data.csv" download>Input CSV</a><a href="../examples/lab_week1_session5/table.csv" download>Results CSV</a><a href="../examples/lab_week1_session5/figure.png" download>Figure PNG</a></div>
+</figure>
+```
+
+:::
+
+::: {.content-visible when-format="revealjs"}
+
+## Inspect the data
+
+![Volume, Dice, Jaccard by Shift](../examples/lab_week1_session5/figure.png){height=440}
+
+:::
+
+## Interpret the result
+
+At every shift the volume is 926.1 cubic millimetres. At eight columns of displacement the Dice score is only about 0.38 and the Jaccard score about 0.23. The two objects have the same size yet overlap poorly. A summary containing only the volume difference would be zero for every candidate in the table.
+
+## Change one assumption
+
+Use a simpler rectangular example in sonographR to verify the algebraic link between Dice and Jaccard. Add a slice-specific shift to the simulated stack and inspect individual planes alongside the aggregate values. For irregular plane positions calculate the physical sampling intervals before deciding how a volume could be approximated. An empty slice also requires an explicit overlap convention.
+
+::: {.content-visible when-format="html"}
+
+## Peer review exercise
+
+Translate the unchanged object through the interior of a sufficiently large stack. Its volume stays constant while agreement with the reference changes. Continue until the object crosses the field boundary. Document the first step at which clipping changes the measured volume. The two regimes require different interpretations of the discrepancy.
+
+
+
+## Reproduce the calculation
+
+Run the script in a new working directory to save the input records, the comparison table and the figure. The main calculation runs independently of the optional extension, for which the required packages are listed in the final block.
+
+```r
+set.seed(2085)
+dat <- expand.grid(row=1:40,col=1:40,slice=1:5)
+dat$truth <- with(dat,(row-20)^2+(col-20)^2<=(9-abs(slice-3))^2)
+compare <- function(k) {
+ mask <- with(dat,(row-20)^2+(col-20-k)^2<=(9-abs(slice-3))^2)
+ shared <- sum(mask & dat$truth)
+ data.frame(Shift=k,Volume=sum(mask)*.7*.7*2,
+            Dice=2*shared/(sum(mask)+sum(dat$truth)),
+            Jaccard=shared/sum(mask | dat$truth))
+}
+tab <- do.call(rbind,lapply(0:8,compare))
+stopifnot(all(diff(tab$Volume)==0),all(diff(tab$Dice)<0))
+
+stopifnot(nrow(tab)>1,all(is.finite(as.matrix(tab[-1]))))
+print(tab,row.names=FALSE,digits=5)
+
+write.csv(dat, "data.csv", row.names = FALSE)
+write.csv(tab, "table.csv", row.names = FALSE)
+draw_panels <- function(t) {
+  cols <- c("#006F73", "#9B4431", "#494E9D", "#764170")
+  old <- par(mfrow = c(ncol(t) - 1, 1), mar = c(3, 5, 2, 1),
+             las = 1, fg = "#21434A", col.axis = "#21434A")
+  on.exit(par(old))
+  rows <- seq_len(nrow(t))
+  ticks <- unique(round(seq(1, nrow(t), length.out = min(7, nrow(t)))))
+  for (j in seq_len(ncol(t) - 1)) {
+    y <- t[[j + 1]]
+    plot(rows, y, type = "n", xlab = "", ylab = "", xaxt = "n",
+         bty = "n", ylim = range(c(0, y)))
+    abline(h = axTicks(2), col = "#DFE9E9")
+    axis(1, at = ticks, labels = t[[1]][ticks], tick = FALSE)
+    segments(rows, 0, rows, y, col = cols[j], lwd = 2)
+    points(rows, y, pch = 19, cex = 1.3, col = cols[j])
+    title(main = names(t)[j + 1], adj = 0, col.main = cols[j])
+  }
+}
+png("figure.png", width = 1120, height = 340 * (ncol(tab) - 1),
+    res = 130, bg = "white")
+draw_panels(tab)
+dev.off()
+
+# Optional cross-check or extension in a separate package environment.
+needed <- c("sonographR")
+if (all(vapply(needed,requireNamespace,logical(1),quietly=TRUE))) {
+  a <- sonographR::roi_rectangle(c(16,16),c(2,2,8,8))
+  b <- sonographR::roi_rectangle(c(16,16),c(4,2,10,8))
+  m <- sonographR::segmentation_overlap(a,b)
+  stopifnot(abs(m$dice-2*m$jaccard/(1+m$jaccard))<1e-8)
+  print(m)
+} else {
+  message("Optional extension skipped. Packages needed: ",paste(needed,collapse=", "))
+}
+```
+
+:::
+
+## Hand-in
+
+Combine the week's series checks, geometric conventions, display choices and mask comparison into a reproducible measurement report. Identify which step would detect a left-right reversal even if volume were unchanged.
+
+## Continue
+
+- [Compare binary annotations · sonographR](https://cttir.github.io/tutorials/tutorials/dicom-imaging/sonographr-segmentation-overlap.html)
+- [DICOM image plane geometry](https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.7.6.2.html)
+
+[Course 8](../index.qmd) · [Schedule](../schedule.qmd) · [R script](../code/lab_week1_session5.R) · [Review the week](../../cheatsheets/course8_dicom/cheat_week1.qmd)

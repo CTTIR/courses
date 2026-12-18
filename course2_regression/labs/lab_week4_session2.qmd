@@ -39,8 +39,9 @@ Basic R and ggplot2.
 
 ## Background
 
-Measurement-agreement studies ask whether two raters, two methods, or
-two instruments give the same answer on the same units. The choice of
+Measurement-agreement studies assess whether two raters, methods or
+instruments yield the same result when applied to the same units. The
+choice of
 statistic depends on the scale of the measurement. Cohen's kappa
 adjusts simple percent agreement for the agreement expected by chance
 given the marginal frequencies; it ranges from −1 to 1 with common
@@ -157,7 +158,7 @@ agreement, and neither kappa nor a single correlation captures both.
 
 ## Common pitfalls
 
-- Reporting percent agreement instead of kappa.
+- Reporting percentage agreement in place of kappa.
 - Using Pearson *r* on two raters and calling it agreement.
 - Omitting the limits of agreement from a Bland–Altman plot.
 

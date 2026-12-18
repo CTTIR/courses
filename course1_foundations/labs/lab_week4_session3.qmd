@@ -39,8 +39,8 @@ Week 1, Lab 2.5.
 
 ## Background
 
-Pearson's *r* measures linear association. It is the standardised
-covariance of two variables; it is sensitive to outliers and assumes
+Pearson's *r* quantifies the linear association between two variables as
+their standardised covariance, and it is sensitive to outliers and assumes
 a roughly linear, bivariate-normal relationship. Spearman's *ρ*
 measures monotonic association. It is Pearson's *r* applied to the
 ranks of the variables; it is robust to outliers and to non-linear
@@ -178,7 +178,7 @@ visual impact makes the point that no verbal argument can.
 
 ## Common pitfalls
 
-- Reporting a Pearson *r* on data with an obvious curvilinear shape.
+- Reporting Pearson's *r* for a clearly curvilinear relationship.
 - Using *r* to compare groups with different sample sizes; small
   *r* can be "significant" at huge *n*.
 - Inferring causation from a correlation.

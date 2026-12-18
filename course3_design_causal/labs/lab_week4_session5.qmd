@@ -37,8 +37,8 @@ Course 3 to date.
 
 ## Background
 
-A pre-registration is a timestamped public record of a study's
-hypotheses, design, and primary analysis. A statistical analysis plan
+Pre-registration provides a timestamped public record of the study
+hypotheses, design and primary analysis. A statistical analysis plan
 (SAP) is a more detailed, often confidential companion document that
 specifies exactly how the data will be handled — variable definitions,
 handling of missing data, subgroup analyses, sensitivity analyses, and
@@ -146,8 +146,7 @@ change, it requires disclosure of change.
 
 ## Common pitfalls
 
-- Treating pre-registration as a checkbox without a concrete analysis
-  plan.
+- Completing pre-registration without specifying a concrete analysis plan.
 - Pre-registering two primary outcomes and quoting the winner.
 - Failing to report deviations from plan.
 

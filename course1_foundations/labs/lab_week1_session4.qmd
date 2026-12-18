@@ -41,8 +41,8 @@ Labs 1.2 and 1.3.
 
 ## Background
 
-The bulk of analytic time is spent moving data from the shape it
-arrived in to the shape an analysis requires. dplyr names the five
+Restructuring the original data for the intended analysis accounts for much
+of the time required for data analysis. dplyr names the five
 verbs you need for most of that work — filter rows, select columns,
 mutate to create new variables, arrange to sort, summarise with an
 optional grouping. If you learn these six verbs well you will write
@@ -192,7 +192,7 @@ data-quality checks, and under-used in practice.
 
 ## Common pitfalls
 
-- Forgetting `na.rm = TRUE` in a `mean()` and getting back an NA.
+- Obtaining an NA after omitting `na.rm = TRUE` from a call to `mean()`.
 - Confusing inner and left join and silently dropping rows.
 - Using row numbers as join keys after a reshape (they will not match).
 - Imputing missingness by hand and forgetting to flag the imputed rows.

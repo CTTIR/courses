@@ -39,7 +39,7 @@ CV and regularisation from Week 1.
 
 ## Background
 
-`tidymodels` organises the modelling workflow into composable objects:
+`tidymodels` organises the modelling workflow into objects that can be combined. In this framework,
 a *recipe* describes preprocessing, a *model specification* describes
 the algorithm and its tunable parameters, a *workflow* bundles them,
 and *tune* functions drive resampling. The value of this separation is
@@ -143,8 +143,8 @@ if time.
 
 ## Common pitfalls
 
-- Normalising the entire dataset before splitting; leakage is then
-  baked in.
+- Normalising the entire dataset before splitting it, thereby introducing data
+  leakage.
 - Reporting the mean CV metric as if it were a test-set metric.
 - Tuning without stratifying folds on an imbalanced outcome.
 

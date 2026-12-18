@@ -1,0 +1,138 @@
+---
+title: "Week 1, Session 3 — Thresholds, missing signals and denominators"
+subtitle: "Course 6 · PhenoLoom"
+date: "2026-12-18"
+date-modified: "2026-12-18"
+description: "Which records should contribute to a proportion defined by an intensity threshold?"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    code-overflow: wrap
+    date-format: "YYYY-MM-DD"
+  revealjs:
+    output-file: "lab_week1_session3_slides.html"
+    theme: [default, ../../assets/slides.scss]
+    slide-number: c/t
+    scrollable: true
+    progress: true
+    transition: none
+    preview-links: auto
+---
+
+## Which records should contribute to a proportion defined by an intensity threshold?
+
+Consider two batches of sixty simulated observations with overlapping signal distributions. Three readings are unavailable. Plot both distributions on a common axis and draw a vertical line at zero. A count to the right of that line depends on the chosen threshold and on the rule for missing readings.
+
+## Design the comparison
+
+Set up a grid of cut points before comparing the two batches. For each cut, divide the number strictly above it by the number with a recorded signal. The equality rule matters for rounded instruments. Treating missing values as below the line would add observations to the denominator without a measurement to justify their classification.
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<figure class="example-lab" aria-label="Thresholds, missing signals and denominators">
+<h3>Explore the comparison</h3>
+<img class="example-static" src="../examples/lab_week1_session3/figure.png" alt="A, B, Missing by Cut. The complete data table follows.">
+<details><summary>Results table · 9 rows</summary>
+<div class="example-table" tabindex="0" role="region" aria-label="Comparison values"><table><thead><tr><th scope="col">Cut</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Missing</th></tr></thead><tbody><tr><th scope="row">-1</th><td>0.913793</td><td>0.966102</td><td>3</td></tr><tr><th scope="row">-0.75</th><td>0.844828</td><td>0.949153</td><td>3</td></tr><tr><th scope="row">-0.5</th><td>0.724138</td><td>0.915254</td><td>3</td></tr><tr><th scope="row">-0.25</th><td>0.655172</td><td>0.830508</td><td>3</td></tr><tr><th scope="row">0</th><td>0.482759</td><td>0.728814</td><td>3</td></tr><tr><th scope="row">0.25</th><td>0.310345</td><td>0.59322</td><td>3</td></tr><tr><th scope="row">0.5</th><td>0.206897</td><td>0.423729</td><td>3</td></tr><tr><th scope="row">0.75</th><td>0.137931</td><td>0.322034</td><td>3</td></tr><tr><th scope="row">1</th><td>0.103448</td><td>0.237288</td><td>3</td></tr></tbody></table></div></details>
+<div class="example-links"><a href="../code/lab_week1_session3.R" download>R script</a><a href="../examples/lab_week1_session3/data.csv" download>Input CSV</a><a href="../examples/lab_week1_session3/table.csv" download>Results CSV</a><a href="../examples/lab_week1_session3/figure.png" download>Figure PNG</a></div>
+</figure>
+```
+
+:::
+
+::: {.content-visible when-format="revealjs"}
+
+## Inspect the data
+
+![A, B, Missing by Cut](../examples/lab_week1_session3/figure.png){height=440}
+
+:::
+
+## Interpret the result
+
+At zero the recorded fractions are about 0.483 and 0.729. The first batch has two missing readings and the second has one. Raising a threshold can only reduce or preserve the fraction for a fixed set of eligible rows. The final assertion checks this monotonicity. A violation is a useful clue that filtering or grouping changed between calculations.
+
+## Change one assumption
+
+Use dplyr to reproduce the eligible counts and ggplot2 to view both distributions. Follow the linked gatekeepR example to inspect threshold displays alongside recorded states. Shift the second batch by a constant and explore whether the original cut remains comparable. If a separate calibration is required, define its reference observations independently of the final comparison.
+
+::: {.content-visible when-format="html"}
+
+## Peer review exercise
+
+For each threshold, calculate the two extreme summaries. Assign every missing signal first to the low category and then to the high category. Retain the full group size in the denominator of both summaries. The distance between these bounds shows how much the classification depends on unobserved values. Mark the observed fraction between them.
+
+
+
+## Reproduce the calculation
+
+Run the script in a new working directory to save the input records, the comparison table and the figure. The main calculation runs independently of the optional extension, for which the required packages are listed in the final block.
+
+```r
+set.seed(2063)
+dat <- data.frame(id=1:120,batch=rep(c("A","B"),each=60))
+dat$signal <- rnorm(120,rep(c(0,.4),each=60),sd=.75)
+dat$signal[c(4,21,76)] <- NA_real_
+rate <- function(cut) {
+ frac <- function(b) mean(dat$signal[dat$batch==b]>cut,na.rm=TRUE)
+ data.frame(Cut=cut,A=frac("A"),B=frac("B"),Missing=sum(is.na(dat$signal)))
+}
+tab <- do.call(rbind,lapply(seq(-1,1,.25),rate))
+stopifnot(all(diff(tab$A)<=0),all(diff(tab$B)<=0))
+
+stopifnot(nrow(tab)>1,all(is.finite(as.matrix(tab[-1]))))
+print(tab,row.names=FALSE,digits=5)
+
+write.csv(dat, "data.csv", row.names = FALSE)
+write.csv(tab, "table.csv", row.names = FALSE)
+draw_panels <- function(t) {
+  cols <- c("#006F73", "#9B4431", "#494E9D", "#764170")
+  old <- par(mfrow = c(ncol(t) - 1, 1), mar = c(3, 5, 2, 1),
+             las = 1, fg = "#21434A", col.axis = "#21434A")
+  on.exit(par(old))
+  rows <- seq_len(nrow(t))
+  ticks <- unique(round(seq(1, nrow(t), length.out = min(7, nrow(t)))))
+  for (j in seq_len(ncol(t) - 1)) {
+    y <- t[[j + 1]]
+    plot(rows, y, type = "n", xlab = "", ylab = "", xaxt = "n",
+         bty = "n", ylim = range(c(0, y)))
+    abline(h = axTicks(2), col = "#DFE9E9")
+    axis(1, at = ticks, labels = t[[1]][ticks], tick = FALSE)
+    segments(rows, 0, rows, y, col = cols[j], lwd = 2)
+    points(rows, y, pch = 19, cex = 1.3, col = cols[j])
+    title(main = names(t)[j + 1], adj = 0, col.main = cols[j])
+  }
+}
+png("figure.png", width = 1120, height = 340 * (ncol(tab) - 1),
+    res = 130, bg = "white")
+draw_panels(tab)
+dev.off()
+
+# Optional cross-check or extension in a separate package environment.
+needed <- c("dplyr", "ggplot2")
+if (all(vapply(needed,requireNamespace,logical(1),quietly=TRUE))) {
+  rates <- dplyr::summarise(dplyr::group_by(dat,batch),
+                     known=sum(!is.na(signal)),above=mean(signal>0,na.rm=TRUE))
+  print(rates)
+  print(ggplot2::ggplot(dat,ggplot2::aes(signal,colour=batch))+
+   ggplot2::geom_density(na.rm=TRUE)+ggplot2::geom_vline(xintercept=0))
+} else {
+  message("Optional extension skipped. Packages needed: ",paste(needed,collapse=", "))
+}
+```
+
+:::
+
+## Hand-in
+
+Submit an eligibility table, a sensitivity curve and a short account of how the threshold was chosen. Include a separate count of observations whose state remains unknown.
+
+## Continue
+
+- [Plot thresholds for one image · gatekeepR](https://cttir.github.io/tutorials/tutorials/spatial-imaging/gatekeepr-gk-plot-thresholds.html)
+- [Apply a QC gate to an experiment · cellreportR](https://cttir.github.io/tutorials/tutorials/research-tools/cellreportr-cr-apply-gate.html)
+
+[Course 6](../index.qmd) · [Schedule](../schedule.qmd) · [R script](../code/lab_week1_session3.R) · [Next session](lab_week1_session4.qmd)

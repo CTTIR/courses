@@ -40,8 +40,8 @@ Trees and forests from Session 1.
 
 ## Background
 
-Interpretability is not a single method; it is a cluster of tools that
-answer different questions. *Permutation importance* answers: how much
+Model interpretability encompasses several methods, each addressing a
+specific question. *Permutation importance* answers: how much
 worse does the model score if I scramble this feature? *Partial
 dependence* answers: averaging over all the other features, how does
 the prediction change as this feature varies? *SHAP* answers: for this
@@ -148,7 +148,7 @@ sum of contributions plus the baseline equals the prediction.
 
 ## Common pitfalls
 
-- Treating SHAP values as causal effects.
+- Interpreting SHAP values as estimates of causal effects.
 - Running permutation importance on correlated features without a
   conditional variant.
 - Presenting partial-dependence plots outside the data's support.

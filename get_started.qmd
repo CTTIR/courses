@@ -10,7 +10,7 @@ SETUP · CLONE · RENDER
 # From a fresh laptop to a local site
 ::: {.lead}
 Install the tools, restore the recorded environment, and render the curriculum.
-Initial package compilation can take considerably longer than a routine rebuild.
+Compiling the packages for the first time can take considerably longer than rebuilding the site.
 :::
 :::
 
@@ -128,8 +128,14 @@ courses/
 │   └── code/                    20 matching R scripts
 ├── course2_regression/          …same structure
 ├── course3_design_causal/       …same structure
-└── course4_ml_highdim/          …same structure
+├── course4_ml_highdim/          …same structure
+├── course5_visualisation/ to course8_dicom/   specialist weeks
+└── course9_environments/ and course10_responsible_tools/   research practice
 ```
+
+## Planning and single-week courses
+
+Course 3 has a fifth week on study planning. Courses 5 to 10 each have five sessions. Download the R script and start a fresh working directory for each session. The compact examples use simulated records. Open the scripts to see the optional package checks. Follow the links to the [package comparison guide](https://cttir.github.io/tutorials/methods.html) for installation sources. Course 9 uses an isolated practice environment for its optional terminal exercises. Course 10 uses prepared examples and requires no provider account.
 
 ## How to read a lab
 

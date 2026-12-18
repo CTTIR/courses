@@ -40,8 +40,9 @@ Week 1 regression; Week 2 one-way ANOVA.
 
 ## Background
 
-In a randomised trial with a continuous outcome measured at baseline
-and follow-up, three analyses are common: compare the post-intervention
+Three approaches are commonly used to analyse continuous outcomes measured
+at baseline and follow-up in randomised trials. Investigators can compare
+the post-intervention
 means, compare the change scores, or use analysis of covariance
 (ANCOVA) with baseline as a covariate. Randomisation ensures all three
 are unbiased in expectation, but they are not equally efficient.
@@ -143,8 +144,8 @@ choosing to inflate the effect* — it is fixed before randomisation.
 
 ## Common pitfalls
 
-- Adjusting for post-baseline covariates (not covered here, but a
-  classic trap).
+- Adjusting for post-baseline covariates, a common problem beyond the scope of
+  this lab.
 - Using a change score when baseline and follow-up are strongly
   correlated.
 - Dropping observations with missing baselines instead of imputing or

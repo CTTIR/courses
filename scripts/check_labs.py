@@ -36,6 +36,6 @@ for path in sorted(ROOT.glob('course*/code/*.R')):
     results.append({'script': str(path.relative_to(ROOT)), 'status': status,
                     'seconds': round(time.monotonic() - started, 2)})
     (args.log_dir / 'results.json').write_text(json.dumps(results, indent=2))
-    print(f'{len(results):02}/80 {key}: {status}', flush=True)
-if len(results) != 80 or any(r['status'] != 0 for r in results):
+    print(f'{len(results):02}/115 {key}: {status}', flush=True)
+if len(results) != 115 or any(r['status'] != 0 for r in results):
     raise SystemExit(1)

@@ -41,8 +41,9 @@ small `lmer`).
 
 ## Background
 
-Power is the probability of rejecting the null hypothesis when a
-specific alternative is true. Four inputs set it: the effect size
+For a specified alternative, power is the probability of rejecting the null
+hypothesis when that alternative is true. Four inputs set it: the effect
+size
 you care about, the variability of the outcome, the significance
 level, and the sample size (with the design). Closed-form formulas
 exist for standard one- and two-sample tests and for some simple
@@ -160,8 +161,8 @@ fine for teaching but too loose for planning.
 
 ## Common pitfalls
 
-- Using the power formula for independent observations on a
-  clustered design.
+- Applying a power calculation for independent observations to a clustered
+  design.
 - Quoting an effect size taken from a pilot study without
   acknowledging its noise.
 - Computing power from the smallest clinically important effect and

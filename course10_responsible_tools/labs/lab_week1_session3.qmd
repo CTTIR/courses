@@ -1,0 +1,143 @@
+---
+title: "Week 1, Session 3 — Check citations against the underlying evidence"
+subtitle: "Course 10 · Responsible research tools"
+date: "2026-12-18"
+date-modified: "2026-12-18"
+description: "Does a plausible citation really support the sentence beside it?"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    code-overflow: wrap
+    date-format: "YYYY-MM-DD"
+  revealjs:
+    output-file: "lab_week1_session3_slides.html"
+    theme: [default, ../../assets/slides.scss]
+    slide-number: c/t
+    scrollable: true
+    progress: true
+    transition: none
+    preview-links: auto
+---
+
+## Does a plausible citation really support the sentence beside it?
+
+A correctly formatted title, a convincing quotation and a citation that resolves to a genuine document may all be present in an answer. Whether the cited document supports the claim requires a separate assessment. Make a ledger with one row per substantive assertion, a source identifier, the exact location inspected and a short account of the relevant evidence.
+
+## Design the comparison
+
+The supplied catalogue contains three fictional sources and eight claims. First verify that the identifier occurs in the catalogue. For a real publication this would include checking the original record, title, authors, version and correction status. Next examine the source itself. Compare the population, outcome, direction, time window and strength of the wording with the proposed claim.
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<figure class="example-lab" aria-label="Check citations against the underlying evidence">
+<h3>Explore the comparison</h3>
+<img class="example-static" src="../examples/lab_week1_session3/figure.png" alt="Exists, Supported, Accurate, Keep by Claim. The complete data table follows.">
+<details><summary>Results table · 8 rows</summary>
+<div class="example-table" tabindex="0" role="region" aria-label="Comparison values"><table><thead><tr><th scope="col">Claim</th><th scope="col">Exists</th><th scope="col">Supported</th><th scope="col">Accurate</th><th scope="col">Keep</th></tr></thead><tbody><tr><th scope="row">1</th><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><th scope="row">2</th><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><th scope="row">3</th><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><th scope="row">4</th><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">5</th><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><th scope="row">6</th><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><th scope="row">7</th><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><th scope="row">8</th><td>1</td><td>1</td><td>1</td><td>1</td></tr></tbody></table></div></details>
+<div class="example-links"><a href="../code/lab_week1_session3.R" download>R script</a><a href="../examples/lab_week1_session3/data.csv" download>Input CSV</a><a href="../examples/lab_week1_session3/table.csv" download>Results CSV</a><a href="../examples/lab_week1_session3/figure.png" download>Figure PNG</a></div>
+</figure>
+```
+
+:::
+
+::: {.content-visible when-format="revealjs"}
+
+## Inspect the data
+
+![Exists, Supported, Accurate, Keep by Claim](../examples/lab_week1_session3/figure.png){height=440}
+
+:::
+
+## Interpret the result
+
+The fourth claim points to an absent source. Other examples point to existing sources yet fail the support check. One has an inaccurate quotation despite a relevant source. Four claims pass all three criteria. Inspecting the existence flag alone would accept substantially more material. The code only consolidates decisions already entered by a reviewer.
+
+## Change one assumption
+
+Repeat the exercise with a colleague using an invented paragraph containing several claims in one sentence. Split the sentence into separate assertions before comparing the two reviews. If a cited passage gives only an association, flag wording that implies causation. If access to the full source is unavailable, record the remaining uncertainty and omit any unsupported detail.
+
+::: {.content-visible when-format="html"}
+
+## Peer review exercise
+
+Identify a claim that cites an existing source but describes its findings inaccurately. Rewrite the claim so that its population, comparison and time window agree with the source. Keep a page or table locator with the correction. Ask another reader to find the support starting with the locator alone and record whether they reach the same interpretation.
+
+## A source packet to review by hand
+
+Use these fictional excerpts to design a fresh set of judgements. The numerical exercise provides a separate completed ledger.
+
+| Source | Excerpt |
+|---|---|
+| A | The median duration was twelve minutes for the seven observed tasks. |
+| B | The groups differed at baseline. Allocation followed availability. |
+| C | Two reviewers scored each record. Disagreements were adjudicated. |
+
+Check the claims “The mean was twelve minutes”, “Allocation was random” and “A single reviewer decided every case”. For each, save the exact words that resolve the issue. Revise any unsupported statement without adding information.
+
+## Reproduce the calculation
+
+Run the script in a new working directory to save the input records, the comparison table and the figure. The main calculation runs independently of the optional extension, for which the required packages are listed in the final block.
+
+```r
+set.seed(2103)
+dat <- data.frame(claim=1:8,source=c("A","A","B","Z","C","B","B","C"),
+                  supported=c(1,0,1,0,1,0,1,1),
+                  quoteCorrect=c(1,1,1,0,0,1,1,1))
+catalogue <- c("A","B","C")
+tab <- data.frame(Claim=dat$claim,Exists=as.integer(dat$source%in%catalogue),
+                  Supported=dat$supported,Accurate=dat$quoteCorrect)
+tab$Keep <- as.integer(rowSums(tab[-1])==3)
+print(dat[!tab$Keep,])
+stopifnot(sum(tab$Keep)==4)
+
+stopifnot(nrow(tab)>1,all(is.finite(as.matrix(tab[-1]))))
+print(tab,row.names=FALSE,digits=5)
+
+write.csv(dat, "data.csv", row.names = FALSE)
+write.csv(tab, "table.csv", row.names = FALSE)
+draw_panels <- function(t) {
+  cols <- c("#006F73", "#9B4431", "#494E9D", "#764170")
+  old <- par(mfrow = c(ncol(t) - 1, 1), mar = c(3, 5, 2, 1),
+             las = 1, fg = "#21434A", col.axis = "#21434A")
+  on.exit(par(old))
+  rows <- seq_len(nrow(t))
+  ticks <- unique(round(seq(1, nrow(t), length.out = min(7, nrow(t)))))
+  for (j in seq_len(ncol(t) - 1)) {
+    y <- t[[j + 1]]
+    plot(rows, y, type = "n", xlab = "", ylab = "", xaxt = "n",
+         bty = "n", ylim = range(c(0, y)))
+    abline(h = axTicks(2), col = "#DFE9E9")
+    axis(1, at = ticks, labels = t[[1]][ticks], tick = FALSE)
+    segments(rows, 0, rows, y, col = cols[j], lwd = 2)
+    points(rows, y, pch = 19, cex = 1.3, col = cols[j])
+    title(main = names(t)[j + 1], adj = 0, col.main = cols[j])
+  }
+}
+png("figure.png", width = 1120, height = 340 * (ncol(tab) - 1),
+    res = 130, bg = "white")
+draw_panels(tab)
+dev.off()
+
+# Optional cross-check or extension in a separate package environment.
+needed <- c("dplyr")
+if (all(vapply(needed,requireNamespace,logical(1),quietly=TRUE))) {
+  print(dplyr::anti_join(dat,data.frame(source=catalogue),by="source"))
+} else {
+  message("Optional extension skipped. Packages needed: ",paste(needed,collapse=", "))
+}
+```
+
+:::
+
+## Hand-in
+
+Deliver a claim-by-claim ledger with explicit decisions to keep, revise or withdraw. Preserve a brief record of the evidence you actually inspected and identify the person responsible for each retained statement.
+
+## Continue
+
+- [ICMJE recommendations on use by authors](https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html)
+
+[Course 10](../index.qmd) · [Schedule](../schedule.qmd) · [R script](../code/lab_week1_session3.R) · [Next session](lab_week1_session4.qmd)

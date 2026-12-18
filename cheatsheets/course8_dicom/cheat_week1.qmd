@@ -1,0 +1,34 @@
+---
+title: "Course 8 · Week 1 — DICOM imaging"
+subtitle: "Specialisation · Practical checklist"
+author: "R. Heller"
+format:
+  html: {toc: true, toc-depth: 2, page-layout: full}
+  typst: {papersize: a4, margin: {x: 1.8cm, y: 1.7cm}, fontsize: 10pt}
+---
+
+Record the selected series, spatial units, viewing settings and results of an independent mask comparison on a measurement sheet.
+
+## 1 · Read a DICOM header and group a series
+
+Deliver a series manifest, a check of orientation assumptions and a list of positions needing review. Explain why stack assembly should stop until the duplicate has a documented interpretation.
+
+## 2 · Map row and column offsets to physical space
+
+Provide a labelled axis diagram and a round trip for two points. Record the index origin, order of spacing values, orientation and length unit beside the result.
+
+## 3 · Separate stored values from display windows
+
+Hand in two labelled displays of the same input and a table preserving the original values. Explain which representation would be appropriate for a quantitative comparison.
+
+## 4 · Measure mask area with unequal pixel spacing
+
+Provide the foreground definition, two spacing values, calculated area and an independent arithmetic check. Include one deliberately anisotropic example in any future regression test.
+
+## 5 · Compare overlap and volume in a stack
+
+Combine the week's series checks, geometric conventions, display choices and mask comparison into a reproducible measurement report. Identify which step would detect a left-right reversal even if volume were unchanged.
+
+## Tools
+
+fracimagR, thoraximagR, sonographR, stats and ggplot2.

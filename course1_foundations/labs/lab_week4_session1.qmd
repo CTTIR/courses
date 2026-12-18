@@ -39,7 +39,7 @@ Lab 3.4.
 
 ## Background
 
-The two-sample *t*-test compares the means of two independent groups.
+The two-sample *t*-test assesses the difference in means between two independent groups.
 Student's version assumes equal variances across the groups; Welch's
 does not. In most applied settings Welch's is the safer default — it
 behaves nearly as well as Student's when variances are actually equal
@@ -203,7 +203,7 @@ The before/after line plot is pretty; the Q-Q plot is diagnostic.
 
 ## Common pitfalls
 
-- Running an independent-samples *t* on paired data and losing power.
+- Analysing paired observations with an independent-samples *t*-test and thereby losing power.
 - Reporting Student's *t* in the era of Welch; there is rarely a good
   reason.
 - Reporting *p* without *d* (or an equivalent effect size).

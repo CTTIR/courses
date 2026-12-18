@@ -1,0 +1,168 @@
+---
+title: "Week 1, Session 2 — Build a repeatable analysis container"
+subtitle: "Course 9 · Research infrastructure"
+date: "2026-12-18"
+date-modified: "2026-12-18"
+description: "What evidence would let another researcher rebuild a report six months later?"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    code-overflow: wrap
+    date-format: "YYYY-MM-DD"
+  revealjs:
+    output-file: "lab_week1_session2_slides.html"
+    theme: [default, ../../assets/slides.scss]
+    slide-number: c/t
+    scrollable: true
+    progress: true
+    transition: none
+    preview-links: auto
+---
+
+## What evidence would let another researcher rebuild a report six months later?
+
+In an otherwise empty directory, perform a simple calculation. Record the source revision, operating environment, runtime version, package versions, input identifier, random seed and time zone. The table changes one input at a time. Two runs may produce the same number even when their environments differ. A single matching output is weak evidence of a complete rebuild.
+
+## Design the comparison
+
+A container image packages a filesystem and its run instructions. A running container adds temporary state. Treat the analysis code as an input to a documented build and keep research data outside the image. Select a maintained base, record the exact digest used for a release and test deliberate upgrades on a separate copy. A moving tag is convenient for exploration but cannot identify a past build by itself.
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<figure class="example-lab" aria-label="Build a repeatable analysis container">
+<h3>Explore the comparison</h3>
+<img class="example-static" src="../examples/lab_week1_session2/figure.png" alt="Mismatch, Mean, Difference by Run. The complete data table follows.">
+<details><summary>Results table · 6 rows</summary>
+<div class="example-table" tabindex="0" role="region" aria-label="Comparison values"><table><thead><tr><th scope="col">Run</th><th scope="col">Mismatch</th><th scope="col">Mean</th><th scope="col">Difference</th></tr></thead><tbody><tr><th scope="row">1</th><td>0</td><td>-0.215414</td><td>0</td></tr><tr><th scope="row">2</th><td>0</td><td>-0.215414</td><td>0</td></tr><tr><th scope="row">3</th><td>1</td><td>-0.215414</td><td>0</td></tr><tr><th scope="row">4</th><td>1</td><td>-0.102958</td><td>0.112456</td></tr><tr><th scope="row">5</th><td>1</td><td>-0.215414</td><td>0</td></tr><tr><th scope="row">6</th><td>1</td><td>-0.0671357</td><td>0.148278</td></tr></tbody></table></div></details>
+<div class="example-links"><a href="../code/lab_week1_session2.R" download>R script</a><a href="../examples/lab_week1_session2/data.csv" download>Input CSV</a><a href="../examples/lab_week1_session2/table.csv" download>Results CSV</a><a href="../examples/lab_week1_session2/figure.png" download>Figure PNG</a></div>
+</figure>
+```
+
+:::
+
+::: {.content-visible when-format="revealjs"}
+
+## Inspect the data
+
+![Mismatch, Mean, Difference by Run](../examples/lab_week1_session2/figure.png){height=440}
+
+:::
+
+## Interpret the result
+
+The R simulation represents different images by identifiers. It does not execute those images. Compare the first two runs, then examine the run where the image identifier changes while the calculation happens to be identical. In another run the seed changes and the result moves. Keep both the environment record and the numerical acceptance test.
+
+## Change one assumption
+
+Try the optional local recipe with Docker or a compatible rootless Podman installation. Use an unprivileged user, keep the input read-only and direct output to an explicit writable directory. Run the calculation without network access after the image has been prepared. Record the resolved image identity and verify that the output survives removal of the container.
+
+::: {.content-visible when-format="html"}
+
+## Peer review exercise
+
+Record the input checksum, image digest, package versions and expected output in a manifest. Have a second reader evaluate it in an empty working directory. Change only the input order and compare the result using both a checksum and a numerical tolerance. State in advance which form of agreement the exercise requires.
+
+## Rebuild a small report locally
+
+Use an empty directory on a disposable development machine with a supported container engine. This small example has no input files and writes the result to standard output. Review the base image before pulling it. For a controlled build, replace the example tag with the exact digest you reviewed.
+
+Save the following as report.R.
+
+~~~r
+set.seed(3)
+values <- rnorm(9)
+write.csv(data.frame(mean=mean(values), sd=sd(values)), stdout(), row.names=FALSE)
+~~~
+
+Save the following as Dockerfile in the same folder. Only the script is copied into the runtime image. Keep unrelated files out of the build context.
+
+~~~dockerfile
+FROM rocker/r-ver:4.5.1
+WORKDIR /work
+COPY report.R /work/report.R
+USER 10001:10001
+ENTRYPOINT ["Rscript", "--vanilla", "/work/report.R"]
+~~~
+
+~~~bash
+docker build --pull --tag teaching-report:local .
+docker image inspect teaching-report:local --format '{{.Id}}'
+docker run --rm --network none --read-only --tmpfs /tmp:rw,size=64m --cap-drop ALL --security-opt no-new-privileges teaching-report:local > first.csv
+docker run --rm --network none --read-only --tmpfs /tmp:rw,size=64m --cap-drop ALL --security-opt no-new-privileges teaching-report:local > second.csv
+cmp first.csv second.csv
+~~~
+
+The two files are local exercise outputs. A successful byte comparison says little about an untested change of platform or runtime. Compare the [rootless setup](https://docs.docker.com/engine/security/rootless/) with the privileges of the account running your engine.
+
+## Reproduce the calculation
+
+Run the script in a new working directory to save the input records, the comparison table and the figure. The main calculation runs independently of the optional extension, for which the required packages are listed in the final block.
+
+```r
+set.seed(2092)
+dat <- data.frame(run=1:6,image=c(1,1,2,1,1,1),seed=c(3,3,3,5,3,3),
+                  timezone=c(0,0,0,0,2,0),inputs=c(9,9,9,9,9,10))
+simulate <- function(i) {
+ set.seed(dat$seed[i])
+ mean(rnorm(dat$inputs[i]))
+}
+values <- vapply(dat$run,simulate,numeric(1))
+settings <- dat[-1]
+mismatch <- rowSums(sapply(settings,function(x)x!=x[1]))
+tab <- data.frame(Run=dat$run,Mismatch=mismatch,Mean=values,
+                  Difference=values-values[1])
+stopifnot(identical(values[1],values[2]),mismatch[3]==1)
+
+stopifnot(nrow(tab)>1,all(is.finite(as.matrix(tab[-1]))))
+print(tab,row.names=FALSE,digits=5)
+
+write.csv(dat, "data.csv", row.names = FALSE)
+write.csv(tab, "table.csv", row.names = FALSE)
+draw_panels <- function(t) {
+  cols <- c("#006F73", "#9B4431", "#494E9D", "#764170")
+  old <- par(mfrow = c(ncol(t) - 1, 1), mar = c(3, 5, 2, 1),
+             las = 1, fg = "#21434A", col.axis = "#21434A")
+  on.exit(par(old))
+  rows <- seq_len(nrow(t))
+  ticks <- unique(round(seq(1, nrow(t), length.out = min(7, nrow(t)))))
+  for (j in seq_len(ncol(t) - 1)) {
+    y <- t[[j + 1]]
+    plot(rows, y, type = "n", xlab = "", ylab = "", xaxt = "n",
+         bty = "n", ylim = range(c(0, y)))
+    abline(h = axTicks(2), col = "#DFE9E9")
+    axis(1, at = ticks, labels = t[[1]][ticks], tick = FALSE)
+    segments(rows, 0, rows, y, col = cols[j], lwd = 2)
+    points(rows, y, pch = 19, cex = 1.3, col = cols[j])
+    title(main = names(t)[j + 1], adj = 0, col.main = cols[j])
+  }
+}
+png("figure.png", width = 1120, height = 340 * (ncol(tab) - 1),
+    res = 130, bg = "white")
+draw_panels(tab)
+dev.off()
+
+# Optional cross-check or extension in a separate package environment.
+needed <- c("digest")
+if (all(vapply(needed,requireNamespace,logical(1),quietly=TRUE))) {
+  dat$signature <- vapply(1:nrow(settings),function(i)
+   digest::digest(as.list(settings[i,]),algo="sha256"),character(1))
+  stopifnot(dat$signature[1]==dat$signature[2])
+} else {
+  message("Optional extension skipped. Packages needed: ",paste(needed,collapse=", "))
+}
+```
+
+:::
+
+## Hand-in
+
+Submit a build recipe, the recorded image and input identities and two independent reruns. Explain what would change if a collaborator used a different processor architecture.
+
+## Continue
+
+- [Container build practices](https://docs.docker.com/build/building/best-practices/)
+
+[Course 9](../index.qmd) · [Schedule](../schedule.qmd) · [R script](../code/lab_week1_session2.R) · [Next session](lab_week1_session3.qmd)

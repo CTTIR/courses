@@ -40,8 +40,8 @@ Survival ML from Session 4; calibration from Course 1.
 
 ## Background
 
-Validation is the point at which a prediction model either earns its
-keep or does not. Internal validation — CV or the bootstrap on the
+Validation assesses whether a prediction model performs adequately for its
+intended purpose. Internal validation — CV or the bootstrap on the
 training data — controls optimism from the fitting step. External
 validation applies the fixed model to an independent cohort and
 measures discrimination, calibration, and clinical utility. Time-
@@ -222,8 +222,7 @@ retraining the whole model.
 
 ## Common pitfalls
 
-- Reporting AUC as the only discrimination metric on an external
-  cohort.
+- Reporting only the AUC to describe discrimination in an external cohort.
 - Ignoring censoring when computing a Brier score at a horizon;
   `pec` or `riskRegression` handle this properly.
 - Recalibrating on external data and then reporting the resulting

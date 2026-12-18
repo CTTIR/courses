@@ -40,8 +40,9 @@ Weeks 1 and 2.
 
 ## Background
 
-A population is the set of units we wish to learn about. A sample is
-the set of units we actually measure. The population has a fixed
+The population comprises all units to which the inference refers. The
+sample comprises the units in which measurements were obtained. The
+population has a fixed
 parameter — mean μ, proportion π, whatever — and the sample has an
 estimate — x̄, p̂ — which is a random variable because the sample was
 drawn at random. Every estimate has a *sampling distribution*: the
@@ -180,7 +181,7 @@ sure to let the audience see it large, not crowded into a side slide.
 
 ## Common pitfalls
 
-- Believing the CLT applies to the *data*, not to the *mean of the
+- Applying the CLT to the individual *data* rather than to the *mean of the
   data*. Individual observations stay whatever they were.
 - Invoking the CLT to justify normality of a small skewed sample. The
   CLT is about sampling distributions.

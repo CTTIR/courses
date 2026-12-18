@@ -1,0 +1,136 @@
+---
+title: "Week 5, Session 3 — Plan recruitment for incomplete observations"
+subtitle: "Course 3 · Design & Causal"
+date: "2026-12-18"
+date-modified: "2026-12-18"
+description: "How much recruitment is enough when retention is random?"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    code-overflow: wrap
+    date-format: "YYYY-MM-DD"
+  revealjs:
+    output-file: "lab_week5_session3_slides.html"
+    theme: [default, ../../assets/slides.scss]
+    slide-number: c/t
+    scrollable: true
+    progress: true
+    transition: none
+    preview-links: auto
+---
+
+## How much recruitment is enough when retention is random?
+
+Draw a grid with the final counts in the first and second study arms on the horizontal and vertical axes, respectively. Shade only the upper right rectangle where each arm has at least twenty-four observations. A point with forty-eight observations in total can still fall outside the rectangle. This is the event to price into the plan.
+
+## Design the comparison
+
+Assume the same retention probability for each independent observation in each arm. Begin at eighty percent. The expected retained count is easy to compute but says little about the chance of a shortfall. Compute the upper binomial tail starting at twenty-four for a single arm. Independence between arms gives the joint probability as the product of those tails.
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<figure class="example-lab" aria-label="Plan recruitment for incomplete observations">
+<h3>Explore the comparison</h3>
+<img class="example-static" src="../examples/lab_week5_session3/figure.png" alt="Expected, One, Both by PerArm. The complete data table follows.">
+<details><summary>Results table · 14 rows</summary>
+<div class="example-table" tabindex="0" role="region" aria-label="Comparison values"><table><thead><tr><th scope="col">PerArm</th><th scope="col">Expected</th><th scope="col">One</th><th scope="col">Both</th></tr></thead><tbody><tr><th scope="row">30</th><td>24</td><td>0.60697</td><td>0.368412</td></tr><tr><th scope="row">31</th><td>24.8</td><td>0.730026</td><td>0.532939</td></tr><tr><th scope="row">32</th><td>25.6</td><td>0.825395</td><td>0.681277</td></tr><tr><th scope="row">33</th><td>26.4</td><td>0.893213</td><td>0.79783</td></tr><tr><th scope="row">34</th><td>27.2</td><td>0.937973</td><td>0.879793</td></tr><tr><th scope="row">35</th><td>28</td><td>0.965643</td><td>0.932466</td></tr><tr><th scope="row">36</th><td>28.8</td><td>0.981783</td><td>0.963898</td></tr><tr><th scope="row">37</th><td>29.6</td><td>0.990723</td><td>0.981531</td></tr><tr><th scope="row">38</th><td>30.4</td><td>0.995448</td><td>0.990916</td></tr><tr><th scope="row">39</th><td>31.2</td><td>0.997842</td><td>0.995688</td></tr><tr><th scope="row">40</th><td>32</td><td>0.999009</td><td>0.998019</td></tr><tr><th scope="row">41</th><td>32.8</td><td>0.999558</td><td>0.999117</td></tr><tr><th scope="row">42</th><td>33.6</td><td>0.999808</td><td>0.999617</td></tr><tr><th scope="row">43</th><td>34.4</td><td>0.999919</td><td>0.999838</td></tr></tbody></table></div></details>
+<div class="example-links"><a href="../code/lab_week5_session3.R" download>R script</a><a href="../examples/lab_week5_session3/data.csv" download>Input CSV</a><a href="../examples/lab_week5_session3/table.csv" download>Results CSV</a><a href="../examples/lab_week5_session3/figure.png" download>Figure PNG</a></div>
+</figure>
+```
+
+:::
+
+::: {.content-visible when-format="revealjs"}
+
+## Inspect the data
+
+![Expected, One, Both by PerArm](../examples/lab_week5_session3/figure.png){height=440}
+
+:::
+
+## Interpret the result
+
+At thirty recruits per arm the expected final count is twenty-four. The probability of meeting the requirement in both arms is only about 0.368. Test the neighbouring sizes around the first crossing of ninety percent. Thirty-four falls short and thirty-five exceeds the criterion. Make clear whether the study has capacity for seventy recruits overall.
+
+## Change one assumption
+
+Use the region probability in infercalcR as a second way to sum the shaded cells. Next assign different retention rates to the two arms. Compare a common recruitment target with a design that permits different arm sizes. If a centre can lose several observations together, simulate centre-level loss as an additional event. Independence can understate the likelihood of an unusual shortfall.
+
+::: {.content-visible when-format="html"}
+
+## Peer review exercise
+
+Give a colleague the plan for 30 participants per arm. Ask how many complete arms they would expect in a hundred repetitions. Simulate independent binomial counts for both arms. Then use the same random count twice to represent a shared disruption. In which experiment is multiplication of the two marginal probabilities justified?
+
+
+
+## Reproduce the calculation
+
+Run the script in a new working directory to save the input records, the comparison table and the figure. The main calculation runs independently of the optional extension, for which the required packages are listed in the final block.
+
+```r
+set.seed(2033)
+dat <- data.frame(n=30:43,keep=.8,target=24)
+at_least <- function(n,p,k) pbinom(k-1,n,p,lower.tail=FALSE)
+pr <- with(dat,at_least(n,keep,target))
+tab <- data.frame(PerArm=dat$n,Expected=dat$n*dat$keep,
+                  One=pr,Both=pr^2)
+first <- subset(tab,Both>=.9)[1,]
+stopifnot(first$PerArm==35)
+
+stopifnot(nrow(tab)>1,all(is.finite(as.matrix(tab[-1]))))
+print(tab,row.names=FALSE,digits=5)
+
+write.csv(dat, "data.csv", row.names = FALSE)
+write.csv(tab, "table.csv", row.names = FALSE)
+draw_panels <- function(t) {
+  cols <- c("#006F73", "#9B4431", "#494E9D", "#764170")
+  old <- par(mfrow = c(ncol(t) - 1, 1), mar = c(3, 5, 2, 1),
+             las = 1, fg = "#21434A", col.axis = "#21434A")
+  on.exit(par(old))
+  rows <- seq_len(nrow(t))
+  ticks <- unique(round(seq(1, nrow(t), length.out = min(7, nrow(t)))))
+  for (j in seq_len(ncol(t) - 1)) {
+    y <- t[[j + 1]]
+    plot(rows, y, type = "n", xlab = "", ylab = "", xaxt = "n",
+         bty = "n", ylim = range(c(0, y)))
+    abline(h = axTicks(2), col = "#DFE9E9")
+    axis(1, at = ticks, labels = t[[1]][ticks], tick = FALSE)
+    segments(rows, 0, rows, y, col = cols[j], lwd = 2)
+    points(rows, y, pch = 19, cex = 1.3, col = cols[j])
+    title(main = names(t)[j + 1], adj = 0, col.main = cols[j])
+  }
+}
+png("figure.png", width = 1120, height = 340 * (ncol(tab) - 1),
+    res = 130, bg = "white")
+draw_panels(tab)
+dev.off()
+
+# Optional cross-check or extension in a separate package environment.
+needed <- c("infercalcR")
+if (all(vapply(needed,requireNamespace,logical(1),quietly=TRUE))) {
+  n <- 35L
+  grid <- expand.grid(a=0:n,b=0:n)
+  keep <- which(grid$a>=24 & grid$b>=24)
+  joint <- infercalcR::binomial_region_probability(keep,n,n,.8,.8)
+  stopifnot(abs(joint-first$Both)<1e-10)
+} else {
+  message("Optional extension skipped. Packages needed: ",paste(needed,collapse=", "))
+}
+```
+
+:::
+
+## Hand-in
+
+Deliver the shaded event definition, a table of joint probabilities and a contingency rule. Add a separate paragraph on why a larger sample cannot resolve informative dropout by itself.
+
+## Continue
+
+- [Recruitment targets under random attrition](https://cttir.github.io/tutorials/tutorials/sample-size/attrition-risk.html)
+- [Sample Size for a Two-Sample t-Test](https://cttir.github.io/tutorials/tutorials/sample-size/power-two-sample-t.html)
+
+[Course 3](../index.qmd) · [Schedule](../schedule.qmd) · [R script](../code/lab_week5_session3.R) · [Next session](lab_week5_session4.qmd)

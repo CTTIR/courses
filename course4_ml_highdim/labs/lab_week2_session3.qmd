@@ -39,8 +39,9 @@ Regularisation from Week 1 Session 2; basic gradient descent intuition.
 
 ## Background
 
-Neural networks rarely beat gradient-boosted trees on small tabular
-biomedical problems. They come into their own when the feature
+In analyses of small tabular biomedical datasets, neural networks rarely
+outperform gradient-boosted trees. They come into their own when the
+feature
 representation itself must be learned (images, sequences, free text) or
 when the sample size is large enough to feed a flexible model. On a
 feature matrix of hundreds of rows and tens of columns, a logistic or
@@ -164,8 +165,8 @@ representation must be learned.
 
 ## Common pitfalls
 
-- Fitting a deep MLP on a small tabular problem and then reporting
-  training loss as generalisation error.
+- Fitting a deep MLP to a small tabular dataset and reporting the training
+  loss as an estimate of generalisation error.
 - Forgetting to standardise inputs before training; learning rates are
   calibrated on normalised scales.
 - Ignoring reproducibility: set both the R seed and the torch seed.

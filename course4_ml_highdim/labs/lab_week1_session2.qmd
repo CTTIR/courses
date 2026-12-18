@@ -41,10 +41,11 @@ OLS and GLMs from Course 1; the CV lab from Session 1.
 ## Background
 
 The ordinary least-squares solution is unbiased but, when *p* is close
-to or larger than *n*, it is unstable: small perturbations of the data
-move the fitted coefficients a long way. Regularisation trades a little
-bias for a lot of variance reduction by adding a penalty to the fitting
-criterion. Ridge shrinks all coefficients toward zero, lasso sets some
+to or larger than *n*, it is unstable. Small changes in the data can then
+lead to substantial differences in the fitted coefficients. By adding a penalty
+to the fitting criterion, regularisation trades a small increase in bias
+for a substantial reduction in variance. Ridge shrinks all coefficients
+toward zero, lasso sets some
 exactly to zero, and elastic net blends the two. Each lives on the
 `glmnet` coefficient path and is selected by the same basic mechanism:
 cross-validation over `lambda` (and optionally `alpha`).
@@ -150,7 +151,7 @@ minimum-CV model.
 
 ## Common pitfalls
 
-- Interpreting lasso coefficients as unbiased effect estimates.
+- Interpreting the coefficients obtained by lasso regression as unbiased estimates of the effects.
 - Forgetting that correlated features share shrinkage: lasso may pick
   any one of them.
 - Reporting CV-minimum error as generalisation error (see Session 1).

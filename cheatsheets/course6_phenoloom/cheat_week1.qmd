@@ -1,0 +1,34 @@
+---
+title: "Course 6 · Week 1 — PhenoLoom"
+subtitle: "Specialisation · Practical checklist"
+author: "R. Heller"
+format:
+  html: {toc: true, toc-depth: 2, page-layout: full}
+  typst: {papersize: a4, margin: {x: 1.8cm, y: 1.7cm}, fontsize: 10pt}
+---
+
+In the spatial analysis report, retain the object keys, field boundaries, missing observations and denominators for each independent unit.
+
+## 1 · From tiles to an object table
+
+Submit a diagram of the five tables and a deliberately failed join. Explain the difference between a unique record and a unique physical object.
+
+## 2 · Audit segmentation with controlled mask displacement
+
+Deliver a mask overlay, a table of overlap values and a short decision about which errors matter for measurements of area and which matter for object counting.
+
+## 3 · Thresholds, missing signals and denominators
+
+Submit an eligibility table, a sensitivity curve and a short account of how the threshold was chosen. Include a separate count of observations whose state remains unknown.
+
+## 4 · Nearest neighbours and edge effects
+
+Deliver a map with eligible focal points marked, state the distance unit and explain how a fixed number of nearest neighbours differs from a fixed physical radius.
+
+## 5 · Summarise fields at the independent-unit level
+
+Assemble the week's quality checks into a single figure with the independent units visible. State the target, numerator, denominator and resampling unit in its caption.
+
+## Tools
+
+cellspecR, segmantR, gatekeepR, phenoscapR, cellreportR and dplyr.

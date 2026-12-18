@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-description: "Filter all 80 labs by course and tag, and explore how the labs connect through shared topics."
+description: "Filter all 115 labs by course and tag, and explore how the labs connect through shared topics."
 toc: false
 page-layout: full
 title-block-style: none
@@ -12,14 +12,14 @@ EIGHTY LABS · LINKED FILTERS · LABEL NETWORK
 :::
 # Overview
 ::: {.lead}
-Browse every lab in the four-course curriculum. Selecting a course or tag filters the network, the lab list, and the chip counts together. Click any node in the graph to open the lab; shift-click adds its course to the filter, alt-click adds its tags.
+Browse every lab in the ten-course curriculum. Selecting a course or tag filters the network, the lab list, and the chip counts together. Click any node in the graph to open the lab; shift-click adds its course to the filter, alt-click adds its tags.
 :::
 :::
 
 ## Lab network
 
 ::: {.network-help}
-Each node is a lab; nodes share an edge when they have at least two tags in common. Colour encodes course. Non-matching nodes fade rather than disappear so the layout stays stable as you filter.
+Each node represents a lab. An edge connects two labs that share at least two tags. The colour identifies the course. Non-matching nodes fade rather than disappear so the layout stays stable as you filter.
 :::
 
 ::: {#tutorial-network style="height: 560px;"}

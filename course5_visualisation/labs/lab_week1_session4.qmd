@@ -1,0 +1,130 @@
+---
+title: "Week 1, Session 4 — Linking multiple views through selection"
+subtitle: "Course 5 · Visualisation"
+date: "2026-12-18"
+date-modified: "2026-12-18"
+description: "How can a reader select the same records after one view has been sorted?"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    code-overflow: wrap
+    date-format: "YYYY-MM-DD"
+  revealjs:
+    output-file: "lab_week1_session4_slides.html"
+    theme: [default, ../../assets/slides.scss]
+    slide-number: c/t
+    scrollable: true
+    progress: true
+    transition: none
+    preview-links: auto
+---
+
+## How can a reader select the same records after one view has been sorted?
+
+Sketch two scatter plots of the same response against two different predictors. Use a common vertical scale for the response. Mark a single record on both views and label it with the same key. If the second view has been sorted independently, the row positions of the two marks will usually differ.
+
+## Design the comparison
+
+Give each simulated observation a permanent identifier before making either view. Select records above a threshold on the first predictor. Sort the second view by its own predictor and locate the matching keys there. The equality check compares the sets of identifiers, allowing their order to change while requiring exact membership.
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<figure class="example-lab" aria-label="Linking multiple views through selection">
+<h3>Explore the comparison</h3>
+<img class="example-static" src="../examples/lab_week1_session4/figure.png" alt="X, Y, Z by Key. The complete data table follows.">
+<details><summary>Results table · 24 rows</summary>
+<div class="example-table" tabindex="0" role="region" aria-label="Comparison values"><table><thead><tr><th scope="col">Key</th><th scope="col">X</th><th scope="col">Y</th><th scope="col">Z</th></tr></thead><tbody><tr><th scope="row">R01</th><td>0.67236</td><td>0.811392</td><td>-0.419316</td></tr><tr><th scope="row">R02</th><td>1.62191</td><td>1.1715</td><td>0.105967</td></tr><tr><th scope="row">R03</th><td>-0.562611</td><td>-0.824204</td><td>0.414794</td></tr><tr><th scope="row">R04</th><td>0.491684</td><td>0.787347</td><td>-0.565349</td></tr><tr><th scope="row">R05</th><td>1.66887</td><td>2.09396</td><td>-0.992557</td></tr><tr><th scope="row">R06</th><td>-0.17177</td><td>-0.175367</td><td>-0.240467</td></tr><tr><th scope="row">R07</th><td>-0.673843</td><td>-0.807743</td><td>0.343829</td></tr><tr><th scope="row">R08</th><td>1.7779</td><td>1.82442</td><td>0.611702</td></tr><tr><th scope="row">R09</th><td>0.0693208</td><td>-1.07578</td><td>1.71288</td></tr><tr><th scope="row">R10</th><td>0.418418</td><td>0.452207</td><td>0.272706</td></tr><tr><th scope="row">R11</th><td>-0.573189</td><td>-0.662858</td><td>0.446259</td></tr><tr><th scope="row">R12</th><td>-1.25159</td><td>-2.07007</td><td>1.20951</td></tr><tr><th scope="row">R13</th><td>-0.193616</td><td>-0.179964</td><td>-0.508073</td></tr><tr><th scope="row">R14</th><td>0.943533</td><td>2.0722</td><td>-1.45856</td></tr><tr><th scope="row">R15</th><td>-1.29727</td><td>-1.57091</td><td>0.420182</td></tr><tr><th scope="row">R16</th><td>-0.347719</td><td>0.0296624</td><td>-0.632042</td></tr><tr><th scope="row">R17</th><td>0.159671</td><td>-0.84228</td><td>1.50953</td></tr><tr><th scope="row">R18</th><td>0.871621</td><td>1.41757</td><td>0.0107174</td></tr><tr><th scope="row">R19</th><td>-0.181989</td><td>-0.343734</td><td>0.109023</td></tr><tr><th scope="row">R20</th><td>-0.209134</td><td>0.0290464</td><td>-0.325207</td></tr><tr><th scope="row">R21</th><td>-1.6568</td><td>-1.32811</td><td>-0.685359</td></tr><tr><th scope="row">R22</th><td>0.255969</td><td>0.575661</td><td>-0.393912</td></tr><tr><th scope="row">R23</th><td>-0.567785</td><td>-0.72795</td><td>0.854426</td></tr><tr><th scope="row">R24</th><td>-0.332522</td><td>-0.675182</td><td>0.210242</td></tr></tbody></table></div></details>
+<div class="example-links"><a href="../code/lab_week1_session4.R" download>R script</a><a href="../examples/lab_week1_session4/data.csv" download>Input CSV</a><a href="../examples/lab_week1_session4/table.csv" download>Results CSV</a><a href="../examples/lab_week1_session4/figure.png" download>Figure PNG</a></div>
+</figure>
+```
+
+:::
+
+::: {.content-visible when-format="revealjs"}
+
+## Inspect the data
+
+![X, Y, Z by Key](../examples/lab_week1_session4/figure.png){height=440}
+
+:::
+
+## Interpret the result
+
+The first row has a first coordinate near 0.67 and a second coordinate near minus 0.42. It belongs to the selected set even though a threshold applied to the second coordinate would exclude it. Use the interactive output to inspect additional cases and compare the selected points with the full distribution.
+
+## Change one assumption
+
+In an interactive R session, crosstalk supplies a shared data object and plotly displays the linked traces. Drag a rectangle over one cloud and try a second selection. Explain whether the unselected points are merely dimmed or removed from the fitted summary. Providing the table and a keyboard-operated row control makes the same numerical relationships available without a pointer.
+
+::: {.content-visible when-format="html"}
+
+## Peer review exercise
+
+Identify an unusual observation in the first panel. Record the key of the selected observation and sort the data in reverse order before drawing the second panel. The same key should survive even though its row position has changed. Now duplicate a key and describe what a selection should mean if a single unit contributes several records.
+
+
+
+## Reproduce the calculation
+
+Run the script in a new working directory to save the input records, the comparison table and the figure. The main calculation runs independently of the optional extension, for which the required packages are listed in the final block.
+
+```r
+set.seed(2054)
+dat <- data.frame(id=sprintf("R%02d",1:24),a=rnorm(24),b=rnorm(24))
+dat$y <- dat$a-.45*dat$b+rnorm(24,sd=.3)
+selected <- dat$id[dat$a>.6]
+second <- dat[order(dat$b),]
+stopifnot(setequal(selected,second$id[second$a>.6]))
+tab <- data.frame(Key=dat$id,X=dat$a,Y=dat$y,Z=dat$b)
+if (interactive() && requireNamespace("plotly",quietly=TRUE) &&
+    requireNamespace("crosstalk",quietly=TRUE)) {
+ d <- crosstalk::SharedData$new(dat,key=~id)
+ v <- function(x) plotly::plot_ly(d,x=x,y=~y,text=~id,type="scatter",mode="markers")
+ pair <- plotly::subplot(v(~a),v(~b),shareY=TRUE)
+ print(plotly::highlight(plotly::layout(pair,dragmode="select"),on="plotly_selected"))
+}
+
+stopifnot(nrow(tab)>1,all(is.finite(as.matrix(tab[-1]))))
+print(tab,row.names=FALSE,digits=5)
+
+write.csv(dat, "data.csv", row.names = FALSE)
+write.csv(tab, "table.csv", row.names = FALSE)
+draw_panels <- function(t) {
+  cols <- c("#006F73", "#9B4431", "#494E9D", "#764170")
+  old <- par(mfrow = c(ncol(t) - 1, 1), mar = c(3, 5, 2, 1),
+             las = 1, fg = "#21434A", col.axis = "#21434A")
+  on.exit(par(old))
+  rows <- seq_len(nrow(t))
+  ticks <- unique(round(seq(1, nrow(t), length.out = min(7, nrow(t)))))
+  for (j in seq_len(ncol(t) - 1)) {
+    y <- t[[j + 1]]
+    plot(rows, y, type = "n", xlab = "", ylab = "", xaxt = "n",
+         bty = "n", ylim = range(c(0, y)))
+    abline(h = axTicks(2), col = "#DFE9E9")
+    axis(1, at = ticks, labels = t[[1]][ticks], tick = FALSE)
+    segments(rows, 0, rows, y, col = cols[j], lwd = 2)
+    points(rows, y, pch = 19, cex = 1.3, col = cols[j])
+    title(main = names(t)[j + 1], adj = 0, col.main = cols[j])
+  }
+}
+png("figure.png", width = 1120, height = 340 * (ncol(tab) - 1),
+    res = 130, bg = "white")
+draw_panels(tab)
+dev.off()
+```
+
+:::
+
+## Hand-in
+
+Save the keys that support your observation and write a reproducible filter for them. Produce a static companion view that describes the selection rule without relying on colour alone.
+
+## Continue
+
+- [Linked brushing with stable observation keys](https://cttir.github.io/tutorials/tutorials/visualisation/linked-brushing.html)
+- [Shared data with crosstalk](https://rstudio.github.io/crosstalk/)
+
+[Course 5](../index.qmd) · [Schedule](../schedule.qmd) · [R script](../code/lab_week1_session4.R) · [Next session](lab_week1_session5.qmd)

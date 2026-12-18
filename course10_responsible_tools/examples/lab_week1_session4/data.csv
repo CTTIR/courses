@@ -1,0 +1,5 @@
+"case","a","b","nA","nB"
+"ordinary",5,3,5,5
+"unequal",2,8,2,8
+"missing",NA,6,1,4
+"constant",4,4,5,5

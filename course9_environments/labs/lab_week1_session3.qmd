@@ -1,0 +1,157 @@
+---
+title: "Week 1, Session 3 — Compose services with limited access"
+subtitle: "Course 9 · Research infrastructure"
+date: "2026-12-18"
+date-modified: "2026-12-18"
+description: "Which service actually needs each network connection, writable directory and credential?"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    code-overflow: wrap
+    date-format: "YYYY-MM-DD"
+  revealjs:
+    output-file: "lab_week1_session3_slides.html"
+    theme: [default, ../../assets/slides.scss]
+    slide-number: c/t
+    scrollable: true
+    progress: true
+    transition: none
+    preview-links: auto
+---
+
+## Which service actually needs each network connection, writable directory and credential?
+
+Compare the service diagram with the corresponding permissions table. Begin with the expected relationships between a web interface, an analysis process, a database and a backup worker. A dependency between two services need not imply that either is reachable directly from other machines. Draw a separate line for the intended entry point.
+
+## Design the comparison
+
+The simulated inventory contains one unexpected published port and one extra credential grant. Compare the declared requirements with the actual configuration column by column. A missing grant can prevent a legitimate task, while an extra grant makes additional information available to a process that has no use for it. Keep the two kinds of discrepancy separate.
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<figure class="example-lab" aria-label="Compose services with limited access">
+<h3>Explore the comparison</h3>
+<img class="example-static" src="../examples/lab_week1_session3/figure.png" alt="UnexpectedPort, ExtraGrant, MissingGrant by Service. The complete data table follows.">
+<details><summary>Results table · 4 rows</summary>
+<div class="example-table" tabindex="0" role="region" aria-label="Comparison values"><table><thead><tr><th scope="col">Service</th><th scope="col">UnexpectedPort</th><th scope="col">ExtraGrant</th><th scope="col">MissingGrant</th></tr></thead><tbody><tr><th scope="row">web</th><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">analysis</th><td>0</td><td>1</td><td>0</td></tr><tr><th scope="row">database</th><td>1</td><td>0</td><td>0</td></tr><tr><th scope="row">backup</th><td>0</td><td>0</td><td>0</td></tr></tbody></table></div></details>
+<div class="example-links"><a href="../code/lab_week1_session3.R" download>R script</a><a href="../examples/lab_week1_session3/data.csv" download>Input CSV</a><a href="../examples/lab_week1_session3/table.csv" download>Results CSV</a><a href="../examples/lab_week1_session3/figure.png" download>Figure PNG</a></div>
+</figure>
+```
+
+:::
+
+::: {.content-visible when-format="revealjs"}
+
+## Inspect the data
+
+![UnexpectedPort, ExtraGrant, MissingGrant by Service](../examples/lab_week1_session3/figure.png){height=440}
+
+:::
+
+## Interpret the result
+
+Read the Compose example as a local teaching configuration. A private service can be reached by its service name on the appropriate network. An explicitly published port creates a different access path. Check the bind address, host networking and effective host policy before making a service available. Avoid privileged containers and never mount the container engine socket into an ordinary analysis service.
+
+## Change one assumption
+
+Use Compose service-level secrets only for consumers that need them. Keep the source material outside the repository and restrict access on the host. A mounted file alone does not provide key rotation or encrypted storage. Add health checks for dependencies and make the application tolerate temporary unavailability after startup. Validate the structure locally using fabricated settings.
+
+::: {.content-visible when-format="html"}
+
+## Peer review exercise
+
+Follow the path of a single request through the service diagram. Write down which component needs the input volume, which needs the output volume and which should have neither. Review the rendered configuration beside the diagram. A named volume may still grant more access than intended. Check the mount mode and record who can read the resulting files.
+
+## Inspect a small Compose project
+
+Reuse the local image from the previous lab. This single batch service needs no network and no credentials. Save the example in a fresh directory as compose.yaml. It deliberately publishes no ports.
+
+~~~yaml
+services:
+  report:
+    image: teaching-report:local
+    network_mode: none
+    user: "10001:10001"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,size=64m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    cpus: 1.0
+~~~
+
+~~~bash
+docker compose config --quiet
+docker compose run --rm --no-deps report
+~~~
+
+On paper add a PostgreSQL service and an application that needs database access. Draw a dedicated internal network for those two services and list the sole consumer of each secret. Compare the [port publishing documentation](https://docs.docker.com/engine/network/port-publishing/) and [startup conditions](https://docs.docker.com/compose/how-tos/startup-order/). Keep the classroom validation local and separate from any live service.
+
+## Reproduce the calculation
+
+Run the script in a new working directory to save the input records, the comparison table and the figure. The main calculation runs independently of the optional extension, for which the required packages are listed in the final block.
+
+```r
+set.seed(2093)
+dat <- data.frame(service=c("web","analysis","database","backup"),
+                  expected=c(1,0,0,0),published=c(1,0,1,0),
+                  needsKey=c(0,0,1,1),granted=c(0,1,1,1))
+tab <- data.frame(Service=dat$service,
+ UnexpectedPort=as.integer(dat$published>dat$expected),
+ ExtraGrant=as.integer(dat$granted>dat$needsKey),
+ MissingGrant=as.integer(dat$granted<dat$needsKey))
+print(dat[apply(tab[-1],1,sum)>0,])
+stopifnot(sum(tab$UnexpectedPort)==1,sum(tab$ExtraGrant)==1)
+
+stopifnot(nrow(tab)>1,all(is.finite(as.matrix(tab[-1]))))
+print(tab,row.names=FALSE,digits=5)
+
+write.csv(dat, "data.csv", row.names = FALSE)
+write.csv(tab, "table.csv", row.names = FALSE)
+draw_panels <- function(t) {
+  cols <- c("#006F73", "#9B4431", "#494E9D", "#764170")
+  old <- par(mfrow = c(ncol(t) - 1, 1), mar = c(3, 5, 2, 1),
+             las = 1, fg = "#21434A", col.axis = "#21434A")
+  on.exit(par(old))
+  rows <- seq_len(nrow(t))
+  ticks <- unique(round(seq(1, nrow(t), length.out = min(7, nrow(t)))))
+  for (j in seq_len(ncol(t) - 1)) {
+    y <- t[[j + 1]]
+    plot(rows, y, type = "n", xlab = "", ylab = "", xaxt = "n",
+         bty = "n", ylim = range(c(0, y)))
+    abline(h = axTicks(2), col = "#DFE9E9")
+    axis(1, at = ticks, labels = t[[1]][ticks], tick = FALSE)
+    segments(rows, 0, rows, y, col = cols[j], lwd = 2)
+    points(rows, y, pch = 19, cex = 1.3, col = cols[j])
+    title(main = names(t)[j + 1], adj = 0, col.main = cols[j])
+  }
+}
+png("figure.png", width = 1120, height = 340 * (ncol(tab) - 1),
+    res = 130, bg = "white")
+draw_panels(tab)
+dev.off()
+
+# Optional cross-check or extension in a separate package environment.
+needed <- c("dplyr")
+if (all(vapply(needed,requireNamespace,logical(1),quietly=TRUE))) {
+  print(dplyr::filter(tab,UnexpectedPort+ExtraGrant+MissingGrant>0))
+} else {
+  message("Optional extension skipped. Packages needed: ",paste(needed,collapse=", "))
+}
+```
+
+:::
+
+## Hand-in
+
+Hand in a service-to-resource matrix. Mark the two unexpected permissions in the exercise, propose a smaller configuration and explain how you would verify continued access for the intended user.
+
+## Continue
+
+- [Service-level secrets in Compose](https://docs.docker.com/compose/how-tos/use-secrets/)
+
+[Course 9](../index.qmd) · [Schedule](../schedule.qmd) · [R script](../code/lab_week1_session3.R) · [Next session](lab_week1_session4.qmd)

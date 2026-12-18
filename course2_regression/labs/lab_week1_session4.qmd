@@ -38,9 +38,10 @@ Sessions 2 and 3 of this week.
 
 ## Background
 
-Diagnostics are the step in a regression workflow that protects the
-report from the dataset. A coefficient is only as trustworthy as the
-assumptions behind it. The four classical plots — residuals vs
+Before reporting a regression coefficient, assess whether the model
+assumptions are consistent with the observed data. The reliability of the
+estimate depends on these assumptions. The four classical plots — residuals
+vs
 fitted, QQ, scale-location, and residuals vs leverage — answer four
 questions: is the mean right, are the errors roughly normal, is the
 variance constant, and is any single point running the show?
@@ -151,7 +152,7 @@ any findings.
 
 ## Common pitfalls
 
-- Treating a single Cook's distance number as a verdict. Always look
+- Basing the assessment on a single value of Cook's distance. Always look
   at the plot.
 - Solving a VIF problem by dropping one variable at a time when the
   underlying issue is that two predictors measure the same thing.

@@ -40,9 +40,9 @@ interface.
 
 ## Background
 
-Bench and translational biology lives on small, carefully structured
-experiments whose designs are often misread as simple one-way
-comparisons. Blocking groups observations that share a nuisance
+Small, carefully structured experiments are common in basic and
+translational research. Their designs are often misinterpreted as simple
+one-way comparisons. Blocking groups observations that share a nuisance
 variable (a batch, a day, a plate) so that comparisons are made
 within blocks. Factorial designs manipulate two or more factors at
 once and estimate main effects and interactions from a single
@@ -165,7 +165,7 @@ pseudoreplication to a wet-lab audience.
 
 ## Common pitfalls
 
-- Counting wells, sections, or reads as independent samples.
+- Treating individual wells, sections or reads as independent samples.
 - Forgetting to include the block in the model when the design was
   blocked.
 - Running a one-way ANOVA on a factorial design and losing the

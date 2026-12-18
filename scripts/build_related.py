@@ -30,6 +30,12 @@ COURSE_DIR = {
     "course2": "course2_regression",
     "course3": "course3_design_causal",
     "course4": "course4_ml_highdim",
+    "course5": "course5_visualisation",
+    "course6": "course6_phenoloom",
+    "course7": "course7_hyperloom",
+    "course8": "course8_dicom",
+    "course9": "course9_environments",
+    "course10": "course10_responsible_tools",
 }
 
 

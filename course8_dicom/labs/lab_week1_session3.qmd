@@ -1,0 +1,135 @@
+---
+title: "Week 1, Session 3 — Separate stored values from display windows"
+subtitle: "Course 8 · DICOM imaging"
+date: "2026-12-18"
+date-modified: "2026-12-18"
+description: "Why can two images with identical stored values appear to have very different contrast?"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    code-overflow: wrap
+    date-format: "YYYY-MM-DD"
+  revealjs:
+    output-file: "lab_week1_session3_slides.html"
+    theme: [default, ../../assets/slides.scss]
+    slide-number: c/t
+    scrollable: true
+    progress: true
+    transition: none
+    preview-links: auto
+---
+
+## Why can two images with identical stored values appear to have very different contrast?
+
+Represent the stored integer, the transformed measurement and the displayed brightness on three separate axes. A viewer can map the same transformed values to several displays. Once values have been clipped to one end of the display range their differences cannot be recovered from a screenshot.
+
+## Design the comparison
+
+The synthetic example uses a rescale slope of one and intercept of minus 1024. It then applies two linear window settings, each with a width greater than one. The half-step correction and the width minus one implement the conventional DICOM LINEAR mapping into a unit display range. This is one display rule. Other value transformations and presentation choices require their own metadata.
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<figure class="example-lab" aria-label="Separate stored values from display windows">
+<h3>Explore the comparison</h3>
+<img class="example-static" src="../examples/lab_week1_session3/figure.png" alt="Units, Narrow, Wide by Stored. The complete data table follows.">
+<details><summary>Results table · 25 rows</summary>
+<div class="example-table" tabindex="0" role="region" aria-label="Comparison values"><table><thead><tr><th scope="col">Stored</th><th scope="col">Units</th><th scope="col">Narrow</th><th scope="col">Wide</th></tr></thead><tbody><tr><th scope="row">0</th><td>-1024</td><td>0</td><td>0</td></tr><tr><th scope="row">100</th><td>-924</td><td>0</td><td>0</td></tr><tr><th scope="row">200</th><td>-824</td><td>0</td><td>0</td></tr><tr><th scope="row">300</th><td>-724</td><td>0</td><td>0</td></tr><tr><th scope="row">400</th><td>-624</td><td>0</td><td>0</td></tr><tr><th scope="row">500</th><td>-524</td><td>0</td><td>0</td></tr><tr><th scope="row">600</th><td>-424</td><td>0</td><td>0.0162602</td></tr><tr><th scope="row">700</th><td>-324</td><td>0</td><td>0.0787992</td></tr><tr><th scope="row">800</th><td>-224</td><td>0</td><td>0.141338</td></tr><tr><th scope="row">900</th><td>-124</td><td>0.0902256</td><td>0.203877</td></tr><tr><th scope="row">1000</th><td>-24</td><td>0.340852</td><td>0.266417</td></tr><tr><th scope="row">1100</th><td>76</td><td>0.591479</td><td>0.328956</td></tr><tr><th scope="row">1200</th><td>176</td><td>0.842105</td><td>0.391495</td></tr><tr><th scope="row">1300</th><td>276</td><td>1</td><td>0.454034</td></tr><tr><th scope="row">1400</th><td>376</td><td>1</td><td>0.516573</td></tr><tr><th scope="row">1500</th><td>476</td><td>1</td><td>0.579112</td></tr><tr><th scope="row">1600</th><td>576</td><td>1</td><td>0.641651</td></tr><tr><th scope="row">1700</th><td>676</td><td>1</td><td>0.70419</td></tr><tr><th scope="row">1800</th><td>776</td><td>1</td><td>0.766729</td></tr><tr><th scope="row">1900</th><td>876</td><td>1</td><td>0.829268</td></tr><tr><th scope="row">2000</th><td>976</td><td>1</td><td>0.891807</td></tr><tr><th scope="row">2100</th><td>1076</td><td>1</td><td>0.954346</td></tr><tr><th scope="row">2200</th><td>1176</td><td>1</td><td>1</td></tr><tr><th scope="row">2300</th><td>1276</td><td>1</td><td>1</td></tr><tr><th scope="row">2400</th><td>1376</td><td>1</td><td>1</td></tr></tbody></table></div></details>
+<div class="example-links"><a href="../code/lab_week1_session3.R" download>R script</a><a href="../examples/lab_week1_session3/data.csv" download>Input CSV</a><a href="../examples/lab_week1_session3/table.csv" download>Results CSV</a><a href="../examples/lab_week1_session3/figure.png" download>Figure PNG</a></div>
+</figure>
+```
+
+:::
+
+::: {.content-visible when-format="revealjs"}
+
+## Inspect the data
+
+![Units, Narrow, Wide by Stored](../examples/lab_week1_session3/figure.png){height=440}
+
+:::
+
+## Interpret the result
+
+Inspect the narrow and wide columns for a stored value of 1200. Both calculations begin with the same transformed measurement of 176. At the low and high ends many distinct inputs collapse to identical display values. This makes a simple check on the order of transformations possible. Altering the window must leave the units column unchanged.
+
+## Change one assumption
+
+Draw both mappings with ggplot2 and mark the first and last values that retain different brightness. Next replace the chosen width by a smaller positive value above one and inspect the slope. A width of one is a special threshold case outside this exercise. Verify the photometric interpretation, any padding and the intended value mapping before applying a window to another object.
+
+::: {.content-visible when-format="html"}
+
+## Peer review exercise
+
+Identify two stored values that map to the same endpoint of the narrow display range. Look them up in the physical-units column before changing the window. How much information about the underlying difference survives in a screenshot? Keep a numeric readout beside your display so another reader can repeat the comparison.
+
+
+
+## Reproduce the calculation
+
+Run the script in a new working directory to save the input records, the comparison table and the figure. The main calculation runs independently of the optional extension, for which the required packages are listed in the final block.
+
+```r
+set.seed(2083)
+dat <- data.frame(raw=seq(0,2400,by=100))
+dat$value <- dat$raw*1-1024
+window <- function(x,center,width) {
+ stopifnot(width>1)
+ pmin(1,pmax(0,(x-(center-.5))/(width-1)+.5))
+}
+tab <- data.frame(Stored=dat$raw,Units=dat$value,
+ Narrow=window(dat$value,40,400),Wide=window(dat$value,350,1600))
+stopifnot(all(tab$Narrow>=0 & tab$Narrow<=1))
+
+stopifnot(nrow(tab)>1,all(is.finite(as.matrix(tab[-1]))))
+print(tab,row.names=FALSE,digits=5)
+
+write.csv(dat, "data.csv", row.names = FALSE)
+write.csv(tab, "table.csv", row.names = FALSE)
+draw_panels <- function(t) {
+  cols <- c("#006F73", "#9B4431", "#494E9D", "#764170")
+  old <- par(mfrow = c(ncol(t) - 1, 1), mar = c(3, 5, 2, 1),
+             las = 1, fg = "#21434A", col.axis = "#21434A")
+  on.exit(par(old))
+  rows <- seq_len(nrow(t))
+  ticks <- unique(round(seq(1, nrow(t), length.out = min(7, nrow(t)))))
+  for (j in seq_len(ncol(t) - 1)) {
+    y <- t[[j + 1]]
+    plot(rows, y, type = "n", xlab = "", ylab = "", xaxt = "n",
+         bty = "n", ylim = range(c(0, y)))
+    abline(h = axTicks(2), col = "#DFE9E9")
+    axis(1, at = ticks, labels = t[[1]][ticks], tick = FALSE)
+    segments(rows, 0, rows, y, col = cols[j], lwd = 2)
+    points(rows, y, pch = 19, cex = 1.3, col = cols[j])
+    title(main = names(t)[j + 1], adj = 0, col.main = cols[j])
+  }
+}
+png("figure.png", width = 1120, height = 340 * (ncol(tab) - 1),
+    res = 130, bg = "white")
+draw_panels(tab)
+dev.off()
+
+# Optional cross-check or extension in a separate package environment.
+needed <- c("ggplot2")
+if (all(vapply(needed,requireNamespace,logical(1),quietly=TRUE))) {
+  print(ggplot2::ggplot(tab,ggplot2::aes(Units,Narrow))+
+   ggplot2::geom_line()+ggplot2::geom_line(ggplot2::aes(y=Wide),linetype=2))
+} else {
+  message("Optional extension skipped. Packages needed: ",paste(needed,collapse=", "))
+}
+```
+
+:::
+
+## Hand-in
+
+Hand in two labelled displays of the same input and a table preserving the original values. Explain which representation would be appropriate for a quantitative comparison.
+
+## Continue
+
+- [Inspect DICOM element lengths · thoraximagR](https://cttir.github.io/tutorials/tutorials/dicom-imaging/thoraximagr-read-dicom-header.html)
+- [DICOM VOI LUT module](https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.11.2.html)
+
+[Course 8](../index.qmd) · [Schedule](../schedule.qmd) · [R script](../code/lab_week1_session3.R) · [Next session](lab_week1_session4.qmd)

@@ -1,0 +1,135 @@
+---
+title: "Week 1, Session 1 — Position, length and area as quantitative encodings"
+subtitle: "Course 5 · Visualisation"
+date: "2026-12-18"
+date-modified: "2026-12-18"
+description: "When does a circle exaggerate a difference in counts?"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    code-overflow: wrap
+    date-format: "YYYY-MM-DD"
+  revealjs:
+    output-file: "lab_week1_session1_slides.html"
+    theme: [default, ../../assets/slides.scss]
+    slide-number: c/t
+    scrollable: true
+    progress: true
+    transition: none
+    preview-links: auto
+---
+
+## When does a circle exaggerate a difference in counts?
+
+Draw two circles with radii proportional to the counts of 23 and 59. Compare the areas occupied by the two circles. Readers often use the amount of ink as a clue to magnitude. A geometrically plausible mark can therefore express a different ratio from the one in the table.
+
+## Design the comparison
+
+Use a common baseline for a dot plot of the eight values. The difference between nearby counts is easy to locate because only the horizontal position changes. For a bubble alternative set the radius proportional to the square root of the count. The area formula then returns the intended ratio. Express both alternatives relative to the largest observation so they can be compared on the same scale.
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<figure class="example-lab" aria-label="Position, length and area as quantitative encodings">
+<h3>Explore the comparison</h3>
+<img class="example-static" src="../examples/lab_week1_session1/figure.png" alt="Target, RadiusScale, AreaScale by Item. The complete data table follows.">
+<details><summary>Results table · 8 rows</summary>
+<div class="example-table" tabindex="0" role="region" aria-label="Comparison values"><table><thead><tr><th scope="col">Item</th><th scope="col">Target</th><th scope="col">RadiusScale</th><th scope="col">AreaScale</th></tr></thead><tbody><tr><th scope="row">A</th><td>0.389831</td><td>0.151968</td><td>0.389831</td></tr><tr><th scope="row">B</th><td>0.440678</td><td>0.194197</td><td>0.440678</td></tr><tr><th scope="row">C</th><td>0.576271</td><td>0.332088</td><td>0.576271</td></tr><tr><th scope="row">D</th><td>0.694915</td><td>0.482907</td><td>0.694915</td></tr><tr><th scope="row">E</th><td>0.728814</td><td>0.531169</td><td>0.728814</td></tr><tr><th scope="row">F</th><td>0.79661</td><td>0.634588</td><td>0.79661</td></tr><tr><th scope="row">G</th><td>0.864407</td><td>0.747199</td><td>0.864407</td></tr><tr><th scope="row">H</th><td>1</td><td>1</td><td>1</td></tr></tbody></table></div></details>
+<div class="example-links"><a href="../code/lab_week1_session1.R" download>R script</a><a href="../examples/lab_week1_session1/data.csv" download>Input CSV</a><a href="../examples/lab_week1_session1/table.csv" download>Results CSV</a><a href="../examples/lab_week1_session1/figure.png" download>Figure PNG</a></div>
+</figure>
+```
+
+:::
+
+::: {.content-visible when-format="revealjs"}
+
+## Inspect the data
+
+![Target, RadiusScale, AreaScale by Item](../examples/lab_week1_session1/figure.png){height=440}
+
+:::
+
+## Interpret the result
+
+The first item represents about 39 percent of the largest count. If the radius is proportional to the count its apparent area falls to about 15 percent of the largest. With the square-root transformation the intended 39 percent is recovered. Verify the identity numerically and identify where the linear-radius display loses the most information.
+
+## Change one assumption
+
+Rebuild the figure with the area scale in ggplot2. Add a legend containing two reference circles with known values. Now switch the task from comparing a pair to finding a group of similar items. Consider whether a sorted position plot helps more than additional colours. Use redundant text when exact differences matter.
+
+::: {.content-visible when-format="html"}
+
+## Peer review exercise
+
+Draw two circles with radii of one and two centimetres, respectively. Ask another reader what ratio of values the larger circle represents before showing the legend. Compare the area ratio to the answer you get when encoding those values with a bar chart. Add a zero to the example and decide how to mark the presence of a genuine zero separately from an absent observation.
+
+
+
+## Reproduce the calculation
+
+Run the script in a new working directory to save the input records, the comparison table and the figure. The main calculation runs independently of the optional extension, for which the required packages are listed in the final block.
+
+```r
+set.seed(2051)
+dat <- data.frame(Item=LETTERS[1:8],Count=c(23,26,34,41,43,47,51,59))
+r <- sqrt(dat$Count/pi)
+wrong <- dat$Count/max(dat$Count)*max(r)
+tab <- data.frame(Item=dat$Item,Target=dat$Count/max(dat$Count),
+                  RadiusScale=(wrong/max(wrong))^2,AreaScale=(r/max(r))^2)
+stopifnot(max(abs(tab$Target-tab$AreaScale))<1e-10)
+plot(dat$Count,seq_along(r),yaxt="n",xlim=c(0,65),pch=19,
+     xlab="Observed count",ylab="Item")
+axis(2,at=seq_along(r),labels=dat$Item,las=1)
+
+stopifnot(nrow(tab)>1,all(is.finite(as.matrix(tab[-1]))))
+print(tab,row.names=FALSE,digits=5)
+
+write.csv(dat, "data.csv", row.names = FALSE)
+write.csv(tab, "table.csv", row.names = FALSE)
+draw_panels <- function(t) {
+  cols <- c("#006F73", "#9B4431", "#494E9D", "#764170")
+  old <- par(mfrow = c(ncol(t) - 1, 1), mar = c(3, 5, 2, 1),
+             las = 1, fg = "#21434A", col.axis = "#21434A")
+  on.exit(par(old))
+  rows <- seq_len(nrow(t))
+  ticks <- unique(round(seq(1, nrow(t), length.out = min(7, nrow(t)))))
+  for (j in seq_len(ncol(t) - 1)) {
+    y <- t[[j + 1]]
+    plot(rows, y, type = "n", xlab = "", ylab = "", xaxt = "n",
+         bty = "n", ylim = range(c(0, y)))
+    abline(h = axTicks(2), col = "#DFE9E9")
+    axis(1, at = ticks, labels = t[[1]][ticks], tick = FALSE)
+    segments(rows, 0, rows, y, col = cols[j], lwd = 2)
+    points(rows, y, pch = 19, cex = 1.3, col = cols[j])
+    title(main = names(t)[j + 1], adj = 0, col.main = cols[j])
+  }
+}
+png("figure.png", width = 1120, height = 340 * (ncol(tab) - 1),
+    res = 130, bg = "white")
+draw_panels(tab)
+dev.off()
+
+# Optional cross-check or extension in a separate package environment.
+needed <- c("ggplot2")
+if (all(vapply(needed,requireNamespace,logical(1),quietly=TRUE))) {
+  print(ggplot2::ggplot(dat,ggplot2::aes(Item,Count,size=Count))+
+   ggplot2::geom_point()+ggplot2::scale_size_area(max_size=14))
+} else {
+  message("Optional extension skipped. Packages needed: ",paste(needed,collapse=", "))
+}
+```
+
+:::
+
+## Hand-in
+
+Submit a position plot, a corrected bubble plot and a caption explaining which visual quantity encodes the count. Include the numerical ratio for one pair as a check.
+
+## Continue
+
+- [Reading a Lorenz curve and its Gini coefficient](https://cttir.github.io/tutorials/tutorials/descriptive-statistics/lorenz-gini.html)
+- [Area encoding in ggplot2](https://ggplot2.tidyverse.org/reference/scale_size.html)
+
+[Course 5](../index.qmd) · [Schedule](../schedule.qmd) · [R script](../code/lab_week1_session1.R) · [Next session](lab_week1_session2.qmd)

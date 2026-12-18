@@ -39,9 +39,7 @@ Sessions 2 and 4 of this week.
 
 ## Background
 
-Where a GAM says *fit a smooth and see what shape it takes*, `nls`
-says *this curve has a known parametric form and I want the
-parameters*. Michaelis–Menten kinetics, three-parameter logistic
+A GAM is used to *estimate the shape of a smooth relationship* from the data. In `nls`, the aim is to *estimate the parameters of a curve with a specified functional form*. Michaelis–Menten kinetics, three-parameter logistic
 dose-response, and exponential decay are all examples of mechanistic
 models where the parameters have physical meanings: asymptote,
 half-maximal response, rate, and so on.
@@ -134,7 +132,7 @@ scratch, which distracts from the concept.
 
 ## Common pitfalls
 
-- Starting values that put the optimiser in a local minimum.
+- Selecting starting values that lead the optimiser to a local minimum.
 - Reporting symmetric SE-based intervals when the likelihood is
   asymmetric; prefer `confint`.
 - Over-interpreting parameters when the data do not span the asymptote.

@@ -33,8 +33,7 @@ loo(fit)               # leave-one-out cross-validation
 pp_check(fit)           # posterior predictive checks
 ```
 
-Prior predictive check before fitting: simulate $y$ from the prior and
-confirm the implications are plausible.
+Before fitting the model, simulate $y$ from the prior and assess the plausibility of the resulting predictions.
 
 ## Biomarker statistics
 

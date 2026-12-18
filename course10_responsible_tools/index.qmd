@@ -1,0 +1,76 @@
+---
+title: "Course 10"
+toc: true
+---
+
+::: {.hero}
+::: {.kicker}
+RESEARCH PRACTICE · ONE WEEK · FIVE LABS
+:::
+# Responsible use of augmented and artificial intelligence in research
+::: {.lead}
+Assess language-model assistance for a defined use case against a reference set, with human review. Restrict the assessment to simulated records and the supplied candidate outputs.
+:::
+:::
+
+[Week schedule](schedule.qmd) · [Session one](labs/lab_week1_session1.qmd) · [Weekly checklist](../cheatsheets/course10_responsible_tools/cheat_week1.qmd)
+
+## What you will produce
+
+Document permitted inputs, extraction quality, evidence checks, reproducible code and disclosure decisions in a review dossier.
+
+## Five days of practice
+
+::: {.card-grid}
+
+::: {.card}
+::: {.kicker}
+Day 1
+:::
+### [Set boundaries for augmented research work](labs/lab_week1_session1.qmd)
+Which part of a scientific task can a tool assist with and who remains responsible for the result?
+:::
+
+::: {.card}
+::: {.kicker}
+Day 2
+:::
+### [Evaluate extraction against a held-out reference](labs/lab_week1_session2.qmd)
+Which instruction would you choose when missing a relevant record costs more than reviewing an extra one?
+:::
+
+::: {.card}
+::: {.kicker}
+Day 3
+:::
+### [Check citations against the underlying evidence](labs/lab_week1_session3.qmd)
+Does a plausible citation really support the sentence beside it?
+:::
+
+::: {.card}
+::: {.kicker}
+Day 4
+:::
+### [Audit a suggested calculation with counterexamples](labs/lab_week1_session4.qmd)
+Can a plausible implementation pass an ordinary example and still compute the wrong quantity?
+:::
+
+::: {.card}
+::: {.kicker}
+Day 5
+:::
+### [Review changes and document scientific responsibility](labs/lab_week1_session5.qmd)
+When does a revised research assistant workflow deserve a new evaluation?
+:::
+
+:::
+
+## Tools and preparation
+
+R, yardstick, dplyr, matrixStats and irr for independent evaluation. Each lab includes a reproducible R calculation, the corresponding data, a table and a figure. The extensions name any additional packages. Start with [the setup guide](../get_started.qmd) and keep each session in its own directory.
+
+## Assessment
+
+Compare your final submission with the [weekly checklist](../cheatsheets/course10_responsible_tools/cheat_week1.qmd). Ask a colleague to reconstruct a numerical result from the source records, identify one assumption that changes the answer and explain a failure case.
+
+[All ten courses](../index.qmd) · [Find a related lab](../overview.qmd)

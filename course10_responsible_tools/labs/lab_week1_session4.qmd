@@ -1,0 +1,148 @@
+---
+title: "Week 1, Session 4 — Audit a suggested calculation with counterexamples"
+subtitle: "Course 10 · Responsible research tools"
+date: "2026-12-18"
+date-modified: "2026-12-18"
+description: "Can a plausible implementation pass an ordinary example and still compute the wrong quantity?"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    code-overflow: wrap
+    date-format: "YYYY-MM-DD"
+  revealjs:
+    output-file: "lab_week1_session4_slides.html"
+    theme: [default, ../../assets/slides.scss]
+    slide-number: c/t
+    scrollable: true
+    progress: true
+    transition: none
+    preview-links: auto
+---
+
+## Can a plausible implementation pass an ordinary example and still compute the wrong quantity?
+
+The proposed function calculates the unweighted average of two group means. For groups of equal size, this yields the same result as averaging all observations. Before running any unfamiliar code, state the target mathematically and inspect the operations it performs. The supplied exercise uses only local arithmetic on invented summaries.
+
+## Design the comparison
+
+An overall mean weights each group mean by the number of contributing observations. Equal weights instead describe the mean of two group summaries. Either quantity can be meaningful. The requirement for this exercise is the overall mean. Build a test set that forces the two definitions apart. Include equal group sizes, unequal sizes, equal means and a missing value.
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<figure class="example-lab" aria-label="Audit a suggested calculation with counterexamples">
+<h3>Explore the comparison</h3>
+<img class="example-static" src="../examples/lab_week1_session4/figure.png" alt="Candidate, Reference, Error by Case. The complete data table follows.">
+<details><summary>Results table · 3 rows</summary>
+<div class="example-table" tabindex="0" role="region" aria-label="Comparison values"><table><thead><tr><th scope="col">Case</th><th scope="col">Candidate</th><th scope="col">Reference</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">ordinary</th><td>4</td><td>4</td><td>0</td></tr><tr><th scope="row">unequal</th><td>5</td><td>6.8</td><td>1.8</td></tr><tr><th scope="row">constant</th><td>4</td><td>4</td><td>0</td></tr></tbody></table></div></details>
+<div class="example-links"><a href="../code/lab_week1_session4.R" download>R script</a><a href="../examples/lab_week1_session4/data.csv" download>Input CSV</a><a href="../examples/lab_week1_session4/table.csv" download>Results CSV</a><a href="../examples/lab_week1_session4/figure.png" download>Figure PNG</a></div>
+</figure>
+```
+
+:::
+
+::: {.content-visible when-format="revealjs"}
+
+## Inspect the data
+
+![Candidate, Reference, Error by Case](../examples/lab_week1_session4/figure.png){height=440}
+
+:::
+
+## Interpret the result
+
+The ordinary example passes. For means two and eight with group sizes two and eight the proposed shortcut returns five. The required result is 6.8, an absolute discrepancy of 1.8. Equal means conceal the same implementation error. The missing case is explicitly separated for review because a policy for unavailable group summaries has yet to be specified.
+
+## Change one assumption
+
+Check the unequal case with matrixStats and with an expanded vector of the observations implied by a constant value in each group. Add negative weights, zero total weight and an empty input to the specification. Decide which conditions should cause a clear error. For any proposed analysis code also inspect dependencies, external operations and changes to existing files before execution.
+
+::: {.content-visible when-format="html"}
+
+## Peer review exercise
+
+Select an input that produces an error and remove one observation at a time until any further removal would prevent the error. Save the smallest example alongside the expected value. Compare the corrected calculation on the ordinary input and on this counterexample. Include an explicit decision about how an empty input should be handled.
+
+## Specify the corrected operation
+
+~~~r
+combine <- function(means, counts) {
+  stopifnot(length(means)>0, length(means)==length(counts),
+            all(is.finite(means)), all(is.finite(counts)),
+            all(counts>=0), all(counts==floor(counts)), sum(counts)>0)
+  sum(means*counts)/sum(counts)
+}
+stopifnot(isTRUE(all.equal(combine(c(2,8),c(2,8)),6.8)))
+stopifnot(inherits(try(combine(c(1,2),c(0,0)),silent=TRUE),"try-error"))
+~~~
+
+These checks encode a strict missing-value policy. Modify the contract first if a missing mean should be accepted for a group of zero size. Re-run every previous test after the change.
+
+## Reproduce the calculation
+
+Run the script in a new working directory to save the input records, the comparison table and the figure. The main calculation runs independently of the optional extension, for which the required packages are listed in the final block.
+
+```r
+set.seed(2104)
+dat <- data.frame(case=c("ordinary","unequal","missing","constant"),
+                  a=c(5,2,NA,4),b=c(3,8,6,4),nA=c(5,2,1,5),nB=c(5,8,4,5))
+valid <- complete.cases(dat)
+d <- dat[valid,]
+candidate <- (d$a+d$b)/2
+reference <- (d$a*d$nA+d$b*d$nB)/(d$nA+d$nB)
+tab <- data.frame(Case=d$case,Candidate=candidate,Reference=reference,
+                  Error=abs(candidate-reference))
+print(dat[!valid,])
+stopifnot(tab$Error[2]>0,tab$Error[1]==0)
+
+stopifnot(nrow(tab)>1,all(is.finite(as.matrix(tab[-1]))))
+print(tab,row.names=FALSE,digits=5)
+
+write.csv(dat, "data.csv", row.names = FALSE)
+write.csv(tab, "table.csv", row.names = FALSE)
+draw_panels <- function(t) {
+  cols <- c("#006F73", "#9B4431", "#494E9D", "#764170")
+  old <- par(mfrow = c(ncol(t) - 1, 1), mar = c(3, 5, 2, 1),
+             las = 1, fg = "#21434A", col.axis = "#21434A")
+  on.exit(par(old))
+  rows <- seq_len(nrow(t))
+  ticks <- unique(round(seq(1, nrow(t), length.out = min(7, nrow(t)))))
+  for (j in seq_len(ncol(t) - 1)) {
+    y <- t[[j + 1]]
+    plot(rows, y, type = "n", xlab = "", ylab = "", xaxt = "n",
+         bty = "n", ylim = range(c(0, y)))
+    abline(h = axTicks(2), col = "#DFE9E9")
+    axis(1, at = ticks, labels = t[[1]][ticks], tick = FALSE)
+    segments(rows, 0, rows, y, col = cols[j], lwd = 2)
+    points(rows, y, pch = 19, cex = 1.3, col = cols[j])
+    title(main = names(t)[j + 1], adj = 0, col.main = cols[j])
+  }
+}
+png("figure.png", width = 1120, height = 340 * (ncol(tab) - 1),
+    res = 130, bg = "white")
+draw_panels(tab)
+dev.off()
+
+# Optional cross-check or extension in a separate package environment.
+needed <- c("matrixStats")
+if (all(vapply(needed,requireNamespace,logical(1),quietly=TRUE))) {
+  stopifnot(abs(matrixStats::weightedMean(c(d$a[2],d$b[2]),
+              w=c(d$nA[2],d$nB[2]))-tab$Reference[2])<1e-10)
+} else {
+  message("Optional extension skipped. Packages needed: ",paste(needed,collapse=", "))
+}
+```
+
+:::
+
+## Hand-in
+
+Submit a small regression test suite and a corrected implementation. State which requirement each test protects and identify a case where agreement with one library would still be insufficient evidence of correctness.
+
+## Continue
+
+- [NIST Generative Artificial Intelligence Profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence)
+
+[Course 10](../index.qmd) · [Schedule](../schedule.qmd) · [R script](../code/lab_week1_session4.R) · [Next session](lab_week1_session5.qmd)

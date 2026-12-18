@@ -1,0 +1,79 @@
+.example-lab{margin:1.25rem 0 1.75rem;color:inherit;max-width:100%}
+.example-lab h3{margin:.5rem 0 .9rem;font-size:1.13rem;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.example-control,.example-lab details{border:1px solid var(--rule,#84959980);border-radius:.7rem;padding:1rem}
+.example-lab summary{cursor:pointer;color:inherit;font-weight:600}
+.example-lab .example-hint{font-size:.83rem;margin:.75rem 0 0}
+.example-tools,.example-number,.example-links{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.example-tools strong{margin-right:auto;overflow-wrap:anywhere}
+.example-tools button,.example-links a{font:inherit;font-weight:600;font-size:.85rem;border:1px solid currentColor;border-radius:.32rem;color:inherit;background:transparent;padding:.34rem .6rem;text-decoration:none}
+.example-tools button:hover,.example-links a:hover{background:#087b781f}
+.example-lab input[type=range]{accent-color:#128b82;width:100%;margin:.5rem 0;cursor:pointer;height:1.6rem}
+.example-traces{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:.66rem}
+.example-metric{background:rgba(132,157,166,.105);border-radius:.5rem;padding:.7rem .75rem .4rem;min-width:0}
+.example-metric svg{display:block;width:100%;max-height:14rem;cursor:crosshair;margin:auto}
+.example-number{font-variant-numeric:tabular-nums;justify-content:space-between;font-size:.94rem;overflow-wrap:anywhere}
+.example-number b{font-size:1.14rem}
+.example-lab .example-static{display:block;width:100%;height:auto;border-radius:.4rem}
+.example-lab.has-controls .example-static{display:none}
+.example-lab details{margin:.7rem 0}
+.example-table{overflow:auto;max-height:22rem}
+.example-table table{font-variant-numeric:tabular-nums;width:100%;font-size:.88rem;margin:.65rem 0 .15rem}
+.example-table td,.example-table th{text-align:right;padding:.38rem .48rem;border-bottom:1px solid #879a9f55}
+.example-table tr.is-chosen{background:#189e9533;font-weight:700}
+.example-table tr>*:first-child{text-align:left}
+.example-table tr{cursor:pointer}
+.example-sr{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(100%)}
+@media print{.example-control,.example-links{display:none}.example-lab.has-controls .example-static{display:block}.example-table{max-height:none}}
+
+.example-map{margin:.75rem 0 1.1rem}
+.example-map canvas{display:block;width:100%;margin:.25rem auto;cursor:crosshair;border-radius:.32rem}
+.example-map-axis{display:flex;align-items:center;font-size:.81rem;font-variant-numeric:tabular-nums}
+.example-map-axis span{flex:1;text-align:center;min-width:0}
+.example-map-axis i{flex:3;background:linear-gradient(to right,#301a57,#38518b,#21918c,#6dcd59,#fbe735);height:.65rem;border-radius:.2rem}
+.example-map output{display:block;font-size:.89rem;font-weight:600;margin:.5rem 0}
+.example-map button{background:transparent;color:inherit;border:1px solid currentColor;border-radius:.32rem;padding:.3rem .6rem;font-size:.9rem}
+.example-map button[aria-pressed=true]{background:#199f9833}
+.navbar .dropdown-menu.show{max-height:calc(100dvh - 7rem);overflow-y:auto;overscroll-behavior:contain}
+.example-map button:focus-visible,.example-tools button:focus-visible,.example-lab input:focus-visible,.example-lab summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+/* Draw a high-contrast menu glyph against either navbar background. */
+.navbar .navbar-toggler {
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--fg, currentColor) !important;
+}
+.navbar .navbar-toggler .navbar-toggler-icon {
+  display: inline-block;
+  width: 1.35rem;
+  height: 1rem;
+  border-block: 2px solid currentColor;
+  background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat !important;
+}
+.navbar .dropdown-menu.show {
+  max-height: 70dvh;
+  overflow-y: auto;
+}
+.navbar .dropdown-menu .dropdown-item, .navbar .dropdown-header {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#quarto-document-content {
+  min-width: 0;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+#quarto-document-content pre, #quarto-document-content .sourceCode {
+  max-width: 100%;
+}
+#title-block-header .quarto-title-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.75rem;
+}
+@media (max-width: 800px) {
+  #quarto-document-content > table, #quarto-document-content section > table {
+    display: block;
+    overflow-x: auto;
+  }
+  #quarto-document-content :is(td, th) { min-width: 5rem; }
+}

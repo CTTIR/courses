@@ -39,7 +39,7 @@ Course 2 regression basics.
 
 ## Background
 
-The language of missingness is Rubin's taxonomy. MCAR (missing
+Rubin's taxonomy distinguishes the mechanisms underlying missing observations. MCAR (missing
 completely at random) means the probability of being missing does
 not depend on anything — observed or unobserved. MAR (missing at
 random) means the probability depends only on observed variables.
@@ -161,7 +161,7 @@ rests on argument, not on a *p*-value.
 
 ## Common pitfalls
 
-- Using Little's test as evidence *for* MCAR.
+- Interpreting Little's test as evidence *for* MCAR.
 - Imputing with a model that omits the analysis outcome.
 - Reporting a sample size inflated by a complete-case filter that
   hides 40% dropout.

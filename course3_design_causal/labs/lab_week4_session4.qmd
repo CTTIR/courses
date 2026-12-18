@@ -38,9 +38,10 @@ notation.
 
 ## Background
 
-Compartmental models partition a population into states — *Susceptible*,
-*Exposed*, *Infectious*, *Recovered* — and describe flows between them
-with ordinary differential equations. The SIR model has three
+In compartmental models, a population is divided into states such as
+*Susceptible*, *Exposed*, *Infectious* and *Recovered*. Ordinary
+differential equations describe the transitions between these states. The
+SIR model has three
 compartments and two parameters (transmission rate β, recovery rate γ);
 the SEIR model adds an exposed-but-not-yet-infectious class and a
 progression rate σ. These models are caricatures, but they capture the
@@ -140,7 +141,7 @@ case counts, and the uncertainty in R₀ propagates from that inference.
 
 ## Common pitfalls
 
-- Interpreting SIR trajectories as forecasts rather than scenarios.
+- Interpreting the trajectories of an SIR model as forecasts rather than as scenarios.
 - Forgetting that a constant β across time ignores interventions.
 - Comparing peak prevalence across parameter settings without holding
   N and I₀ constant.

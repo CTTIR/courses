@@ -9,14 +9,14 @@ SHINY · INTERACTIVE COMPANIONS
 :::
 # Twelve Shiny companions to the labs
 ::: {.lead}
-Apps that let you turn the dials on the most important ideas in the
-curriculum and watch the consequences live.
+Change individual parameters and assess their influence on the results in
+real time.
 :::
 :::
 
-The apps complement the labs. Each lab teaches you the mechanics of a
-method on a fixed dataset; the corresponding app lets you wiggle every
-parameter and watch the answer change. Build intuition first, then
+Each lab illustrates a method using a fixed dataset. The corresponding app
+allows you to vary the parameters and examine the resulting changes. Build
+intuition first, then
 read the lab — or read the lab first and use the app to stress-test
 your understanding.
 

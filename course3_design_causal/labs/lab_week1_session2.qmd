@@ -39,9 +39,9 @@ Course 1 inference; `t.test()`, `lm()`, and basic tidyverse.
 
 ## Background
 
-The randomised controlled trial (RCT) is the reference design for
-causal inference because randomisation balances both measured and
-unmeasured confounders in expectation. Parallel-group RCTs assign
+In a randomised controlled trial (RCT), randomisation balances measured and
+unmeasured confounders in expectation. This property makes the RCT the
+reference design for causal inference. Parallel-group RCTs assign
 each participant to one arm for the duration of the study. Crossover
 trials give each participant every treatment in a randomised order
 and rely on a washout period. Cluster trials randomise groups
@@ -153,8 +153,8 @@ good is a quiet form of bias.
 
 ## Common pitfalls
 
-- Calling a non-random allocation "randomised" because a coin was
-  flipped after enrolment.
+- Describing non-random allocation as "randomised" on the basis of a coin toss
+  after enrolment.
 - Reporting only PP and calling it primary.
 - Ignoring stratification variables in the analysis when they were
   used at randomisation.

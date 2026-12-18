@@ -21,8 +21,8 @@ class Links(HTMLParser):
 def main():
     errors = []
     sources = sorted(ROOT.glob('course*/labs/lab_*.qmd'))
-    if len(sources) != 80:
-        errors.append(f'Expected 80 labs; found {len(sources)}')
+    if len(sources) != 115:
+        errors.append(f'Expected 115 labs; found {len(sources)}')
     for source in sources:
         rel = source.relative_to(ROOT)
         for target in (rel.with_suffix('.html'),
@@ -62,7 +62,7 @@ def main():
     if errors:
         print('\n'.join(sorted(set(errors))), file=sys.stderr)
         return 1
-    print(f'Complete: 80 articles, 80 slides, 80 matching scripts; {checked} local links checked')
+    print(f'Complete: 115 articles, 115 slides, 115 matching scripts; {checked} local links checked')
     return 0
 
 if __name__ == '__main__':

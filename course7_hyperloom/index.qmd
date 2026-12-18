@@ -1,0 +1,76 @@
+---
+title: "Course 7"
+toc: true
+---
+
+::: {.hero}
+::: {.kicker}
+SPECIALISATION · ONE WEEK · FIVE LABS
+:::
+# HyperLoom and hyperspectral data
+::: {.lead}
+Identify the wavelength axis of a hyperspectral cube, assess the calibration references and compare filters. Evaluate the prediction on independent units not used for model development.
+:::
+:::
+
+[Week schedule](schedule.qmd) · [Session one](labs/lab_week1_session1.qmd) · [Weekly checklist](../cheatsheets/course7_hyperloom/cheat_week1.qmd)
+
+## What you will produce
+
+Provide a labelled spectrum and a validation table. For both, specify the excluded bands, the region definition and the split identifiers required for reproduction.
+
+## Five days of practice
+
+::: {.card-grid}
+
+::: {.card}
+::: {.kicker}
+Day 1
+:::
+### [Keep wavelength and array axes aligned](labs/lab_week1_session1.qmd)
+Can you recover one pixel from a long table after turning it into a cube?
+:::
+
+::: {.card}
+::: {.kicker}
+Day 2
+:::
+### [Dark and white references for reflectance](labs/lab_week1_session2.qmd)
+What happens when the two reference signals are nearly identical?
+:::
+
+::: {.card}
+::: {.kicker}
+Day 3
+:::
+### [Smoothing a spectrum without losing its peaks](labs/lab_week1_session3.qmd)
+How much detail is traded for a quieter spectrum?
+:::
+
+::: {.card}
+::: {.kicker}
+Day 4
+:::
+### [Region boundaries and spectral summaries](labs/lab_week1_session4.qmd)
+How strongly does a regional summary depend on the chosen boundary?
+:::
+
+::: {.card}
+::: {.kicker}
+Day 5
+:::
+### [Group-aware validation for repeated spectra](labs/lab_week1_session5.qmd)
+Can a model predict a new unit or merely recognise repeated readings of a familiar one?
+:::
+
+:::
+
+## Tools and preparation
+
+hyperloom, hyperspectR, hyperannotatR, hypermodR and signal. Each lab includes a reproducible R calculation, the corresponding data, a table and a figure. The extensions name any additional packages. Start with [the setup guide](../get_started.qmd) and keep each session in its own directory.
+
+## Assessment
+
+Compare your final submission with the [weekly checklist](../cheatsheets/course7_hyperloom/cheat_week1.qmd). Ask a colleague to reconstruct a numerical result from the source records, identify one assumption that changes the answer and explain a failure case.
+
+[All ten courses](../index.qmd) · [Find a related lab](../overview.qmd)

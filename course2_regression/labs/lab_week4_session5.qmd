@@ -40,7 +40,7 @@ The regression tools covered across Course 2.
 ## Background
 
 Breiman's 1998 essay *The Two Cultures* and Shmueli's 2010 essay *To
-Explain or to Predict?* draw the same line from opposite sides. In
+Explain or to Predict?* approach the same distinction from different perspectives. In
 explanatory modelling the goal is inference — what is the estimated
 effect of X on Y, adjusted for confounders? — and the right evaluation
 metric is bias-unbiasedness, interval coverage, and interpretability.
@@ -153,8 +153,8 @@ model it is an implementation detail.
 
 ## Common pitfalls
 
-- Choosing a predictor set by *R*² and reporting a predictive claim, or
-  tuning a predictive model and reporting causal-sounding coefficients.
+- Selecting predictors by *R*² to support a claim about prediction, or
+  interpreting coefficients from a tuned prediction model in causal terms.
 - Filling in a reporting checklist at submission rather than while
   drafting.
 - Assuming in-sample *R*² generalises.

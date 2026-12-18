@@ -39,8 +39,9 @@ installed.
 
 ## Background
 
-Sample size is one of the few places where applied statistics is
-consulted *before* the data exist. A study that is too small cannot
+Sample size calculations are among the few statistical assessments
+routinely requested *before* data are available. A study that is too small
+cannot
 distinguish a real effect from noise; a study that is too large wastes
 participants and money. The four ingredients of a sample-size
 calculation — effect size, variability, the significance level, and
@@ -182,8 +183,8 @@ interval without an effect size; no effect size without units.
 
 ## Common pitfalls
 
-- Plugging a standardised effect size into a sample-size calculator
-  without stopping to think whether it is plausible in your field.
+- Using a standardised effect size for sample size planning without assessing
+  its plausibility in the relevant field.
 - Quoting "power = 0.8" as a universal target when your decision would
   justify 0.9 or 0.95.
 - Reporting a *p*-value without the effect size and interval that make

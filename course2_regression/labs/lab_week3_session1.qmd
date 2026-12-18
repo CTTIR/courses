@@ -39,7 +39,7 @@ Week 1 regression material.
 
 ## Background
 
-Logistic regression models the log-odds of a binary outcome as a
+In logistic regression, the log-odds of a binary outcome are modelled as a
 linear combination of predictors. The exponent of a coefficient is
 the odds ratio for a one-unit increase in the corresponding predictor.
 Because the relationship is linear on the log-odds scale and not the
@@ -147,7 +147,7 @@ implausibly close to 1.
 
 ## Common pitfalls
 
-- Reporting the coefficient on the log-odds scale without exponentiating.
+- Reporting the log-odds coefficient without exponentiating it.
 - Confusing probability and odds.
 - Evaluating the model with accuracy at one threshold and nothing else.
 

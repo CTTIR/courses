@@ -52,7 +52,7 @@ car::vif(fit)               # multicollinearity
 | Scale-location      | heteroscedasticity |
 | Leverage / Cook's   | influential outliers |
 
-VIF > 5 → investigate collinearity; > 10 → fix it.
+VIF > 5 → investigate collinearity. VIF > 10 → address collinearity.
 
 ## Robust / weighted
 

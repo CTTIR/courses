@@ -9,8 +9,9 @@ INTERMEDIATE · 4 WEEKS · 20 LABS
 :::
 # Regression, ANOVA & Model Diagnostics
 ::: {.lead}
-Linear models, ANOVA, GLMs, calibration, and the diagnostic discipline
-that separates an analysis from a guess.
+Fit linear models, perform ANOVA and examine GLMs. Assess calibration and
+use diagnostic findings to evaluate the assumptions underlying each
+analysis.
 :::
 :::
 

@@ -39,8 +39,8 @@ Week 1.
 
 ## Background
 
-Probability is the language for reasoning under uncertainty. In
-biostatistics, most of the probabilities we care about are conditional
+Probability provides a framework for quantifying uncertainty. In
+biostatistics, most probabilities of interest are conditional
 — the probability that a patient has a disease *given* a test result;
 the probability of survival *given* a treatment; the probability of an
 adverse event *given* a risk factor. The distinction between marginal
@@ -194,7 +194,7 @@ mammography, PSA, COVID rapid testing. The numbers are memorable.
 
 ## Common pitfalls
 
-- Confusing sensitivity with PPV. *P*(T+|D) and *P*(D|T+) are not the
+- Interpreting sensitivity as PPV. *P*(T+|D) and *P*(D|T+) are not the
   same.
 - Reporting a test's "accuracy" without specifying prevalence.
 - Assuming independence of repeated tests without checking.

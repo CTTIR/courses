@@ -3,7 +3,7 @@
 
 Mirrors the data shape used by the tutorials site so the same JS
 overview module ports across with minimal change. Differences:
-  - Each "topic" here is a course (course1..course4).
+  - Each "topic" here is a course (course1..course10).
   - There is no separate label axis; tags carry the entire taxonomy.
   - Each course has an `href` to its index page so the JS list can
     surface a "Browse course X" link alongside individual labs.
@@ -40,6 +40,12 @@ COURSE_DIR = {
     "course2": "course2_regression",
     "course3": "course3_design_causal",
     "course4": "course4_ml_highdim",
+    "course5": "course5_visualisation",
+    "course6": "course6_phenoloom",
+    "course7": "course7_hyperloom",
+    "course8": "course8_dicom",
+    "course9": "course9_environments",
+    "course10": "course10_responsible_tools",
 }
 
 # Cross-cutting "method-family" tags, derived from each lab's title +
@@ -256,7 +262,7 @@ def main() -> int:
         if len(topic_by_slug) != len(topics):
             raise BuildError("duplicate course slug")
         if set(topic_by_slug) != set(COURSE_DIR):
-            raise BuildError("courses.yml must declare the four supported courses")
+            raise BuildError("courses.yml must declare the ten supported courses")
 
         nodes = []
         seen_ids = set()
@@ -273,7 +279,7 @@ def main() -> int:
                 raise BuildError(f"lab {L.get('id')!r} tags must be a list of strings")
             slug = L.get("id", "")
             expected = f"{cid}/lab_week{L.get('week')}_session{L.get('session')}"
-            if slug != expected or not re.fullmatch(r"course[1-4]/lab_week[1-4]_session[1-5]", slug):
+            if slug != expected or not re.fullmatch(r"course(?:[1-9]|10)/lab_week[1-5]_session[1-5]", slug):
                 raise BuildError(f"invalid lab id/week/session: {slug!r}")
             if slug in seen_ids:
                 raise BuildError(f"duplicate lab id: {slug}")
@@ -316,8 +322,13 @@ def main() -> int:
         empty = set(topic_by_slug) - seen_courses
         if empty:
             raise BuildError(f"courses with zero labs: {sorted(empty)}")
-        if len(nodes) != 80:
-            raise BuildError(f"expected 80 labs, found {len(nodes)}")
+        weeks = {cid: (5 if cid == "course3" else 4 if cid in {"course1", "course2", "course4"} else 1)
+                 for cid in COURSE_DIR}
+        required = {f"{cid}/lab_week{week}_session{session}"
+                    for cid, count in weeks.items() for week in range(1, count+1)
+                    for session in range(1, 6)}
+        if seen_ids != required:
+            raise BuildError(f"unexpected curriculum slots: {sorted(seen_ids ^ required)}")
 
         # Edges: ≥2 shared tags. Inverted index for speed.
         idx_for_tag: dict[str, list[int]] = defaultdict(list)

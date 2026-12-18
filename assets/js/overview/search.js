@@ -108,12 +108,18 @@ const DIR_TO_COURSE = {
   course1_foundations:   "course1",
   course2_regression:    "course2",
   course3_design_causal: "course3",
+  course5_visualisation : "course5",
+  course6_phenoloom : "course6",
+  course7_hyperloom : "course7",
+  course8_dicom : "course8",
+  course9_environments : "course9",
+  course10_responsible_tools : "course10",
   course4_ml_highdim:    "course4",
 };
 
 function normaliseUrl(u) {
   if (!u) return "";
-  const m = u.match(/(course\d_[a-z_]+)\/labs\/([^/]+?)\.html/);
+  const m = u.match(/(course\d+_[a-z_]+)\/labs\/([^/]+?)\.html/);
   if (!m) return "";
   const cslug = DIR_TO_COURSE[m[1]];
   if (!cslug) return "";

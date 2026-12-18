@@ -9,8 +9,8 @@ INTRODUCTORY · 4 WEEKS · 20 LABS
 :::
 # Foundations of Biostatistics with R
 ::: {.lead}
-The scientific process, the R toolchain, and the core statistical ideas
-that every later course assumes. Everything begins here.
+The subsequent courses build on the research process, the R toolchain and
+the statistical principles introduced here.
 :::
 :::
 
@@ -25,7 +25,7 @@ that every later course assumes. Everything begins here.
 - Derive confidence intervals by two routes — the bootstrap and the
   classical formula — and recognise when one is trustworthy and the other
   is not.
-- Run and correctly interpret the workhorse tests: one- and two-sample
+- Perform and interpret the most frequently used tests, including one- and two-sample
   t-tests, chi-square, Fisher's exact, Wilcoxon, Kruskal-Wallis, and
   Pearson and Spearman correlation.
 - Produce a Quarto manuscript whose numbers, tables, and figures all
@@ -33,9 +33,9 @@ that every later course assumes. Everything begins here.
 
 ## Who should take this course
 
-Course 1 is the foundation for everything else on the site. It assumes
+Course 1 provides the basis for the subsequent courses. It assumes
 basic R fluency — you have read a CSV, written a function with an `if`
-statement, and survived your first `ggplot2` plot — but it does not
+statement, and created a figure with `ggplot2` — but it does not
 assume any formal statistics beyond high-school algebra. PhD students,
 clinicians returning to research, and practising scientists who never
 had a rigorous course in frequentist inference will all find this the

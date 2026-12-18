@@ -1,0 +1,34 @@
+---
+title: "Course 5 · Week 1 — Visualisation"
+subtitle: "Specialisation · Practical checklist"
+author: "R. Heller"
+format:
+  html: {toc: true, toc-depth: 2, page-layout: full}
+  typst: {papersize: a4, margin: {x: 1.8cm, y: 1.7cm}, fontsize: 10pt}
+---
+
+Design a figure that identifies the comparison and its uncertainty and allows each highlighted observation to be traced to the underlying data.
+
+## 1 · Position, length and area as quantitative encodings
+
+Submit a position plot, a corrected bubble plot and a caption explaining which visual quantity encodes the count. Include the numerical ratio for one pair as a check.
+
+## 2 · Facets and the meaning of a common scale
+
+Deliver two versions with the same observations. Write a precise question that each version answers well and identify one comparison the reader should avoid.
+
+## 3 · Uncertainty as intervals, densities and quantile dots
+
+Hand in a dot plot, a probability statement and a justification of resolution. Explain separately how the finite number of original simulation draws limits precision.
+
+## 4 · Linking multiple views through selection
+
+Save the keys that support your observation and write a reproducible filter for them. Produce a static companion view that describes the selection rule without relying on colour alone.
+
+## 5 · Colour, luminance and alternatives for print
+
+Deliver a palette table with chosen label colours, a print version and a text alternative giving the main finding and one meaningful exception.
+
+## Tools
+
+ggplot2, grDevices, colorspace, plotly and crosstalk.

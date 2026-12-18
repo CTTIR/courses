@@ -38,9 +38,9 @@ Comfort with GLMs and with reading a regression table.
 
 ## Background
 
-Survival analysis handles outcomes that are times to an event, where
-some subjects have not yet had the event when observation ends — the
-familiar right-censoring problem. Ignoring censoring by throwing out the
+Survival analysis addresses time-to-event outcomes. For some participants,
+the event of interest has not occurred by the end of observation. Their
+event times are right-censored. Ignoring censoring by throwing out the
 censored observations biases the estimator; pretending the censored
 observations are event-free biases it the other way. The survival
 machinery handles censoring correctly by reasoning at each event time
@@ -136,8 +136,8 @@ requires enough events) and a Cox model (which uses every event time).
 
 ## Common pitfalls
 
-- Reporting a median survival that is not reached and calling it
-  "undefined" in the results. Say so explicitly.
+- Describing median survival as "undefined" when the median has not been
+  reached. Say so explicitly.
 - Ignoring the PH check because the output looks clean.
 - Comparing Kaplan-Meier curves by eye alone — add the log-rank test
   and the risk table.

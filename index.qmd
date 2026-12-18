@@ -1,6 +1,6 @@
 ---
 title: "#courses"
-description: "A four-course biostatistics programme in R and Quarto"
+description: "Ten courses in statistics, imaging and research computing"
 toc: false
 title-block-style: none
 ---
@@ -8,39 +8,33 @@ title-block-style: none
 ::: {.hero}
 
 ::: {.kicker}
-OPEN CURRICULUM · R · QUARTO · MIT
+OPEN CURRICULUM · R · QUARTO · 23 WEEKS
 :::
 
 # #courses
 ::: {.lead}
-A four-course ladder from first principles to modern statistical learning,
-built for biomedical researchers who want to stop guessing about statistics.
+Four foundation courses, four specialist weeks and two courses on research computing. Choose from 115 labs with articles, slides and reproducible examples.
 :::
 :::
 
 ## What this is
 
-This site hosts a complete, opinionated biostatistics programme written in
-R and Quarto. It runs from the scientific process and data hygiene through
-regression, study design, causal inference, and modern statistical learning.
-Every lab is runnable on a laptop, every concept is introduced by way of a
-plot before a formula, and every inference lab follows the same five-step
-template so the shape of statistical reasoning becomes familiar long before
-the mathematics stops being intimidating. The curriculum is MIT-licensed
-and self-contained: no external data files, no institutional login, no
-exams. Clone the repository, open an R session, and work through it.
+Follow the full programme or select the labs relevant to a specific research question. Start with the four foundations to learn how to design studies, fit models and evaluate uncertainty. The specialist courses each take one week, with five linked sessions and a final deliverable. A separate pair of weeks covers the tools and responsibilities that accompany a research project.
+
+[Find a lab](overview.qmd) · [Open the schedule](schedule.qmd) · [Set up R](get_started.qmd)
 
 ## Who this is for
 
-The primary audience is PhD students, clinicians, postdocs, and research
-engineers in the biomedical sciences — anyone who needs to read a methods
-section critically, design a defensible study, analyse their own data, and
-report the result without sweeping the uncertainty under the rug. A working
+The programme is intended for doctoral students, clinicians, postdoctoral
+researchers and research engineers in the biomedical sciences. It addresses
+critical appraisal of published methods, study design, analysis of their
+own research data and reporting of results with their associated
+uncertainty. A working
 knowledge of basic R and high-school algebra is enough to start Course 1.
 The later courses assume familiarity with regression but build everything
 else from the ground up.
 
-## The four courses
+## Foundations · Courses 1–4
 
 ::: {.card-grid}
 
@@ -49,7 +43,7 @@ else from the ground up.
 Course 1 · Introductory
 :::
 ### [Foundations of Biostatistics with R](course1_foundations/index.qmd)
-The scientific process, data hygiene, probability, sampling, and the core
+The research process, data hygiene, probability, sampling, and the core
 hypothesis tests that anchor everything else. 4 weeks · 20 labs.
 :::
 
@@ -68,7 +62,7 @@ Course 3 · Advanced
 :::
 ### [Study Design, Longitudinal Data & Causal Inference](course3_design_causal/index.qmd)
 Designing studies; handling missing, clustered, and time-to-event data;
-and making causal claims with care. 4 weeks · 20 labs.
+causal inference and a complete planning and reporting week. 5 weeks · 25 labs.
 :::
 
 ::: {.card}
@@ -78,6 +72,66 @@ Course 4 · Specialist
 ### [Modern Statistical Learning & High-Dimensional Biomedicine](course4_ml_highdim/index.qmd)
 Regularisation, tree ensembles, Bayesian modelling, omics, and
 reproducibility at scale. 4 weeks · 20 labs.
+:::
+
+:::
+
+## Specialisations · Courses 5–8
+
+::: {.card-grid}
+
+::: {.card}
+::: {.kicker}
+Course 5 · 1 week · 5 labs
+:::
+### [Visual reasoning and interactive graphics](course5_visualisation/index.qmd)
+Assess how spatial position, area, scale and colour affect the interpretation of a comparison. Prepare linked displays and a corresponding static figure for print.
+:::
+
+::: {.card}
+::: {.kicker}
+Course 6 · 1 week · 5 labs
+:::
+### [PhenoLoom and spatial image analysis](course6_phenoloom/index.qmd)
+In a simulated field of objects, examine tile identifiers, mask agreement, signal thresholds and neighbourhoods. Summarise the findings at the level of the independent unit.
+:::
+
+::: {.card}
+::: {.kicker}
+Course 7 · 1 week · 5 labs
+:::
+### [HyperLoom and hyperspectral data](course7_hyperloom/index.qmd)
+Identify the wavelength axis of a hyperspectral cube, assess the calibration references and compare filters. Evaluate the prediction on independent units not used for model development.
+:::
+
+::: {.card}
+::: {.kicker}
+Course 8 · 1 week · 5 labs
+:::
+### [DICOM image analysis and measurement](course8_dicom/index.qmd)
+Document the geometry underlying each measurement in a synthetic image series. Compare physical coordinates, display windows, overlap and volume.
+:::
+
+:::
+
+## Research environments and responsible practice · Courses 9–10
+
+::: {.card-grid}
+
+::: {.card}
+::: {.kicker}
+Course 9 · 1 week · 5 labs
+:::
+### [Servers, containers and research environments](course9_environments/index.qmd)
+Specify the requirements of a small research service, reproduce it locally and restrict access to its resources. Test recovery in a disposable directory.
+:::
+
+::: {.card}
+::: {.kicker}
+Course 10 · 1 week · 5 labs
+:::
+### [Responsible use of augmented and artificial intelligence in research](course10_responsible_tools/index.qmd)
+Assess language-model assistance for a defined use case against a reference set, with human review. Restrict the assessment to simulated records and the supplied candidate outputs.
 :::
 
 :::

@@ -1,0 +1,146 @@
+---
+title: "Week 1, Session 4 — Maintain a service and investigate a failed check"
+subtitle: "Course 9 · Research infrastructure"
+date: "2026-12-18"
+date-modified: "2026-12-18"
+description: "How does a team distinguish a transient failure from a maintenance problem that needs action?"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    code-overflow: wrap
+    date-format: "YYYY-MM-DD"
+  revealjs:
+    output-file: "lab_week1_session4_slides.html"
+    theme: [default, ../../assets/slides.scss]
+    slide-number: c/t
+    scrollable: true
+    progress: true
+    transition: none
+    preview-links: auto
+---
+
+## How does a team distinguish a transient failure from a maintenance problem that needs action?
+
+Display the number of successful and failed requests and the age of pending maintenance on a dashboard. Indicate the observation window alongside these results. Four failures among twelve hundred requests and four failures among twenty requests carry very different information. Plot both the count and the denominator before setting an alert rule.
+
+## Design the comparison
+
+Use the synthetic table to calculate failure percentages and flag a service for review when either of two illustrative thresholds is crossed. The values in this exercise are teaching choices. For real deployments agree on service objectives, data sensitivity, maintenance windows and escalation responsibilities with the people who depend on the service.
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<figure class="example-lab" aria-label="Maintain a service and investigate a failed check">
+<h3>Explore the comparison</h3>
+<img class="example-static" src="../examples/lab_week1_session4/figure.png" alt="FailPercent, PatchDays, Review by Service. The complete data table follows.">
+<details><summary>Results table · 4 rows</summary>
+<div class="example-table" tabindex="0" role="region" aria-label="Comparison values"><table><thead><tr><th scope="col">Service</th><th scope="col">FailPercent</th><th scope="col">PatchDays</th><th scope="col">Review</th></tr></thead><tbody><tr><th scope="row">Notebook</th><td>0.666667</td><td>4</td><td>0</td></tr><tr><th scope="row">Dashboard</th><td>0.333333</td><td>8</td><td>0</td></tr><tr><th scope="row">Store</th><td>3.33333</td><td>15</td><td>1</td></tr><tr><th scope="row">Proxy</th><td>0.111111</td><td>2</td><td>0</td></tr></tbody></table></div></details>
+<div class="example-links"><a href="../code/lab_week1_session4.R" download>R script</a><a href="../examples/lab_week1_session4/data.csv" download>Input CSV</a><a href="../examples/lab_week1_session4/table.csv" download>Results CSV</a><a href="../examples/lab_week1_session4/figure.png" download>Figure PNG</a></div>
+</figure>
+```
+
+:::
+
+::: {.content-visible when-format="revealjs"}
+
+## Inspect the data
+
+![FailPercent, PatchDays, Review by Service](../examples/lab_week1_session4/figure.png){height=440}
+
+:::
+
+## Interpret the result
+
+The store records eight failures in 240 requests, about 3.33 percent. It also exceeds the example maintenance threshold. The proxy has one failure in nine hundred requests. A low rate at the proxy cannot establish that the database is healthy. Use separate checks for the entry point, service readiness and a small read-only application operation.
+
+## Change one assumption
+
+Assign a maintainer and a fallback contact. Review operating-system updates and the release history of container images separately. Test changes with synthetic requests, retain a known working version and record a rollback decision before rollout. Limit logs to the minimum operational fields needed for diagnosis. Avoid copying personal records or credentials into the exercise.
+
+::: {.content-visible when-format="html"}
+
+## Peer review exercise
+
+Indicate the last successful run, the maintenance window and the first failed check on a common timeline. Ask a second person to classify the failure using only the timeline and the observed symptoms. Add one piece of evidence that could distinguish a service interruption from a failed probe. Include a time limit for the next decision.
+
+## Observe a maintenance window
+
+Use the local console of a disposable Ubuntu host. This read-only inventory reports pending updates using the currently available package metadata. Inspect its age before interpreting an empty list.
+
+~~~bash
+systemctl list-timers --all
+apt list --upgradable
+systemctl is-active unattended-upgrades
+docker compose ps
+~~~
+
+Run the last command inside the exercise project. A completed batch process need not remain active. Write down what success means for a one-off job and what it means for a persistent service. Sketch a Grafana view backed by Prometheus counters, including the time window, success denominator and the time of the last successful observation. Missing measurements need a separate state.
+
+## Reproduce the calculation
+
+Run the script in a new working directory to save the input records, the comparison table and the figure. The main calculation runs independently of the optional extension, for which the required packages are listed in the final block.
+
+```r
+set.seed(2094)
+dat <- data.frame(service=c("Notebook","Dashboard","Store","Proxy"),
+                  failures=c(2,4,8,1),requests=c(300,1200,240,900),
+                  oldestPatchDays=c(4,8,15,2),owner=c("A","B","A","B"))
+tab <- data.frame(Service=dat$service,
+                  FailPercent=100*dat$failures/dat$requests,
+                  PatchDays=dat$oldestPatchDays,
+                  Review=as.integer(dat$oldestPatchDays>10 |
+                                    dat$failures/dat$requests>.01))
+print(subset(dat,service%in%tab$Service[tab$Review==1]))
+stopifnot(all(nzchar(dat$owner)))
+
+stopifnot(nrow(tab)>1,all(is.finite(as.matrix(tab[-1]))))
+print(tab,row.names=FALSE,digits=5)
+
+write.csv(dat, "data.csv", row.names = FALSE)
+write.csv(tab, "table.csv", row.names = FALSE)
+draw_panels <- function(t) {
+  cols <- c("#006F73", "#9B4431", "#494E9D", "#764170")
+  old <- par(mfrow = c(ncol(t) - 1, 1), mar = c(3, 5, 2, 1),
+             las = 1, fg = "#21434A", col.axis = "#21434A")
+  on.exit(par(old))
+  rows <- seq_len(nrow(t))
+  ticks <- unique(round(seq(1, nrow(t), length.out = min(7, nrow(t)))))
+  for (j in seq_len(ncol(t) - 1)) {
+    y <- t[[j + 1]]
+    plot(rows, y, type = "n", xlab = "", ylab = "", xaxt = "n",
+         bty = "n", ylim = range(c(0, y)))
+    abline(h = axTicks(2), col = "#DFE9E9")
+    axis(1, at = ticks, labels = t[[1]][ticks], tick = FALSE)
+    segments(rows, 0, rows, y, col = cols[j], lwd = 2)
+    points(rows, y, pch = 19, cex = 1.3, col = cols[j])
+    title(main = names(t)[j + 1], adj = 0, col.main = cols[j])
+  }
+}
+png("figure.png", width = 1120, height = 340 * (ncol(tab) - 1),
+    res = 130, bg = "white")
+draw_panels(tab)
+dev.off()
+
+# Optional cross-check or extension in a separate package environment.
+needed <- c("ggplot2")
+if (all(vapply(needed,requireNamespace,logical(1),quietly=TRUE))) {
+  print(ggplot2::ggplot(tab,ggplot2::aes(PatchDays,FailPercent,label=Service))+
+   ggplot2::geom_text()+ggplot2::geom_hline(yintercept=1))
+} else {
+  message("Optional extension skipped. Packages needed: ",paste(needed,collapse=", "))
+}
+```
+
+:::
+
+## Hand-in
+
+Deliver a short runbook with an observable symptom, a read-only check, a responsible person, an escalation condition and a post-update acceptance test.
+
+## Continue
+
+- [Automatic updates on Ubuntu Server](https://ubuntu.com/server/docs/how-to/software/automatic-updates/)
+
+[Course 9](../index.qmd) · [Schedule](../schedule.qmd) · [R script](../code/lab_week1_session4.R) · [Next session](lab_week1_session5.qmd)

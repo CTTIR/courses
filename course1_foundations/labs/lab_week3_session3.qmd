@@ -38,7 +38,7 @@ Lab 3.1.
 
 ## Background
 
-Maximum likelihood is the workhorse of parametric inference. Given a
+Maximum likelihood estimation is widely used in parametric inference. Given a
 parametric family for the data — normal, Poisson, binomial — the MLE
 is the parameter value that makes the observed data most probable.
 Under mild regularity conditions the MLE is consistent (it converges
@@ -181,7 +181,7 @@ intuition the students should take away.
 
 ## Common pitfalls
 
-- Reporting a Wald CI when the sample is small. Profile CIs are more
+- Reporting a Wald CI for a small sample. Profile CIs are more
   accurate in that regime.
 - Evaluating Fisher information at a wrong value of the parameter.
   Use the MLE.

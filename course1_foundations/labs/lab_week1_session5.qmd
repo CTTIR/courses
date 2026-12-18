@@ -38,7 +38,7 @@ Labs 1.2 through 1.4.
 
 ## Background
 
-ggplot2 is built on a grammar of graphics. Rather than call a function
+The construction of a figure in ggplot2 follows a grammar of graphics. Rather than call a function
 named "scatterplot" or "boxplot", you declare what the plot contains:
 a dataset, mappings from variables to aesthetics (x, y, colour, size,
 shape), and one or more geoms that render those mappings. The result
@@ -169,8 +169,8 @@ pedagogy is in watching a plot grow.
 
 ## Common pitfalls
 
-- Using colour to encode more than one thing at a time (group *and*
-  magnitude — pick one).
+- Using colour to represent both group *and* magnitude simultaneously. Select
+  one of these attributes.
 - Mapping a continuous variable to shape.
 - Overlaying more than four or five categories on a single scatter
   plot; use faceting instead.

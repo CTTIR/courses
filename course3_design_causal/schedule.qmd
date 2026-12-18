@@ -9,7 +9,7 @@ COURSE 3 · DESIGN & CAUSAL
 :::
 # Schedule
 ::: {.lead}
-Every lab, every deck, every R script for Course 3.
+The labs, corresponding slide decks and R scripts for Course 3.
 :::
 :::
 
@@ -35,3 +35,8 @@ Every lab, every deck, every R script for Course 3.
 | 4 | 18 | Network meta-analysis | [lab](labs/lab_week4_session3.qmd) | [slides](labs/lab_week4_session3_slides.html) | [R](code/lab_week4_session3.R) |
 | 4 | 19 | SIR / SEIR with deSolve | [lab](labs/lab_week4_session4.qmd) | [slides](labs/lab_week4_session4_slides.html) | [R](code/lab_week4_session4.R) |
 | 4 | 20 | Pre-registration and SAPs | [lab](labs/lab_week4_session5.qmd) | [slides](labs/lab_week4_session5_slides.html) | [R](code/lab_week4_session5.R) |
+| 5 | 21 | Define the estimand and identify the independent unit | [lab](labs/lab_week5_session1.qmd) | [slides](labs/lab_week5_session1_slides.html) | [R](code/lab_week5_session1.R) |
+| 5 | 22 | Plan power and verify the integer solution | [lab](labs/lab_week5_session2.qmd) | [slides](labs/lab_week5_session2_slides.html) | [R](code/lab_week5_session2.R) |
+| 5 | 23 | Plan recruitment for incomplete observations | [lab](labs/lab_week5_session3.qmd) | [slides](labs/lab_week5_session3_slides.html) | [R](code/lab_week5_session3.R) |
+| 5 | 24 | Execute and check a prespecified comparison | [lab](labs/lab_week5_session4.qmd) | [slides](labs/lab_week5_session4_slides.html) | [R](code/lab_week5_session4.R) |
+| 5 | 25 | Report planned contrasts and their uncertainty | [lab](labs/lab_week5_session5.qmd) | [slides](labs/lab_week5_session5_slides.html) | [R](code/lab_week5_session5.R) |

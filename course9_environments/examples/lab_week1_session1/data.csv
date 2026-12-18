@@ -1,0 +1,5 @@
+"workload","cpu","memory","disk"
+"Report",1,2,8
+"Dashboard",1,2,4
+"Database",2,4,45
+"Archive",1,1,95

@@ -39,8 +39,8 @@ Adjust for baseline; **do not** analyse the change score.
 lm(y_followup ~ arm + y_baseline, data = trial)
 ```
 
-More efficient than simple t-test on change scores when baseline and
-follow-up are correlated.
+When baseline and follow-up measurements are correlated, this approach is
+more efficient than a simple t-test on change scores.
 
 ## Poisson / negative binomial
 

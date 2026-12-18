@@ -1,0 +1,136 @@
+---
+title: "Week 1, Session 5 — Colour, luminance and alternatives for print"
+subtitle: "Course 5 · Visualisation"
+date: "2026-12-18"
+date-modified: "2026-12-18"
+description: "Can a label be read on every part of a sequential colour scale?"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    code-overflow: wrap
+    date-format: "YYYY-MM-DD"
+  revealjs:
+    output-file: "lab_week1_session5_slides.html"
+    theme: [default, ../../assets/slides.scss]
+    slide-number: c/t
+    scrollable: true
+    progress: true
+    transition: none
+    preview-links: auto
+---
+
+## Can a label be read on every part of a sequential colour scale?
+
+Assign a colour from a sequential palette to each of eleven equally spaced values. Viewed as coloured swatches the differences may appear clear. Text placed on those swatches is a separate problem. A foreground suitable for the darkest patch can become nearly invisible on a pale one.
+
+## Design the comparison
+
+Convert the red, green and blue components to a linear scale before calculating relative luminance. Use the weighted sum of the three channels and compare it with the luminance of white and black. The contrast ratio uses the lighter value plus a small offset divided by the darker value plus the same offset. A ratio is unitless and is unchanged when foreground and background are exchanged.
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<figure class="example-lab" aria-label="Colour, luminance and alternatives for print">
+<h3>Explore the comparison</h3>
+<img class="example-static" src="../examples/lab_week1_session5/figure.png" alt="Luminance, White, Black by Value. The complete data table follows.">
+<details><summary>Results table · 11 rows</summary>
+<div class="example-table" tabindex="0" role="region" aria-label="Comparison values"><table><thead><tr><th scope="col">Value</th><th scope="col">Luminance</th><th scope="col">White</th><th scope="col">Black</th></tr></thead><tbody><tr><th scope="row">0</th><td>0.0215173</td><td>14.6818</td><td>1.43035</td></tr><tr><th scope="row">0.1</th><td>0.0387232</td><td>11.8346</td><td>1.77446</td></tr><tr><th scope="row">0.2</th><td>0.0683512</td><td>8.8719</td><td>2.36702</td></tr><tr><th scope="row">0.3</th><td>0.117448</td><td>6.27059</td><td>3.34897</td></tr><tr><th scope="row">0.4</th><td>0.182323</td><td>4.51958</td><td>4.64645</td></tr><tr><th scope="row">0.5</th><td>0.256126</td><td>3.42996</td><td>6.12252</td></tr><tr><th scope="row">0.6</th><td>0.336758</td><td>2.71488</td><td>7.73515</td></tr><tr><th scope="row">0.7</th><td>0.407642</td><td>2.29437</td><td>9.15284</td></tr><tr><th scope="row">0.8</th><td>0.517123</td><td>1.85145</td><td>11.3425</td></tr><tr><th scope="row">0.9</th><td>0.639598</td><td>1.52263</td><td>13.792</td></tr><tr><th scope="row">1</th><td>0.760598</td><td>1.29534</td><td>16.212</td></tr></tbody></table></div></details>
+<div class="example-links"><a href="../code/lab_week1_session5.R" download>R script</a><a href="../examples/lab_week1_session5/data.csv" download>Input CSV</a><a href="../examples/lab_week1_session5/table.csv" download>Results CSV</a><a href="../examples/lab_week1_session5/figure.png" download>Figure PNG</a></div>
+</figure>
+```
+
+:::
+
+::: {.content-visible when-format="revealjs"}
+
+## Inspect the data
+
+![Luminance, White, Black by Value](../examples/lab_week1_session5/figure.png){height=440}
+
+:::
+
+## Interpret the result
+
+White text on the first swatch gives a ratio near 14.7, whereas black gives about 1.43. At the opposite end the preferred foreground reverses. Choose the higher contrast for each patch and retain the numerical results with the colour codes. These values assume opaque colours. Transparency and overlays change the actual background seen by the reader.
+
+## Change one assumption
+
+Inspect a simulated colour-vision variation using colorspace and produce a monochrome print preview. Add shapes or line patterns for a second category rather than asking one colour scale to encode both magnitude and group identity. Compare the smallest labels at the final display size. A passing numerical contrast check alone cannot establish readability of an entire chart.
+
+::: {.content-visible when-format="html"}
+
+## Peer review exercise
+
+Prepare a small proof sheet showing the lightest, darkest and intermediate colours of the scale. Print the sheet in grey and put a label on each swatch. Try reading it in a different order. A palette can preserve rank while a label disappears into the background. Mark those two properties in different columns of your review sheet.
+
+
+
+## Reproduce the calculation
+
+Run the script in a new working directory to save the input records, the comparison table and the figure. The main calculation runs independently of the optional extension, for which the required packages are listed in the final block.
+
+```r
+set.seed(2055)
+dat <- data.frame(Value=seq(0,1,.1))
+pal <- grDevices::hcl.colors(nrow(dat),"Viridis")
+rgb <- col2rgb(pal)/255
+linear <- ifelse(rgb<=.04045,rgb/12.92,((rgb+.055)/1.055)^2.4)
+lum <- as.vector(c(.2126,.7152,.0722)%*%linear)
+tab <- data.frame(Value=dat$Value,Luminance=lum,
+                  White=1.05/(lum+.05),Black=(lum+.05)/.05)
+dat$Hex <- pal
+dat$Label <- ifelse(tab$White>tab$Black,"white","black")
+stopifnot(all(pmax(tab$White,tab$Black)>4.5))
+
+stopifnot(nrow(tab)>1,all(is.finite(as.matrix(tab[-1]))))
+print(tab,row.names=FALSE,digits=5)
+
+write.csv(dat, "data.csv", row.names = FALSE)
+write.csv(tab, "table.csv", row.names = FALSE)
+draw_panels <- function(t) {
+  cols <- c("#006F73", "#9B4431", "#494E9D", "#764170")
+  old <- par(mfrow = c(ncol(t) - 1, 1), mar = c(3, 5, 2, 1),
+             las = 1, fg = "#21434A", col.axis = "#21434A")
+  on.exit(par(old))
+  rows <- seq_len(nrow(t))
+  ticks <- unique(round(seq(1, nrow(t), length.out = min(7, nrow(t)))))
+  for (j in seq_len(ncol(t) - 1)) {
+    y <- t[[j + 1]]
+    plot(rows, y, type = "n", xlab = "", ylab = "", xaxt = "n",
+         bty = "n", ylim = range(c(0, y)))
+    abline(h = axTicks(2), col = "#DFE9E9")
+    axis(1, at = ticks, labels = t[[1]][ticks], tick = FALSE)
+    segments(rows, 0, rows, y, col = cols[j], lwd = 2)
+    points(rows, y, pch = 19, cex = 1.3, col = cols[j])
+    title(main = names(t)[j + 1], adj = 0, col.main = cols[j])
+  }
+}
+png("figure.png", width = 1120, height = 340 * (ncol(tab) - 1),
+    res = 130, bg = "white")
+draw_panels(tab)
+dev.off()
+
+# Optional cross-check or extension in a separate package environment.
+needed <- c("colorspace")
+if (all(vapply(needed,requireNamespace,logical(1),quietly=TRUE))) {
+  preview <- colorspace::deutan(dat$Hex)
+  print(data.frame(original=dat$Hex,preview))
+} else {
+  message("Optional extension skipped. Packages needed: ",paste(needed,collapse=", "))
+}
+```
+
+:::
+
+## Hand-in
+
+Deliver a palette table with chosen label colours, a print version and a text alternative giving the main finding and one meaningful exception.
+
+## Continue
+
+- [PCA of count profiles before and after transformation](https://cttir.github.io/tutorials/tutorials/bioinformatics/profile-pca-check.html)
+- [WCAG contrast criterion](https://www.w3.org/TR/WCAG22/#contrast-minimum)
+
+[Course 5](../index.qmd) · [Schedule](../schedule.qmd) · [R script](../code/lab_week1_session5.R) · [Review the week](../../cheatsheets/course5_visualisation/cheat_week1.qmd)

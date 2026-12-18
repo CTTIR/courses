@@ -9,7 +9,7 @@ COURSE 4 · ML & HIGH-DIM
 :::
 # Schedule
 ::: {.lead}
-Every lab, every deck, every R script for Course 4.
+The labs, corresponding slide decks and R scripts for Course 4.
 :::
 :::
 

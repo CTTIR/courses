@@ -37,8 +37,9 @@ Comfort with effect sizes on the log scale.
 
 ## Background
 
-Meta-analysis pools effect estimates across studies to sharpen an
-overall answer. Fixed-effect models assume all studies estimate one true
+Meta-analysis combines study-specific effect estimates to improve the
+precision of the overall estimate. Fixed-effect models assume all studies
+estimate one true
 effect; random-effects models assume true effects vary around a common
 mean. In biomedical research, heterogeneity is the rule rather than the
 exception, so random effects are the default — and between-study
@@ -128,7 +129,7 @@ effect with I² = 90% is a different creature from one with I² = 10%.
 
 ## Common pitfalls
 
-- Fixed-effect pooling when between-study heterogeneity is real.
+- Pooling estimates with a fixed-effect model despite genuine between-study heterogeneity.
 - Quoting a pooled effect without its heterogeneity measures.
 - Treating funnel-plot symmetry as a formal test rather than a visual
   prompt.

@@ -1,0 +1,76 @@
+---
+title: "Course 6"
+toc: true
+---
+
+::: {.hero}
+::: {.kicker}
+SPECIALISATION · ONE WEEK · FIVE LABS
+:::
+# PhenoLoom and spatial image analysis
+::: {.lead}
+In a simulated field of objects, examine tile identifiers, mask agreement, signal thresholds and neighbourhoods. Summarise the findings at the level of the independent unit.
+:::
+:::
+
+[Week schedule](schedule.qmd) · [Session one](labs/lab_week1_session1.qmd) · [Weekly checklist](../cheatsheets/course6_phenoloom/cheat_week1.qmd)
+
+## What you will produce
+
+In the spatial analysis report, retain the object keys, field boundaries, missing observations and denominators for each independent unit.
+
+## Five days of practice
+
+::: {.card-grid}
+
+::: {.card}
+::: {.kicker}
+Day 1
+:::
+### [From tiles to an object table](labs/lab_week1_session1.qmd)
+What makes an object identifier unique across a collection of image tiles?
+:::
+
+::: {.card}
+::: {.kicker}
+Day 2
+:::
+### [Audit segmentation with controlled mask displacement](labs/lab_week1_session2.qmd)
+Can an object keep precisely the same area while its mask becomes nearly useless?
+:::
+
+::: {.card}
+::: {.kicker}
+Day 3
+:::
+### [Thresholds, missing signals and denominators](labs/lab_week1_session3.qmd)
+Which records should contribute to a proportion defined by an intensity threshold?
+:::
+
+::: {.card}
+::: {.kicker}
+Day 4
+:::
+### [Nearest neighbours and edge effects](labs/lab_week1_session4.qmd)
+How much of a neighbourhood is visible near a field boundary?
+:::
+
+::: {.card}
+::: {.kicker}
+Day 5
+:::
+### [Summarise fields at the independent-unit level](labs/lab_week1_session5.qmd)
+Should a field containing many objects have more influence on the final estimate?
+:::
+
+:::
+
+## Tools and preparation
+
+cellspecR, segmantR, gatekeepR, phenoscapR, cellreportR and dplyr. Each lab includes a reproducible R calculation, the corresponding data, a table and a figure. The extensions name any additional packages. Start with [the setup guide](../get_started.qmd) and keep each session in its own directory.
+
+## Assessment
+
+Compare your final submission with the [weekly checklist](../cheatsheets/course6_phenoloom/cheat_week1.qmd). Ask a colleague to reconstruct a numerical result from the source records, identify one assumption that changes the answer and explain a failure case.
+
+[All ten courses](../index.qmd) · [Find a related lab](../overview.qmd)

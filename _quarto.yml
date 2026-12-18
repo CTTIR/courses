@@ -18,9 +18,17 @@ project:
     - "course2_regression/**/*.qmd"
     - "course3_design_causal/**/*.qmd"
     - "course4_ml_highdim/**/*.qmd"
+    - "course5_visualisation/**/*.qmd"
+    - "course6_phenoloom/**/*.qmd"
+    - "course7_hyperloom/**/*.qmd"
+    - "course8_dicom/**/*.qmd"
+    - "course9_environments/**/*.qmd"
+    - "course10_responsible_tools/**/*.qmd"
     - "appendices/**/*.qmd"
     - "cheatsheets/**/*.qmd"
   resources:
+    - "course*/code/*.R"
+    - "course*/examples/**"
     - "css/**"
     - "assets/js/**"
     - "artifacts/**"
@@ -30,7 +38,7 @@ execute:
 
 website:
   title: "#courses"
-  description: "A four-course biostatistics programme in R and Quarto."
+  description: "A ten-course research programme in R and Quarto."
   site-url: "https://cttir.github.io/courses/"
   # Pagefind replaces Quarto's default lunr search via the
   # post-render hook above.
@@ -50,6 +58,22 @@ website:
             text: "Course 3 — Design & Causal"
           - href: course4_ml_highdim/index.qmd
             text: "Course 4 — ML & High-Dim"
+          - text: "---"
+          - text: "Specialisations"
+          - href: course5_visualisation/index.qmd
+            text: "Course 5 — Visualisation"
+          - href: course6_phenoloom/index.qmd
+            text: "Course 6 — PhenoLoom"
+          - href: course7_hyperloom/index.qmd
+            text: "Course 7 — HyperLoom"
+          - href: course8_dicom/index.qmd
+            text: "Course 8 — DICOM imaging"
+          - text: "---"
+          - text: "Research environments and responsible practice"
+          - href: course9_environments/index.qmd
+            text: "Course 9 — Research infrastructure"
+          - href: course10_responsible_tools/index.qmd
+            text: "Course 10 — Responsible research tools"
       - href: about.qmd
         text: "About"
     right:
@@ -90,24 +114,14 @@ format:
     code-copy: true
     code-overflow: wrap
     link-external-newwindow: true
+    css: css/comparison.css
     include-in-header:
+      - file: colour-mode.html
+      - text: '<script defer src="/assets/js/comparison.js"></script>'
       - text: |
           <link rel="preconnect" href="https://fonts.googleapis.com">
           <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
           <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-          <script>
-            (function () {
-              try {
-                if (!localStorage.getItem('quarto-color-scheme')) {
-                  localStorage.setItem('quarto-color-scheme', 'dark');
-                }
-                if (localStorage.getItem('quarto-color-scheme') === 'dark') {
-                  document.documentElement.classList.add('quarto-dark');
-                  document.documentElement.classList.remove('quarto-light');
-                }
-              } catch (e) {}
-            })();
-          </script>
       - file: _includes/plausible.html
 
 editor: source

@@ -9,15 +9,15 @@ ABOUT THIS CURRICULUM
 :::
 # Why this curriculum exists
 ::: {.lead}
-A standalone, open curriculum for people who would rather understand
-statistics than memorise recipes.
+An open, self-contained curriculum emphasising the reasoning underlying
+statistical methods.
 :::
 :::
 
 ## About This Tutorial Collection
 
-This site hosts a four-course biostatistics programme written in R and
-Quarto and released under the MIT licence. The aim is to offer a
+This site hosts a ten-course research programme written in R and
+Quarto and released under CC BY 4.0 for prose and MIT for code. The aim is to offer a
 generous, opinionated curriculum to the biomedical research community —
 the kind of curriculum the author wishes had been handed to him at the
 start of his own PhD. It runs from first principles through modern
@@ -57,12 +57,19 @@ without rebuilding the material from scratch.
 
 ## What You Will Find
 
-- **Four courses**, each four weeks long, building on the previous one:
+- **Four foundation courses** with an additional planning week in Course 3
     - [Course 1 — Foundations of Biostatistics with R](course1_foundations/index.qmd)
     - [Course 2 — Regression, ANOVA & Model Diagnostics](course2_regression/index.qmd)
     - [Course 3 — Study Design, Longitudinal Data & Causal Inference](course3_design_causal/index.qmd)
     - [Course 4 — Modern Statistical Learning & High-Dimensional Biomedicine](course4_ml_highdim/index.qmd)
-- **Twenty labs per course**, each rendered as both a long-form article
+- **Four specialist weeks and two research practice weeks**
+    - [Course 5 — Visual reasoning and interactive graphics](course5_visualisation/index.qmd)
+    - [Course 6 — PhenoLoom and spatial image analysis](course6_phenoloom/index.qmd)
+    - [Course 7 — HyperLoom and hyperspectral data](course7_hyperloom/index.qmd)
+    - [Course 8 — DICOM image analysis and measurement](course8_dicom/index.qmd)
+    - [Course 9 — Servers, containers and research environments](course9_environments/index.qmd)
+    - [Course 10 — Responsible use of augmented and artificial intelligence in research](course10_responsible_tools/index.qmd)
+- **115 labs**, each rendered as both a long-form article
   and a Reveal.js slide deck.
 - A unified five-step inference template — Hypothesis → Visualise →
   Assumptions → Conduct → Conclude — applied across every lab where
@@ -141,7 +148,7 @@ was verified against its DOI, arXiv ID, or ISBN.
 If you use this curriculum in your own teaching or research, please
 cite it as:
 
-> Heller, R. (2026). *Biostatistics Courses: A Four-Course Programme
+> Heller, R. (2026). *Biostatistics Courses: A Ten-Course Programme
 > in R and Quarto.* <https://cttir.github.io/courses/>
 
 BibTeX:
@@ -149,9 +156,9 @@ BibTeX:
 ```bibtex
 @misc{heller2026courses,
   author       = {Heller, R.},
-  title        = {Biostatistics Courses: A Four-Course Programme in R and Quarto},
+  title        = {Biostatistics Courses: A Ten-Course Programme in R and Quarto},
   year         = {2026},
   howpublished = {\url{https://cttir.github.io/courses/}},
-  note         = {CTTIR/courses, MIT licence}
+  note         = {CTTIR/courses, CC BY 4.0 for prose and MIT for code}
 }
 ```

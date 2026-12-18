@@ -1,0 +1,139 @@
+---
+title: "Week 1, Session 2 — Audit segmentation with controlled mask displacement"
+subtitle: "Course 6 · PhenoLoom"
+date: "2026-12-18"
+date-modified: "2026-12-18"
+description: "Can an object keep precisely the same area while its mask becomes nearly useless?"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    code-overflow: wrap
+    date-format: "YYYY-MM-DD"
+  revealjs:
+    output-file: "lab_week1_session2_slides.html"
+    theme: [default, ../../assets/slides.scss]
+    slide-number: c/t
+    scrollable: true
+    progress: true
+    transition: none
+    preview-links: auto
+---
+
+## Can an object keep precisely the same area while its mask becomes nearly useless?
+
+On a twenty-by-twenty grid, draw a nine-by-nine square. Move a second square of the same size to the right in single-pixel increments. The number of foreground pixels stays constant. The intersection with the first square changes at every step. This gives a reference example in which the source of error is known.
+
+## Design the comparison
+
+Define the foreground set for each mask and count their intersection and union. Dice doubles the shared count and divides by the sum of the two foreground counts. Jaccard divides the shared count by the union. Both measures require the two masks to be on the same grid. Specify how to handle two empty masks before applying either measure to a longer series.
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<figure class="example-lab" aria-label="Audit segmentation with controlled mask displacement">
+<h3>Explore the comparison</h3>
+<img class="example-static" src="../examples/lab_week1_session2/figure.png" alt="Dice, Jaccard, Area by Shift. The complete data table follows.">
+<details><summary>Results table · 7 rows</summary>
+<div class="example-table" tabindex="0" role="region" aria-label="Comparison values"><table><thead><tr><th scope="col">Shift</th><th scope="col">Dice</th><th scope="col">Jaccard</th><th scope="col">Area</th></tr></thead><tbody><tr><th scope="row">0</th><td>1</td><td>1</td><td>20.25</td></tr><tr><th scope="row">1</th><td>0.888889</td><td>0.8</td><td>20.25</td></tr><tr><th scope="row">2</th><td>0.777778</td><td>0.636364</td><td>20.25</td></tr><tr><th scope="row">3</th><td>0.666667</td><td>0.5</td><td>20.25</td></tr><tr><th scope="row">4</th><td>0.555556</td><td>0.384615</td><td>20.25</td></tr><tr><th scope="row">5</th><td>0.444444</td><td>0.285714</td><td>20.25</td></tr><tr><th scope="row">6</th><td>0.333333</td><td>0.2</td><td>20.25</td></tr></tbody></table></div></details>
+<div class="example-links"><a href="../code/lab_week1_session2.R" download>R script</a><a href="../examples/lab_week1_session2/data.csv" download>Input CSV</a><a href="../examples/lab_week1_session2/table.csv" download>Results CSV</a><a href="../examples/lab_week1_session2/figure.png" download>Figure PNG</a></div>
+</figure>
+```
+
+:::
+
+::: {.content-visible when-format="revealjs"}
+
+## Inspect the data
+
+![Dice, Jaccard, Area by Shift](../examples/lab_week1_session2/figure.png){height=440}
+
+:::
+
+## Interpret the result
+
+With a pixel side of half a unit, the area of each mask is 20.25 square units. A shift of six columns leaves only three shared columns. Dice falls to one third and Jaccard to one fifth. Check their algebraic relationship across the table. Agreement of the two metrics after transformation is expected because both use the same underlying counts.
+
+## Change one assumption
+
+Use segmantR to repeat the two-column displacement with labelled masks. Examine which results apply to the entire foreground and which depend on matching individual objects. Try splitting the shifted square into two labels without moving a single foreground pixel. A foreground score can miss this error even though a downstream object count changes.
+
+::: {.content-visible when-format="html"}
+
+## Peer review exercise
+
+Trace each mask boundary on a separate transparent sheet. Move one by a single pixel and record both the intersection and the combined area. Repeat the move with a smaller object. The displacement is the same in physical units. Explain why it can have a much larger effect on the overlap score when the object is small.
+
+
+
+## Reproduce the calculation
+
+Run the script in a new working directory to save the input records, the comparison table and the figure. The main calculation runs independently of the optional extension, for which the required packages are listed in the final block.
+
+```r
+set.seed(2062)
+dat <- expand.grid(row=1:20,col=1:20)
+dat$truth <- with(dat,row>=5 & row<=13 & col>=5 & col<=13)
+compare <- function(s) {
+ est <- with(dat,row>=5 & row<=13 & col>=5+s & col<=13+s)
+ shared <- sum(est & dat$truth)
+ data.frame(Shift=s,Dice=2*shared/(sum(est)+sum(dat$truth)),
+            Jaccard=shared/sum(est | dat$truth),Area=sum(est)*.5^2)
+}
+tab <- do.call(rbind,lapply(0:6,compare))
+stopifnot(max(abs(tab$Dice-2*tab$Jaccard/(1+tab$Jaccard)))<1e-10)
+
+stopifnot(nrow(tab)>1,all(is.finite(as.matrix(tab[-1]))))
+print(tab,row.names=FALSE,digits=5)
+
+write.csv(dat, "data.csv", row.names = FALSE)
+write.csv(tab, "table.csv", row.names = FALSE)
+draw_panels <- function(t) {
+  cols <- c("#006F73", "#9B4431", "#494E9D", "#764170")
+  old <- par(mfrow = c(ncol(t) - 1, 1), mar = c(3, 5, 2, 1),
+             las = 1, fg = "#21434A", col.axis = "#21434A")
+  on.exit(par(old))
+  rows <- seq_len(nrow(t))
+  ticks <- unique(round(seq(1, nrow(t), length.out = min(7, nrow(t)))))
+  for (j in seq_len(ncol(t) - 1)) {
+    y <- t[[j + 1]]
+    plot(rows, y, type = "n", xlab = "", ylab = "", xaxt = "n",
+         bty = "n", ylim = range(c(0, y)))
+    abline(h = axTicks(2), col = "#DFE9E9")
+    axis(1, at = ticks, labels = t[[1]][ticks], tick = FALSE)
+    segments(rows, 0, rows, y, col = cols[j], lwd = 2)
+    points(rows, y, pch = 19, cex = 1.3, col = cols[j])
+    title(main = names(t)[j + 1], adj = 0, col.main = cols[j])
+  }
+}
+png("figure.png", width = 1120, height = 340 * (ncol(tab) - 1),
+    res = 130, bg = "white")
+draw_panels(tab)
+dev.off()
+
+# Optional cross-check or extension in a separate package environment.
+needed <- c("segmantR")
+if (all(vapply(needed,requireNamespace,logical(1),quietly=TRUE))) {
+  truth <- matrix(as.integer(dat$truth),20,20)
+  pred <- cbind(matrix(0L,20,2),truth[,1:18])
+  score <- segmantR::sg_evaluate_segmentation(segmantR::new_sg_mask(pred),
+                                              segmantR::new_sg_mask(truth))
+  print(score)
+} else {
+  message("Optional extension skipped. Packages needed: ",paste(needed,collapse=", "))
+}
+```
+
+:::
+
+## Hand-in
+
+Deliver a mask overlay, a table of overlap values and a short decision about which errors matter for measurements of area and which matter for object counting.
+
+## Continue
+
+- [Evaluate segmentation quality · segmantR](https://cttir.github.io/tutorials/tutorials/spatial-imaging/segmantr-sg-evaluate-segmentation.html)
+- [From image objects to spatial neighbours](https://cttir.github.io/tutorials/tutorials/research-workflows/workflow-spatial-objects.html)
+
+[Course 6](../index.qmd) · [Schedule](../schedule.qmd) · [R script](../code/lab_week1_session2.R) · [Next session](lab_week1_session3.qmd)

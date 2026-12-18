@@ -10,7 +10,7 @@ execute: {echo: true, warning: false, message: false}
 
 ## Don't dichotomise
 
-Cutting a continuous variable at the median loses ≈ 37% of the
+Dichotomising a continuous variable at the median results in a loss of ≈ 37% of the
 information for a linear association. Keep predictors continuous;
 model non-linearity with a spline if needed.
 

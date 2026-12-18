@@ -1,0 +1,138 @@
+---
+title: "Week 5, Session 5 — Report planned contrasts and their uncertainty"
+subtitle: "Course 3 · Design & Causal"
+date: "2026-12-18"
+date-modified: "2026-12-18"
+description: "Can every annotation in the figure be traced to a prespecified comparison?"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    code-overflow: wrap
+    date-format: "YYYY-MM-DD"
+  revealjs:
+    output-file: "lab_week5_session5_slides.html"
+    theme: [default, ../../assets/slides.scss]
+    slide-number: c/t
+    scrollable: true
+    progress: true
+    transition: none
+    preview-links: auto
+---
+
+## Can every annotation in the figure be traced to a prespecified comparison?
+
+The following example illustrates how to report three simulated conditions with a common reference. Before plotting, list the two intended comparisons and label the reference level. The question concerns each alternative against the same baseline. Including the comparison between alternatives would enlarge the family of hypotheses and change the adjustment.
+
+## Design the comparison
+
+Create a separate two-sample calculation for each contrast. Preserve the raw difference in the original measurement scale, the unadjusted probability and the adjusted value in distinct columns. Holm's procedure orders the probabilities and applies successively less severe multipliers, enforcing a monotone sequence in the ordered results. Sorting the displayed rows must preserve the identity of each comparison.
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<figure class="example-lab" aria-label="Report planned contrasts and their uncertainty">
+<h3>Explore the comparison</h3>
+<img class="example-static" src="../examples/lab_week5_session5/figure.png" alt="Difference, Raw, Holm by Contrast. The complete data table follows.">
+<details><summary>Results table · 2 rows</summary>
+<div class="example-table" tabindex="0" role="region" aria-label="Comparison values"><table><thead><tr><th scope="col">Contrast</th><th scope="col">Difference</th><th scope="col">Raw</th><th scope="col">Holm</th></tr></thead><tbody><tr><th scope="row">B-A</th><td>0.509971</td><td>0.0454013</td><td>0.0454013</td></tr><tr><th scope="row">C-A</th><td>0.866238</td><td>0.00380268</td><td>0.00760536</td></tr></tbody></table></div></details>
+<div class="example-links"><a href="../code/lab_week5_session5.R" download>R script</a><a href="../examples/lab_week5_session5/data.csv" download>Input CSV</a><a href="../examples/lab_week5_session5/table.csv" download>Results CSV</a><a href="../examples/lab_week5_session5/figure.png" download>Figure PNG</a></div>
+</figure>
+```
+
+:::
+
+::: {.content-visible when-format="revealjs"}
+
+## Inspect the data
+
+![Difference, Raw, Holm by Contrast](../examples/lab_week5_session5/figure.png){height=440}
+
+:::
+
+## Interpret the result
+
+For the larger observed difference of about 0.87 the raw probability of about 0.0038 becomes about 0.0076. The smaller difference is roughly 0.51. Discuss the uncertainty of both estimates before deciding how much space a probability label should occupy in a graphic. A bracket without a declared contrast direction can hide which group is higher.
+
+## Change one assumption
+
+Build the figure with ggplot2 and the comparison layer in infereportR. Confirm that the layer uses the same reference, test and multiplicity rule as the table. Read the resulting figure at its intended page size. Include a separate interval for each estimate and distinguish ordinary marginal intervals from any simultaneous intervals used to support a family of claims.
+
+::: {.content-visible when-format="html"}
+
+## Peer review exercise
+
+Prepare a table of all planned contrasts, including any that an editor might consider omitting. Sort the raw probabilities and reproduce the first step of the Holm adjustment by hand. Put the rows back into their scientific order. Describe the circumstances under which a simultaneous interval would answer an additional question.
+
+
+
+## Reproduce the calculation
+
+Run the script in a new working directory to save the input records, the comparison table and the figure. The main calculation runs independently of the optional extension, for which the required packages are listed in the final block.
+
+```r
+set.seed(2035)
+dat <- data.frame(group=rep(c("A","B","C"),each=24),
+                  value=rnorm(72,rep(c(0,.35,.68),each=24)))
+x <- split(dat$value,dat$group)
+tests <- lapply(x[-1],function(z)t.test(z,x$A))
+p <- vapply(tests,function(t)t$p.value,numeric(1))
+tab <- data.frame(Contrast=c("B-A","C-A"),
+ Difference=sapply(x[-1],mean)-mean(x$A),
+ Raw=p,Holm=p.adjust(p,"holm"))
+stopifnot(all(tab$Holm>=tab$Raw))
+
+stopifnot(nrow(tab)>1,all(is.finite(as.matrix(tab[-1]))))
+print(tab,row.names=FALSE,digits=5)
+
+write.csv(dat, "data.csv", row.names = FALSE)
+write.csv(tab, "table.csv", row.names = FALSE)
+draw_panels <- function(t) {
+  cols <- c("#006F73", "#9B4431", "#494E9D", "#764170")
+  old <- par(mfrow = c(ncol(t) - 1, 1), mar = c(3, 5, 2, 1),
+             las = 1, fg = "#21434A", col.axis = "#21434A")
+  on.exit(par(old))
+  rows <- seq_len(nrow(t))
+  ticks <- unique(round(seq(1, nrow(t), length.out = min(7, nrow(t)))))
+  for (j in seq_len(ncol(t) - 1)) {
+    y <- t[[j + 1]]
+    plot(rows, y, type = "n", xlab = "", ylab = "", xaxt = "n",
+         bty = "n", ylim = range(c(0, y)))
+    abline(h = axTicks(2), col = "#DFE9E9")
+    axis(1, at = ticks, labels = t[[1]][ticks], tick = FALSE)
+    segments(rows, 0, rows, y, col = cols[j], lwd = 2)
+    points(rows, y, pch = 19, cex = 1.3, col = cols[j])
+    title(main = names(t)[j + 1], adj = 0, col.main = cols[j])
+  }
+}
+png("figure.png", width = 1120, height = 340 * (ncol(tab) - 1),
+    res = 130, bg = "white")
+draw_panels(tab)
+dev.off()
+
+# Optional cross-check or extension in a separate package environment.
+needed <- c("infereportR", "ggplot2")
+if (all(vapply(needed,requireNamespace,logical(1),quietly=TRUE))) {
+  chart <- ggplot2::ggplot(dat,ggplot2::aes(group,value))+
+   ggplot2::geom_point(shape=1)+
+   infereportR::stat_compare(method="t_means_two_independent_welch",
+                             reference="A",adjust="holm")
+  print(chart)
+} else {
+  message("Optional extension skipped. Packages needed: ",paste(needed,collapse=", "))
+}
+```
+
+:::
+
+## Hand-in
+
+Combine the week's estimand, recruitment calculation, analysis code and figure into a one-page plan and a reproducible report. Mark any departures from the plan explicitly.
+
+## Continue
+
+- [Pairwise comparisons with brackets · infereportR](https://cttir.github.io/tutorials/tutorials/research-tools/infereportr-stat-compare.html)
+- [Choosing an analysis from the design](https://cttir.github.io/tutorials/tutorials/research-workflows/workflow-choose-a-test.html)
+
+[Course 3](../index.qmd) · [Schedule](../schedule.qmd) · [R script](../code/lab_week5_session5.R) · [Review the week](../../cheatsheets/course3_design_causal/cheat_week5.qmd)

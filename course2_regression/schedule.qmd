@@ -9,7 +9,7 @@ COURSE 2 · REGRESSION
 :::
 # Schedule
 ::: {.lead}
-Every lab, every deck, every R script for Course 2.
+The labs, corresponding slide decks and R scripts for Course 2.
 :::
 :::
 

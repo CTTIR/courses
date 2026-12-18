@@ -1,0 +1,34 @@
+---
+title: "Course 9 · Week 1 — Research infrastructure"
+subtitle: "Research practice · Practical checklist"
+author: "R. Heller"
+format:
+  html: {toc: true, toc-depth: 2, page-layout: full}
+  typst: {papersize: a4, margin: {x: 1.8cm, y: 1.7cm}, fontsize: 10pt}
+---
+
+Provide a service diagram, a reproducible container recipe, a maintenance schedule and the results of a recovery exercise conducted in isolation.
+
+## 1 · Size a small research server and choose its services
+
+Deliver a resource budget and a diagram with the smallest set of services that meets the team's needs. Identify one piece of state whose loss would prevent recovery.
+
+## 2 · Build a repeatable analysis container
+
+Submit a build recipe, the recorded image and input identities and two independent reruns. Explain what would change if a collaborator used a different processor architecture.
+
+## 3 · Compose services with limited access
+
+Hand in a service-to-resource matrix. Mark the two unexpected permissions in the exercise, propose a smaller configuration and explain how you would verify continued access for the intended user.
+
+## 4 · Maintain a service and investigate a failed check
+
+Deliver a short runbook with an observable symptom, a read-only check, a responsible person, an escalation condition and a post-update acceptance test.
+
+## 5 · Restore a project and prove that it works
+
+Hand over a dated restore record, a list of essential components and a decision about whether the recovery objectives were met. Include the failed partial-copy test as evidence that the check can detect a problem.
+
+## Tools
+
+Linux, Docker Compose, Podman, JupyterHub, PostgreSQL, restic and R.

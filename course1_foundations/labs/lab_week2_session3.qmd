@@ -39,8 +39,8 @@ Lab 2.2.
 
 ## Background
 
-A diagnostic test has two operating characteristics intrinsic to the
-test itself: *sensitivity* is the probability that a diseased person
+Two operating characteristics of a diagnostic test are of particular
+interest. Here, *sensitivity* is the probability that a diseased person
 tests positive; *specificity* is the probability that a disease-free
 person tests negative. These quantities are properties of the test.
 They do not change with prevalence.
@@ -202,9 +202,9 @@ relative cost of a false positive vs. a false negative.
 
 ## Common pitfalls
 
-- Quoting a single cutoff's sensitivity and specificity as if they
-  were fixed properties of the test, ignoring that a different cutoff
-  gives different numbers.
+- Reporting sensitivity and specificity at a single cutoff as fixed test
+  characteristics without considering how both estimates vary with the
+  cutoff.
 - Confusing sensitivity with PPV in everyday speech.
 - Forgetting that PPV and NPV depend on prevalence.
 - Using an ROC to compare tests with different prevalence in each

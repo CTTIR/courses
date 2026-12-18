@@ -1,0 +1,142 @@
+---
+title: "Week 1, Session 1 — Set boundaries for augmented research work"
+subtitle: "Course 10 · Responsible research tools"
+date: "2026-12-18"
+date-modified: "2026-12-18"
+description: "Which part of a scientific task can a tool assist with and who remains responsible for the result?"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    code-overflow: wrap
+    date-format: "YYYY-MM-DD"
+  revealjs:
+    output-file: "lab_week1_session1_slides.html"
+    theme: [default, ../../assets/slides.scss]
+    slide-number: c/t
+    scrollable: true
+    progress: true
+    transition: none
+    preview-links: auto
+---
+
+## Which part of a scientific task can a tool assist with and who remains responsible for the result?
+
+Distinguish the preparatory work from the research decision itself. A language model may suggest alternative headings, extract candidate fields or translate a public passage. Deciding whether a source supports a claim requires a person who has examined the evidence. Write these responsibilities down before selecting any service.
+
+## Design the comparison
+
+Draw a data flow from source material through the tool to a reviewed output. The same task may have different constraints for a public abstract, an unpublished manuscript and a confidential record. Use only the invented examples in this week. Without documented permission and an appropriate environment, keep restricted material out of external services. Removing a name alone can leave combinations of details that identify an individual.
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<figure class="example-lab" aria-label="Set boundaries for augmented research work">
+<h3>Explore the comparison</h3>
+<img class="example-static" src="../examples/lab_week1_session1/figure.png" alt="Checks, Missing, ReviewReady by Task. The complete data table follows.">
+<details><summary>Results table · 5 rows</summary>
+<div class="example-table" tabindex="0" role="region" aria-label="Comparison values"><table><thead><tr><th scope="col">Task</th><th scope="col">Checks</th><th scope="col">Missing</th><th scope="col">ReviewReady</th></tr></thead><tbody><tr><th scope="row">Outline</th><td>4</td><td>0</td><td>1</td></tr><tr><th scope="row">Extract</th><td>3</td><td>1</td><td>0</td></tr><tr><th scope="row">Translate</th><td>3</td><td>1</td><td>0</td></tr><tr><th scope="row">Interpret</th><td>2</td><td>2</td><td>0</td></tr><tr><th scope="row">Verify</th><td>3</td><td>1</td><td>0</td></tr></tbody></table></div></details>
+<div class="example-links"><a href="../code/lab_week1_session1.R" download>R script</a><a href="../examples/lab_week1_session1/data.csv" download>Input CSV</a><a href="../examples/lab_week1_session1/table.csv" download>Results CSV</a><a href="../examples/lab_week1_session1/figure.png" download>Figure PNG</a></div>
+</figure>
+```
+
+:::
+
+::: {.content-visible when-format="revealjs"}
+
+## Inspect the data
+
+![Checks, Missing, ReviewReady by Task](../examples/lab_week1_session1/figure.png){height=440}
+
+:::
+
+## Interpret the result
+
+The simulated register has four checks per task. They cover permission to use the input, verification of the output, an accountable person and an independent check. Only the outline example meets all four conditions. A total of three checks does not say which one is missing. Return to the original row before deciding what action would close the gap.
+
+## Change one assumption
+
+Compare a local tool, an institutionally managed service and a conventional extraction form. Examine access, retention, update behaviour and the possibility of reproducing a decision. A local installation still needs access controls, licence review and quality checks. If an ordinary rule can complete the task transparently, include it as a baseline for any proposed automation.
+
+::: {.content-visible when-format="html"}
+
+## Peer review exercise
+
+Formulate two versions of the same request to a language model. One uses a small invented example and one merely describes the structure of the task. Keep both on paper. Decide whether the extra detail changes the usefulness of the expected answer. List the decisions that would still require an accountable author with access to the source material.
+
+## Review worksheet
+
+| Question | Evidence to record |
+|---|---|
+| What input is permitted? | Origin, permission, sensitivity and approved environment |
+| What can the tool do? | One bounded task and an explicit excluded action |
+| Who checks the work? | Named reviewer, independent source and decision rule |
+| What is retained? | Minimal record, retention period and disposal decision |
+
+For practice use the invented sentence “The blue group has eight records and the green group has five.” Ask for a table with group and count, no commentary and a missing value for any unreported field. Compare the result with a hand-written table and check that no new group was invented.
+
+## Reproduce the calculation
+
+Run the script in a new working directory to save the input records, the comparison table and the figure. The main calculation runs independently of the optional extension, for which the required packages are listed in the final block.
+
+```r
+set.seed(2101)
+dat <- data.frame(task=c("Outline","Extract","Translate","Interpret","Verify"),
+                  sourceApproved=c(1,1,0,1,1),checked=c(1,0,1,0,1),
+                  accountable=c(1,1,1,1,1),independent=c(1,1,1,0,0))
+checks <- dat[-1]
+tab <- data.frame(Task=dat$task,Checks=rowSums(checks),
+ Missing=ncol(checks)-rowSums(checks),
+ ReviewReady=as.integer(rowSums(checks)==ncol(checks)))
+stopifnot(sum(tab$ReviewReady)==1)
+print(dat[tab$ReviewReady==0,])
+
+stopifnot(nrow(tab)>1,all(is.finite(as.matrix(tab[-1]))))
+print(tab,row.names=FALSE,digits=5)
+
+write.csv(dat, "data.csv", row.names = FALSE)
+write.csv(tab, "table.csv", row.names = FALSE)
+draw_panels <- function(t) {
+  cols <- c("#006F73", "#9B4431", "#494E9D", "#764170")
+  old <- par(mfrow = c(ncol(t) - 1, 1), mar = c(3, 5, 2, 1),
+             las = 1, fg = "#21434A", col.axis = "#21434A")
+  on.exit(par(old))
+  rows <- seq_len(nrow(t))
+  ticks <- unique(round(seq(1, nrow(t), length.out = min(7, nrow(t)))))
+  for (j in seq_len(ncol(t) - 1)) {
+    y <- t[[j + 1]]
+    plot(rows, y, type = "n", xlab = "", ylab = "", xaxt = "n",
+         bty = "n", ylim = range(c(0, y)))
+    abline(h = axTicks(2), col = "#DFE9E9")
+    axis(1, at = ticks, labels = t[[1]][ticks], tick = FALSE)
+    segments(rows, 0, rows, y, col = cols[j], lwd = 2)
+    points(rows, y, pch = 19, cex = 1.3, col = cols[j])
+    title(main = names(t)[j + 1], adj = 0, col.main = cols[j])
+  }
+}
+png("figure.png", width = 1120, height = 340 * (ncol(tab) - 1),
+    res = 130, bg = "white")
+draw_panels(tab)
+dev.off()
+
+# Optional cross-check or extension in a separate package environment.
+needed <- c("dplyr")
+if (all(vapply(needed,requireNamespace,logical(1),quietly=TRUE))) {
+  print(dplyr::filter(tab,ReviewReady==0))
+} else {
+  message("Optional extension skipped. Packages needed: ",paste(needed,collapse=", "))
+}
+```
+
+:::
+
+## Hand-in
+
+Write a permitted-use statement and a stop rule. Identify the reviewer, the allowable input fields and the evidence required before the result enters a research record.
+
+## Continue
+
+- [NIST Generative Artificial Intelligence Profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence)
+
+[Course 10](../index.qmd) · [Schedule](../schedule.qmd) · [R script](../code/lab_week1_session1.R) · [Next session](lab_week1_session2.qmd)

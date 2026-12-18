@@ -1,0 +1,142 @@
+---
+title: "Week 1, Session 4 — Nearest neighbours and edge effects"
+subtitle: "Course 6 · PhenoLoom"
+date: "2026-12-18"
+date-modified: "2026-12-18"
+description: "How much of a neighbourhood is visible near a field boundary?"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    code-overflow: wrap
+    date-format: "YYYY-MM-DD"
+  revealjs:
+    output-file: "lab_week1_session4_slides.html"
+    theme: [default, ../../assets/slides.scss]
+    slide-number: c/t
+    scrollable: true
+    progress: true
+    transition: none
+    preview-links: auto
+---
+
+## How much of a neighbourhood is visible near a field boundary?
+
+Place thirty-six points in a square field. For a point near its centre, a circle of radius twelve lies entirely within the observed field. Around a point near a corner, much of that circle falls outside. A small neighbour count close to the edge can therefore reflect incomplete observation of the surrounding area.
+
+## Design the comparison
+
+Compute the matrix of Euclidean distances. Replace its diagonal by infinity to exclude self-matches and take the minimum over each row. Separately compute the shortest distance from every point to the four field boundaries. This distance determines whether the entire search circle is visible for a given radius.
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<figure class="example-lab" aria-label="Nearest neighbours and edge effects">
+<h3>Explore the comparison</h3>
+<img class="example-static" src="../examples/lab_week1_session4/figure.png" alt="All, Interior, Eligible by Radius. The complete data table follows.">
+<details><summary>Results table · 8 rows</summary>
+<div class="example-table" tabindex="0" role="region" aria-label="Comparison values"><table><thead><tr><th scope="col">Radius</th><th scope="col">All</th><th scope="col">Interior</th><th scope="col">Eligible</th></tr></thead><tbody><tr><th scope="row">3</th><td>0.0555556</td><td>0.0645161</td><td>31</td></tr><tr><th scope="row">6</th><td>0.333333</td><td>0.333333</td><td>24</td></tr><tr><th scope="row">9</th><td>0.5</td><td>0.352941</td><td>17</td></tr><tr><th scope="row">12</th><td>1</td><td>0.882353</td><td>17</td></tr><tr><th scope="row">15</th><td>1.72222</td><td>1.6</td><td>15</td></tr><tr><th scope="row">18</th><td>2.27778</td><td>2</td><td>13</td></tr><tr><th scope="row">21</th><td>3.16667</td><td>3.3</td><td>10</td></tr><tr><th scope="row">24</th><td>4.33333</td><td>5.2</td><td>10</td></tr></tbody></table></div></details>
+<div class="example-links"><a href="../code/lab_week1_session4.R" download>R script</a><a href="../examples/lab_week1_session4/data.csv" download>Input CSV</a><a href="../examples/lab_week1_session4/table.csv" download>Results CSV</a><a href="../examples/lab_week1_session4/figure.png" download>Figure PNG</a></div>
+</figure>
+```
+
+:::
+
+::: {.content-visible when-format="revealjs"}
+
+## Inspect the data
+
+![All, Interior, Eligible by Radius](../examples/lab_week1_session4/figure.png){height=440}
+
+:::
+
+## Interpret the result
+
+Compare the average count among all focal points with the count among focal points whose circles fit inside the field. At a radius of twenty-four only ten focal points remain eligible for the second calculation. Their average count is 5.2 compared with roughly 4.33 for all points. The changing set of focal points affects this comparison as well as the missing area.
+
+## Change one assumption
+
+Build a spatial object in phenoscapR and check its nearest-neighbour distances against the explicit matrix. Increase the radius and identify the first setting at which the interior comparison is too sparse to be useful. For multiple fields, compute distances within each coordinate system. Pooling unrelated local coordinates could create artificial neighbours.
+
+::: {.content-visible when-format="html"}
+
+## Peer review exercise
+
+Select a point immediately inside the left boundary and draw the corresponding search circle. Which part of the circle lies outside the field? Compare the result of excluding the point with that of retaining it and recording a partial neighbourhood. Explain why the number of eligible centres should appear beside every reported radius.
+
+
+
+## Reproduce the calculation
+
+Run the script in a new working directory to save the input records, the comparison table and the figure. The main calculation runs independently of the optional extension, for which the required packages are listed in the final block.
+
+```r
+set.seed(2064)
+dat <- data.frame(id=1:36,x=runif(36,0,100),y=runif(36,0,100))
+D <- as.matrix(dist(dat[,c("x","y")]))
+diag(D) <- Inf
+dat$nearest <- apply(D,1,min)
+dat$edge <- with(dat,pmin(x,y,100-x,100-y))
+at <- function(r) {
+ counts <- rowSums(D<=r)
+ interior <- dat$edge>=r
+ data.frame(Radius=r,All=mean(counts),Interior=mean(counts[interior]),
+            Eligible=sum(interior))
+}
+tab <- do.call(rbind,lapply(seq(3,24,3),at))
+stopifnot(all(is.finite(tab$Interior)))
+
+stopifnot(nrow(tab)>1,all(is.finite(as.matrix(tab[-1]))))
+print(tab,row.names=FALSE,digits=5)
+
+write.csv(dat, "data.csv", row.names = FALSE)
+write.csv(tab, "table.csv", row.names = FALSE)
+draw_panels <- function(t) {
+  cols <- c("#006F73", "#9B4431", "#494E9D", "#764170")
+  old <- par(mfrow = c(ncol(t) - 1, 1), mar = c(3, 5, 2, 1),
+             las = 1, fg = "#21434A", col.axis = "#21434A")
+  on.exit(par(old))
+  rows <- seq_len(nrow(t))
+  ticks <- unique(round(seq(1, nrow(t), length.out = min(7, nrow(t)))))
+  for (j in seq_len(ncol(t) - 1)) {
+    y <- t[[j + 1]]
+    plot(rows, y, type = "n", xlab = "", ylab = "", xaxt = "n",
+         bty = "n", ylim = range(c(0, y)))
+    abline(h = axTicks(2), col = "#DFE9E9")
+    axis(1, at = ticks, labels = t[[1]][ticks], tick = FALSE)
+    segments(rows, 0, rows, y, col = cols[j], lwd = 2)
+    points(rows, y, pch = 19, cex = 1.3, col = cols[j])
+    title(main = names(t)[j + 1], adj = 0, col.main = cols[j])
+  }
+}
+png("figure.png", width = 1120, height = 340 * (ncol(tab) - 1),
+    res = 130, bg = "white")
+draw_panels(tab)
+dev.off()
+
+# Optional cross-check or extension in a separate package environment.
+needed <- c("phenoscapR")
+if (all(vapply(needed,requireNamespace,logical(1),quietly=TRUE))) {
+  counts <- cbind(F1=seq_len(nrow(dat)),F2=rev(seq_len(nrow(dat))))
+  obj <- phenoscapR::CreateSpatialObject(counts,dat[c("x","y")])
+  fit <- phenoscapR::FindNeighbours(obj,k=1)
+  print(head(fit@meta_data$nn_distance))
+  stopifnot(max(abs(fit@meta_data$nn_distance-dat$nearest))<1e-6)
+} else {
+  message("Optional extension skipped. Packages needed: ",paste(needed,collapse=", "))
+}
+```
+
+:::
+
+## Hand-in
+
+Deliver a map with eligible focal points marked, state the distance unit and explain how a fixed number of nearest neighbours differs from a fixed physical radius.
+
+## Continue
+
+- [Find Nearest Neighbours (SpatialCellData) · phenoscapR](https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-findneighbours.html)
+- [Cross Nearest Neighbour Distance · phenoscapR](https://cttir.github.io/tutorials/tutorials/spatial-imaging/phenoscapr-crossnndistance.html)
+
+[Course 6](../index.qmd) · [Schedule](../schedule.qmd) · [R script](../code/lab_week1_session4.R) · [Next session](lab_week1_session5.qmd)

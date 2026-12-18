@@ -39,9 +39,9 @@ Cox regression and censoring from Course 2.
 
 ## Background
 
-Survival analysis deals with time-to-event data in the presence of
-censoring. The Cox proportional-hazards model is the workhorse linear
-method; random survival forests (RSF) extend the idea of random
+Survival analysis addresses time-to-event data in the presence of
+censoring. The Cox proportional-hazards model is widely used as a linear
+method, and random survival forests (RSF) extend the idea of random
 forests to right-censored outcomes, using a log-rank split rule and
 Harrell's concordance as the default fit criterion. They handle
 nonlinearities and interactions automatically and are a good first
@@ -163,8 +163,8 @@ preferring for correlated predictors.
 
 ## Common pitfalls
 
-- Treating the Cox proportional-hazards assumption as always met; it
-  often is not, and the RSF is more robust to violation.
+- Assuming proportional hazards in every Cox model. This assumption is often
+  violated, and the RSF is more robust to such violations.
 - Comparing models without the same censoring distribution in the
   test set.
 - Reporting only C without a calibration or decision curve at the

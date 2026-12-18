@@ -5,12 +5,12 @@ toc: true
 
 ::: {.hero}
 ::: {.kicker}
-ADVANCED · 4 WEEKS · 20 LABS
+ADVANCED · 5 WEEKS · 25 LABS
 :::
 # Study Design, Longitudinal Data & Causal Inference
 ::: {.lead}
-Designing studies; handling missing, clustered, and time-to-event data;
-and making causal claims with the care they deserve.
+Study design and the analysis of missing, clustered and time-to-event data
+determine the limits of causal interpretation.
 :::
 :::
 
@@ -40,7 +40,7 @@ epidemiologists with observational data, and bench scientists whose
 experiments are now clustered by batch or animal will all find this the
 most directly useful course on the site.
 
-## The shape of the four weeks
+## The shape of the five weeks
 
 ::: {.card-grid}
 
@@ -78,6 +78,14 @@ Week 4
 ### Evidence synthesis, ID, pre-registration
 Systematic reviews, PRISMA; meta-analysis; network meta-analysis; SIR/SEIR
 with `deSolve`; pre-registration and SAPs.
+:::
+
+::: {.card}
+::: {.kicker}
+Week 5
+:::
+### [Planning with the infer packages](labs/lab_week5_session1.qmd)
+Take a study from the definition of its independent unit through a power calculation, recruitment allowance, fitted contrast and a figure for the report.
 :::
 
 :::
@@ -121,9 +129,21 @@ Systematic reviews and PRISMA open the week; meta-analysis with
 lab because graphical comparison methods are worth the investment. The
 penultimate lab uses `deSolve` to build SIR and SEIR compartmental
 models and to fit them to simulated epidemic data — an unusual but
-important skill in an era of recurrent outbreaks. The course closes with
+important skill in an era of recurrent outbreaks. The fourth week closes with
 a lab on pre-registration and statistical analysis plans, including a
 reusable template. Key packages: `metafor`, `netmeta`, `deSolve`.
+
+**Week 5 — Planning with the infer packages.** Take a study from the definition of its independent unit through a power calculation, recruitment allowance, fitted contrast and a figure for the report. Specify the target effect, candidate sample sizes and handling of missing observations in a one-page analysis plan. Include a reproducible figure.
+
+| Week | # | Topic | Article | Slides | Script |
+|---|---|---|---|---|---|
+| 5 | 21 | Define the estimand and identify the independent unit | [lab](labs/lab_week5_session1.qmd) | [slides](labs/lab_week5_session1_slides.html) | [R](code/lab_week5_session1.R) |
+| 5 | 22 | Plan power and verify the integer solution | [lab](labs/lab_week5_session2.qmd) | [slides](labs/lab_week5_session2_slides.html) | [R](code/lab_week5_session2.R) |
+| 5 | 23 | Plan recruitment for incomplete observations | [lab](labs/lab_week5_session3.qmd) | [slides](labs/lab_week5_session3_slides.html) | [R](code/lab_week5_session3.R) |
+| 5 | 24 | Execute and check a prespecified comparison | [lab](labs/lab_week5_session4.qmd) | [slides](labs/lab_week5_session4_slides.html) | [R](code/lab_week5_session4.R) |
+| 5 | 25 | Report planned contrasts and their uncertainty | [lab](labs/lab_week5_session5.qmd) | [slides](labs/lab_week5_session5_slides.html) | [R](code/lab_week5_session5.R) |
+
+The week uses inferguidR, infercalcR, infereportR, pwr, broom and ggplot2. Follow [the planning workflow](https://cttir.github.io/tutorials/workflows.html) for the corresponding method guides.
 
 ## How to work through it
 

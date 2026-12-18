@@ -44,8 +44,8 @@ fgsea(pathways, stats = stat_vector, nperm = 10000) |>
 phyper(k - 1, K, N - K, n, lower.tail = FALSE)
 ```
 
-Always pre-rank by a *signed* statistic (log-FC × -log10 p), not by
-raw p alone.
+Always use a *signed* statistic (log-FC × -log10 p) for pre-ranking. The
+raw p alone is insufficient.
 
 ## Single-cell RNA-seq (Seurat pattern)
 

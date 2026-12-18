@@ -40,8 +40,9 @@ R, RStudio, and Quarto installed (see [Get started](../../get_started.qmd)).
 
 ## Background
 
-A statistical analysis is only as trustworthy as the environment that
-produced it. A result that depends on the version of a package, the
+The reliability of a statistical analysis also depends on the computational
+environment in which it was performed. A result that depends on the version
+of a package, the
 operating system of the analyst, or an undocumented installation step
 cannot be confidently rerun by anyone else — including the analyst six
 months later. The job of the toolchain is to make the set of
@@ -186,8 +187,8 @@ Walk through a cold `renv::restore()` on a fresh clone.
 
 ## Common pitfalls
 
-- Installing packages outside the project library, then wondering why
-  `renv::restore()` on another machine produces different output.
+- Installing packages outside the project library and obtaining different
+  results after running `renv::restore()` on another machine.
 - Editing `renv.lock` by hand. Do not. Use `snapshot()`.
 - Committing `renv/library/` to git. The lockfile is what is tracked;
   the library is restored locally.

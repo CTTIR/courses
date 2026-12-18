@@ -1,4 +1,4 @@
-# Course registry — single source of truth for the four courses.
+# Course registry — single source of truth for the ten courses.
 # Consumed by scripts/build_graph.py (validates labs.yml `course` keys
 # against this list) and emitted into artifacts/graph.json under
 # `topics:` so the JS layer reuses the tutorials' data shape verbatim.
@@ -35,3 +35,45 @@ topics:
     blurb: "Machine learning and high-dimensional methods."
     order: 4
     href: "course4_ml_highdim/index.html"
+
+  - slug: course5
+    display: "Course 5 — Visualisation"
+    color: "#087d82"
+    blurb: "Explore how spatial position, area, scale and colour change the comparisons readers make. Build linked displays and a static alternative for print."
+    order: 5
+    href: "course5_visualisation/index.html"
+
+  - slug: course6
+    display: "Course 6 — PhenoLoom"
+    color: "#a44a2c"
+    blurb: "Follow a simulated field of objects from tile identifiers and mask agreement through signal thresholds, neighbourhoods and independent-unit summaries."
+    order: 6
+    href: "course6_phenoloom/index.html"
+
+  - slug: course7
+    display: "Course 7 — HyperLoom"
+    color: "#4869ad"
+    blurb: "Follow the wavelength axis through a cube, inspect calibration references, compare filters and evaluate a prediction on genuinely new units."
+    order: 7
+    href: "course7_hyperloom/index.html"
+
+  - slug: course8
+    display: "Course 8 — DICOM imaging"
+    color: "#93601b"
+    blurb: "Turn a synthetic image series into measurements with explicit geometry. Compare physical coordinates, display windows, overlap and volume."
+    order: 8
+    href: "course8_dicom/index.html"
+
+  - slug: course9
+    display: "Course 9 — Research infrastructure"
+    color: "#52647a"
+    blurb: "Plan a small research service, reproduce it locally, limit access to its resources and rehearse a restore in a disposable directory."
+    order: 9
+    href: "course9_environments/index.html"
+
+  - slug: course10
+    display: "Course 10 — Responsible research tools"
+    color: "#865075"
+    blurb: "Evaluate language-model assistance with an explicit use case, a reference set and a human review process. Work entirely with simulated records and supplied candidate outputs."
+    order: 10
+    href: "course10_responsible_tools/index.html"

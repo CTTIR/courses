@@ -39,8 +39,8 @@ Lab 3.4.
 
 ## Background
 
-A *p*-value is the probability of observing a test statistic at least
-as extreme as the one computed, under the null hypothesis. It is not
+Under the null hypothesis, the *p*-value is the probability of obtaining a
+test statistic at least as extreme as the observed value. It is not
 the probability that the null is true. It is not the probability that
 the result was due to chance. Both of those are common, plausible
 misreadings; both are wrong. The *p*-value is a function of the data
@@ -178,8 +178,8 @@ It is the demonstration that we understand what a p-value means.
 
 ## Common pitfalls
 
-- Reporting *p* = 0.051 as "not significant" and *p* = 0.049 as
-  "significant" as if the dichotomy were informative.
+- Treating the distinction between *p* = 0.051 ("not significant") and *p* =
+  0.049 ("significant") as informative in itself.
 - Confusing *P*(data | H0) with *P*(H0 | data).
 - Running many tests without adjustment and reporting the smallest
   *p*-value.

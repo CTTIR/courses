@@ -39,8 +39,8 @@ PCA from Session 3; basic notion of neighbour graphs.
 
 ## Background
 
-UMAP and t-SNE are nonlinear embedding methods widely used in
-single-cell and imaging biomedicine. Both build a neighbour graph in
+UMAP and t-SNE are nonlinear embedding methods widely used in single-cell
+analyses and biomedical imaging. Both build a neighbour graph in
 high dimensions and then try to match a lower-dimensional graph with
 similar neighbour structure. They are not clustering algorithms, and
 distances in the embedding are not Euclidean distances in the original
@@ -146,7 +146,7 @@ structure, not exchangeable labels.
 
 ## Common pitfalls
 
-- Reading distances between clusters off a UMAP as if they were
+- Interpreting distances between clusters in a UMAP representation as
   biological distances.
 - Running one embedding with defaults and treating the result as the
   data.

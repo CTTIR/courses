@@ -39,9 +39,10 @@ Session 1 of this week.
 
 ## Background
 
-A factorial design crosses two (or more) categorical factors. The
-two-way ANOVA decomposes variability into main effects and the
-interaction between factors. If the interaction is negligible, main
+In a factorial design, two or more categorical factors are crossed. In a
+two-way ANOVA, the variation attributable to these factors is partitioned
+into their main effects and their interaction. If the interaction is
+negligible, main
 effects can be reported as averages across levels of the other factor;
 if not, the main-effect table is misleading and conditional (simple)
 effects must be reported instead.
@@ -128,7 +129,7 @@ is only a summary, not the headline.
 
 ## Common pitfalls
 
-- Reporting main effects without first checking the interaction.
+- Reporting the main effects before assessing the interaction.
 - Using Type-III sums of squares with default treatment contrasts in
   unbalanced designs; the output depends on the contrast coding.
 - Ignoring unequal cell sizes when reading an ANOVA table.

@@ -36,9 +36,10 @@ Pairwise meta-analysis (W4 S2).
 
 ## Background
 
-Network meta-analysis extends pairwise meta-analysis to more than two
-treatments by combining direct comparisons (from head-to-head trials)
-with indirect comparisons (inferred through a shared comparator). The
+In network meta-analysis, more than two treatments can be compared by
+extending pairwise meta-analysis to combine direct evidence from
+head-to-head trials with indirect evidence obtained via a shared
+comparator. The
 central assumption is *transitivity*: the studies compared indirectly
 are exchangeable — no moderator distinguishes them in a way that
 systematically shifts the effect. The statistical analogue,
@@ -129,7 +130,7 @@ as "best by pairwise CI".
 
 ## Common pitfalls
 
-- Treating SUCRA as if it were the effect size.
+- Interpreting SUCRA as an effect size.
 - Ignoring the transitivity assumption because the output compiled.
 - Mixing direct and indirect evidence without quantifying inconsistency.
 

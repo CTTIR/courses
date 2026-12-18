@@ -1,0 +1,150 @@
+---
+title: "Week 1, Session 2 — Evaluate extraction against a held-out reference"
+subtitle: "Course 10 · Responsible research tools"
+date: "2026-12-18"
+date-modified: "2026-12-18"
+description: "Which instruction would you choose when missing a relevant record costs more than reviewing an extra one?"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    code-overflow: wrap
+    date-format: "YYYY-MM-DD"
+  revealjs:
+    output-file: "lab_week1_session2_slides.html"
+    theme: [default, ../../assets/slides.scss]
+    slide-number: c/t
+    scrollable: true
+    progress: true
+    transition: none
+    preview-links: auto
+---
+
+## Which instruction would you choose when missing a relevant record costs more than reviewing an extra one?
+
+For this assessment, use twelve fictitious documents with previously established relevance labels. Two columns contain candidate decisions from hypothetical instructions. These are stored examples for evaluating a process. No remote model is contacted and the figures cannot be used to rank real products.
+
+## Design the comparison
+
+Construct a confusion table for each instruction and identify the positive class before calling any metric function. Recall divides the true positives by the number of relevant records. Precision divides them by the number selected for review. Decide which error matters most for this stage of the workflow. A broad first screening and a final inclusion decision usually have different requirements.
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<figure class="example-lab" aria-label="Evaluate extraction against a held-out reference">
+<h3>Explore the comparison</h3>
+<img class="example-static" src="../examples/lab_week1_session2/figure.png" alt="Recall, Precision, Errors by Instruction. The complete data table follows.">
+<details><summary>Results table · 2 rows</summary>
+<div class="example-table" tabindex="0" role="region" aria-label="Comparison values"><table><thead><tr><th scope="col">Instruction</th><th scope="col">Recall</th><th scope="col">Precision</th><th scope="col">Errors</th></tr></thead><tbody><tr><th scope="row">First</th><td>0.666667</td><td>0.8</td><td>3</td></tr><tr><th scope="row">Second</th><td>1</td><td>0.75</td><td>2</td></tr></tbody></table></div></details>
+<div class="example-links"><a href="../code/lab_week1_session2.R" download>R script</a><a href="../examples/lab_week1_session2/data.csv" download>Input CSV</a><a href="../examples/lab_week1_session2/table.csv" download>Results CSV</a><a href="../examples/lab_week1_session2/figure.png" download>Figure PNG</a></div>
+</figure>
+```
+
+:::
+
+::: {.content-visible when-format="revealjs"}
+
+## Inspect the data
+
+![Recall, Precision, Errors by Instruction](../examples/lab_week1_session2/figure.png){height=440}
+
+:::
+
+## Interpret the result
+
+The first instruction recovers four of the six relevant documents. Its precision is 0.8. The second recovers all six but also includes two irrelevant documents. Precision falls to 0.75. This change may be acceptable if every selected document receives human review. The small example gives little information about performance in a different collection.
+
+## Change one assumption
+
+Compare the explicit calculation with yardstick and inspect the records on which the instructions disagree. Develop candidate wording using a separate set of examples. Freeze the wording, selection rule and reference labels before using an untouched assessment sample. If output generation is stochastic, quantify variation over repeated runs as well as over records.
+
+::: {.content-visible when-format="html"}
+
+## Peer review exercise
+
+Distinguish records missed during screening from those incorrectly included. Attach a short reason to each error and identify a rule that could address several of them. Set these records aside as development examples. Before claiming that the rule improves performance, plan a new comparison on records that played no part in writing the rule.
+
+## Two candidate instructions
+
+Use the following fictional records to rehearse the distinction between an explicit statement and an inference.
+
+| Record | Text | Reference |
+|---|---|---|
+| A | Two independent readings were recorded. | Include |
+| B | A second reading was planned. | Exclude |
+| C | Two readings came from the same unit. | Exclude |
+
+The first instruction requests every record mentioning two readings. The second requires an explicit statement that completed readings were independent. Define the reference rule before inspecting either output. Discuss why the supplied twelve-row numerical exercise represents a separate held-out set.
+
+## Reproduce the calculation
+
+Run the script in a new working directory to save the input records, the comparison table and the figure. The main calculation runs independently of the optional extension, for which the required packages are listed in the final block.
+
+```r
+set.seed(2102)
+dat <- data.frame(id=sprintf("D%02d",1:12),
+                  reference=c(1,1,0,1,0,0,1,1,0,1,0,0),
+                  first=c(1,0,0,1,0,1,1,0,0,1,0,0),
+                  second=c(1,1,1,1,0,0,1,1,0,1,1,0))
+score <- function(pred) {
+ gold <- dat$reference
+ tp <- sum(pred==1 & gold==1)
+ c(Recall=tp/sum(gold),Precision=tp/sum(pred),Errors=sum(pred!=gold))
+}
+tab <- data.frame(Instruction=c("First","Second"),
+                  rbind(score(dat$first),score(dat$second)))
+print(subset(dat,first!=second))
+stopifnot(all(tab$Recall<=1))
+
+stopifnot(nrow(tab)>1,all(is.finite(as.matrix(tab[-1]))))
+print(tab,row.names=FALSE,digits=5)
+
+write.csv(dat, "data.csv", row.names = FALSE)
+write.csv(tab, "table.csv", row.names = FALSE)
+draw_panels <- function(t) {
+  cols <- c("#006F73", "#9B4431", "#494E9D", "#764170")
+  old <- par(mfrow = c(ncol(t) - 1, 1), mar = c(3, 5, 2, 1),
+             las = 1, fg = "#21434A", col.axis = "#21434A")
+  on.exit(par(old))
+  rows <- seq_len(nrow(t))
+  ticks <- unique(round(seq(1, nrow(t), length.out = min(7, nrow(t)))))
+  for (j in seq_len(ncol(t) - 1)) {
+    y <- t[[j + 1]]
+    plot(rows, y, type = "n", xlab = "", ylab = "", xaxt = "n",
+         bty = "n", ylim = range(c(0, y)))
+    abline(h = axTicks(2), col = "#DFE9E9")
+    axis(1, at = ticks, labels = t[[1]][ticks], tick = FALSE)
+    segments(rows, 0, rows, y, col = cols[j], lwd = 2)
+    points(rows, y, pch = 19, cex = 1.3, col = cols[j])
+    title(main = names(t)[j + 1], adj = 0, col.main = cols[j])
+  }
+}
+png("figure.png", width = 1120, height = 340 * (ncol(tab) - 1),
+    res = 130, bg = "white")
+draw_panels(tab)
+dev.off()
+
+# Optional cross-check or extension in a separate package environment.
+needed <- c("yardstick")
+if (all(vapply(needed,requireNamespace,logical(1),quietly=TRUE))) {
+  gold <- factor(dat$reference,levels=0:1)
+  second <- factor(dat$second,levels=0:1)
+  recall <- yardstick::sens_vec(gold,second,event_level="second")
+  stopifnot(abs(recall-tab$Recall[2])<1e-10)
+} else {
+  message("Optional extension skipped. Packages needed: ",paste(needed,collapse=", "))
+}
+```
+
+:::
+
+## Hand-in
+
+Submit the two confusion tables, a decision justified by the costs of errors and a plan for blinded review of disagreements. Record how a repeated document would be kept out of both development and assessment sets.
+
+## Continue
+
+- [NIST Generative Artificial Intelligence Profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence)
+
+[Course 10](../index.qmd) · [Schedule](../schedule.qmd) · [R script](../code/lab_week1_session2.R) · [Next session](lab_week1_session3.qmd)

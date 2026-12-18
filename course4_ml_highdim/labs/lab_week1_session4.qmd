@@ -39,8 +39,9 @@ PCA from Session 3; distance and linkage from Course 1.
 
 ## Background
 
-Clustering is a search for structure in unlabelled data, and unlike
-classification it has no gold standard. Any algorithm will return a
+Clustering is used to identify structure in unlabelled data. In contrast to
+classification, no reference classification is available. Any algorithm
+will return a
 partition if asked to, and the partitions it returns depend on
 assumptions about what a cluster is. K-means assumes roughly spherical,
 equal-variance clusters and needs k in advance. Hierarchical clustering
@@ -149,8 +150,8 @@ resamples to quantify stability if time.
 
 ## Common pitfalls
 
-- Treating k-means output as ground truth; it is an optimisation answer
-  given k.
+- Treating the partition obtained by k-means as ground truth. The partition is
+  the result of an optimisation for a specified k.
 - Running hierarchical clustering on a very large dataset without
   noting the O(n²) memory cost.
 - Testing post-hoc differences between clusters with the same data

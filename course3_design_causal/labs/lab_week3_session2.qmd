@@ -39,8 +39,8 @@ Course 2 survival analysis.
 
 ## Background
 
-Competing risks are events that preclude the event of interest:
-death from cancer competes with death from other causes. Kaplan-
+A competing event precludes the occurrence of the event of interest. For
+example, death from cancer competes with death from other causes. Kaplan-
 Meier treats the competing event as censoring, which is wrong when
 the censoring is informative. Cumulative incidence functions (CIFs)
 give the probability that the event of interest has occurred by
@@ -180,8 +180,8 @@ The most common reviewer comment on competing-risks papers is
 
 ## Common pitfalls
 
-- Reporting 1 − KM as the cumulative incidence in the presence of
-  competing risks.
+- Interpreting 1 − KM as the cumulative incidence in the presence of competing
+  risks.
 - Using Fine-Gray when the question is aetiological.
 - Reporting both cause-specific and Fine-Gray hazard ratios without
   distinguishing them.

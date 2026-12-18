@@ -16,7 +16,7 @@ execute: {echo: true, warning: false, message: false}
 | MAR  | missingness depends on **observed** data | biased, imputation helps |
 | MNAR | missingness depends on **unobserved** values | imputation under model only |
 
-Test is impossible without assumptions — reason about the mechanism.
+Testing requires assumptions about the underlying mechanism. Consider which mechanism is plausible.
 
 ## Multiple imputation with `mice`
 

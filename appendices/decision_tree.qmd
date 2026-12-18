@@ -9,14 +9,13 @@ APPENDIX · DECISION TREE
 :::
 # Decision tree: which method?
 ::: {.lead}
-A branching guide from what you are asking to the lab that shows you
-how to answer it.
+Use the research question to identify the lab that addresses it.
 :::
 :::
 
-The tree below is not a substitute for thinking; it is a scaffold for
-thinking. Start from your scientific question, follow the branches, and
-land on a lab. Every leaf links into the curriculum.
+The decision tree guides the selection of a method. Start with the
+scientific question and follow the branches to the corresponding lab.
+Assess whether the method is appropriate for the study.
 
 ```{mermaid}
 flowchart TD

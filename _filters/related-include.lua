@@ -20,6 +20,12 @@ local DIR_TO_COURSE = {
   course1_foundations  = "course1",
   course2_regression   = "course2",
   course3_design_causal= "course3",
+  course5_visualisation = "course5",
+  course6_phenoloom = "course6",
+  course7_hyperloom = "course7",
+  course8_dicom = "course8",
+  course9_environments = "course9",
+  course10_responsible_tools = "course10",
   course4_ml_highdim   = "course4",
 }
 
@@ -27,7 +33,7 @@ local function detect_partial(input_file)
   if not input_file then return nil end
   local p = input_file:gsub("\\", "/")
   -- <course-dir>/labs/<stem>.qmd
-  local cdir, stem = p:match("(course%d_[%w_]+)/labs/([^/]+)%.qmd$")
+  local cdir, stem = p:match("(course%d+_[%w_]+)/labs/([^/]+)%.qmd$")
   if not cdir or not stem then return nil end
   local cslug = DIR_TO_COURSE[cdir]
   if not cslug then return nil end

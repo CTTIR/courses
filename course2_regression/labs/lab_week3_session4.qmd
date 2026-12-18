@@ -39,9 +39,9 @@ Week 3 Session 1 on logistic regression.
 
 ## Background
 
-Counts with a known exposure are the natural habitat of the Poisson
-GLM: number of events per person-year, per square metre, per trap
-night. The canonical link is the log, so the exponentiated coefficient
+The Poisson GLM is commonly used to analyse event counts for a known
+exposure, for example per person-year, per square metre or per trap night.
+The canonical link is the log, so the exponentiated coefficient
 is an incidence rate ratio. Exposure enters the model as an offset —
 a term with a fixed coefficient of 1 on the log scale.
 
@@ -136,7 +136,7 @@ dispersion is above 1.2 or so; it will very rarely hurt.
 
 ## Common pitfalls
 
-- Forgetting the offset when denominators vary.
+- Omitting the offset despite differences in the denominators.
 - Using Poisson when overdispersion is present.
 - Reporting the rate ratio without an interval.
 

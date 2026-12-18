@@ -1,0 +1,146 @@
+---
+title: "Week 1, Session 5 — Review changes and document scientific responsibility"
+subtitle: "Course 10 · Responsible research tools"
+date: "2026-12-18"
+date-modified: "2026-12-18"
+description: "When does a revised research assistant workflow deserve a new evaluation?"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-copy: true
+    code-overflow: wrap
+    date-format: "YYYY-MM-DD"
+  revealjs:
+    output-file: "lab_week1_session5_slides.html"
+    theme: [default, ../../assets/slides.scss]
+    slide-number: c/t
+    scrollable: true
+    progress: true
+    transition: none
+    preview-links: auto
+---
+
+## When does a revised research assistant workflow deserve a new evaluation?
+
+Following a tool update, the output can differ despite identical visible instructions. Maintain a versioned record of the task, tool and settings, the permitted inputs, the evaluation examples and the acceptance rule. A comparison is interpretable only if reviewers assess comparable material by the same criteria.
+
+## Design the comparison
+
+Two reviewers independently classify four invented tasks for each of two versions. Match the ratings by task and version. Check that the join produces one pair of ratings for every intended case. Then separate agreement into cases where both accept and cases where both reject. An improvement in acceptance is a different observation from an improvement in agreement.
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<figure class="example-lab" aria-label="Review changes and document scientific responsibility">
+<h3>Explore the comparison</h3>
+<img class="example-static" src="../examples/lab_week1_session5/figure.png" alt="Agreement, BothPass, BothFail by Version. The complete data table follows.">
+<details><summary>Results table · 2 rows</summary>
+<div class="example-table" tabindex="0" role="region" aria-label="Comparison values"><table><thead><tr><th scope="col">Version</th><th scope="col">Agreement</th><th scope="col">BothPass</th><th scope="col">BothFail</th></tr></thead><tbody><tr><th scope="row">1</th><td>0.75</td><td>0.5</td><td>0.25</td></tr><tr><th scope="row">2</th><td>0.75</td><td>0.75</td><td>0</td></tr></tbody></table></div></details>
+<div class="example-links"><a href="../code/lab_week1_session5.R" download>R script</a><a href="../examples/lab_week1_session5/data.csv" download>Input CSV</a><a href="../examples/lab_week1_session5/table.csv" download>Results CSV</a><a href="../examples/lab_week1_session5/figure.png" download>Figure PNG</a></div>
+</figure>
+```
+
+:::
+
+::: {.content-visible when-format="revealjs"}
+
+## Inspect the data
+
+![Agreement, BothPass, BothFail by Version](../examples/lab_week1_session5/figure.png){height=440}
+
+:::
+
+## Interpret the result
+
+Both versions show agreement on three of four tasks. In the first version the reviewers jointly accept half the cases and jointly reject one quarter. In the second they jointly accept three quarters and never jointly reject. Identical agreement can mask a change in the balance of decisions. With four tasks, a single rating changes the reported proportion substantially.
+
+## Change one assumption
+
+Inspect disagreements without revealing one reviewer's rating to the other in advance. Use the optional agreement calculation to discuss the role of marginal frequencies. Record corrections and the reasons for any override. Before communicating results check the current rules of the journal or institution for disclosure of the tool, purpose and verification process. Responsibility for scientific claims stays with the researchers.
+
+::: {.content-visible when-format="html"}
+
+## Peer review exercise
+
+Ask two reviewers to assess the same small set independently. Compare their reasons before disclosing the overall agreement. A shared error contributes to agreement. Use one disputed case and one case both reviewers accepted to illustrate why the final author needs an independent reference. Preserve the final decision and the evidence that changed it.
+
+## Close the review
+
+| Record | Minimum useful detail |
+|---|---|
+| Intended task | Inputs, limits, workflow stage and accountable researcher |
+| Execution | Tool identifier, version, date, instructions and relevant settings |
+| Evaluation | Reference set, disagreements, corrections and unresolved cases |
+| Use in the study | Which decisions changed, where evidence is retained and who signed off |
+
+For a hypothetical report, draft separate sentences for the task, validation and remaining limitations. Reconcile the description with the actual record of use and the receiving venue's current requirements. Never infer that a disclosure by itself makes an otherwise impermissible use acceptable.
+
+## Reproduce the calculation
+
+Run the script in a new working directory to save the input records, the comparison table and the figure. The main calculation runs independently of the optional extension, for which the required packages are listed in the final block.
+
+```r
+set.seed(2105)
+dat <- expand.grid(task=1:4,reviewer=c("A","B"),version=c(1,2))
+dat$pass <- c(1,1,0,1, 1,0,0,1, 1,1,1,1, 1,1,0,1)
+a <- subset(dat,reviewer=="A")
+b <- subset(dat,reviewer=="B")
+pair <- merge(a,b,by=c("task","version"),suffixes=c("A","B"))
+stopifnot(nrow(pair)==8,!anyDuplicated(pair[c("task","version")]))
+tab <- do.call(rbind,lapply(split(pair,pair$version),function(z)
+ data.frame(Version=z$version[1],Agreement=mean(z$passA==z$passB),
+            BothPass=mean(z$passA==1 & z$passB==1),
+            BothFail=mean(z$passA==0 & z$passB==0))))
+print(subset(pair,passA!=passB))
+
+stopifnot(nrow(tab)>1,all(is.finite(as.matrix(tab[-1]))))
+print(tab,row.names=FALSE,digits=5)
+
+write.csv(dat, "data.csv", row.names = FALSE)
+write.csv(tab, "table.csv", row.names = FALSE)
+draw_panels <- function(t) {
+  cols <- c("#006F73", "#9B4431", "#494E9D", "#764170")
+  old <- par(mfrow = c(ncol(t) - 1, 1), mar = c(3, 5, 2, 1),
+             las = 1, fg = "#21434A", col.axis = "#21434A")
+  on.exit(par(old))
+  rows <- seq_len(nrow(t))
+  ticks <- unique(round(seq(1, nrow(t), length.out = min(7, nrow(t)))))
+  for (j in seq_len(ncol(t) - 1)) {
+    y <- t[[j + 1]]
+    plot(rows, y, type = "n", xlab = "", ylab = "", xaxt = "n",
+         bty = "n", ylim = range(c(0, y)))
+    abline(h = axTicks(2), col = "#DFE9E9")
+    axis(1, at = ticks, labels = t[[1]][ticks], tick = FALSE)
+    segments(rows, 0, rows, y, col = cols[j], lwd = 2)
+    points(rows, y, pch = 19, cex = 1.3, col = cols[j])
+    title(main = names(t)[j + 1], adj = 0, col.main = cols[j])
+  }
+}
+png("figure.png", width = 1120, height = 340 * (ncol(tab) - 1),
+    res = 130, bg = "white")
+draw_panels(tab)
+dev.off()
+
+# Optional cross-check or extension in a separate package environment.
+needed <- c("irr")
+if (all(vapply(needed,requireNamespace,logical(1),quietly=TRUE))) {
+  for (z in split(pair,pair$version)) {
+   print(irr::kappa2(z[c("passA","passB")]))
+  }
+} else {
+  message("Optional extension skipped. Packages needed: ",paste(needed,collapse=", "))
+}
+```
+
+:::
+
+## Hand-in
+
+Complete the week's dossier with a version comparison, unresolved cases, a repeatable evaluation protocol and a disclosure draft for a hypothetical project. Distinguish writing support from any use that influenced data selection, analysis or interpretation.
+
+## Continue
+
+- [ICMJE recommendations on use by authors](https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html)
+
+[Course 10](../index.qmd) · [Schedule](../schedule.qmd) · [R script](../code/lab_week1_session5.R) · [Review the week](../../cheatsheets/course10_responsible_tools/cheat_week1.qmd)

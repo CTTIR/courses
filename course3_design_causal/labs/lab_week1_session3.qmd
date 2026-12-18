@@ -39,7 +39,7 @@ Course 1 inference and Course 2 confidence intervals.
 
 ## Background
 
-A superiority trial asks whether a new treatment beats the
+A superiority trial assesses whether a new treatment is superior to the
 comparator. A non-inferiority (NI) trial asks whether the new
 treatment is *not worse than* the comparator by more than a
 pre-specified margin (often called Δ). An equivalence trial asks
@@ -160,7 +160,7 @@ A common exam trap is to confuse "fails to reject superiority" with
 
 ## Common pitfalls
 
-- Picking the NI margin after seeing the data.
+- Selecting the NI margin after inspecting the data.
 - Using a two-sided superiority test and claiming non-inferiority.
 - Running an "interim look" without a pre-specified spending rule.
 - Treating equivalence and non-inferiority as interchangeable.

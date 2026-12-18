@@ -40,7 +40,7 @@ Week 3 Session 1 on logistic regression.
 
 ## Background
 
-A risk prediction model should do three things well: separate events
+Three aspects are relevant when evaluating a risk prediction model. The model should separate events
 from non-events (discrimination), produce predicted probabilities that
 match observed frequencies (calibration), and balance both in a single
 summary of overall performance (the Brier score). A model can have
@@ -153,7 +153,7 @@ using the predicted probability as a risk need calibration too.
 
 ## Common pitfalls
 
-- Reporting AUC on the training set without cross-validation.
+- Reporting the AUC obtained in the training data without cross-validation.
 - Using accuracy at a 0.5 threshold when the prevalence is not 0.5.
 - Treating a single deciles-calibration plot as a formal test.
 

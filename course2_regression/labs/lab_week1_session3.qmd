@@ -37,16 +37,15 @@ Sessions 1 and 2 of this week.
 
 ## Background
 
-Multiple regression is the standard way to estimate the effect of one
-predictor while holding others constant. The word *holding* is doing a
-lot of work: the adjusted coefficient is the effect conditional on the
-other variables in the model, not the effect one would observe in a
-new study that intervened on them. Confounding, mediation, and
-collider bias all pivot on which covariates are in the model. The
-statistics textbook cannot answer that question; the subject-matter
-science must.
+In multiple regression, the effect of one predictor is estimated while
+*holding* the remaining predictors constant. The adjusted coefficient
+therefore describes a conditional effect given the other variables in the
+model. It does not describe the effect of an intervention on these
+variables in a new study. Confounding, mediation, and
+collider bias all pivot on which covariates are in the model. The choice of
+covariates requires knowledge of the underlying subject matter.
 
-Interactions complicate this picture. When two predictors interact, the
+The interpretation also depends on the presence of interactions. When two predictors interact, the
 effect of one depends on the level of the other, and the main-effect
 coefficient becomes the effect when the interacting variable is zero.
 Centring continuous predictors before fitting an interaction restores
@@ -153,8 +152,8 @@ that centring is a small habit with a large readability payoff.
 
 ## Common pitfalls
 
-- Reading an adjusted coefficient as a population-level causal effect
-  without thinking about what the adjustment set represents.
+- Interpreting an adjusted coefficient as a population-level causal effect
+  without considering the variables included in the adjustment set.
 - Fitting an interaction without centring and then trying to interpret
   the main effects.
 - Dropping covariates that look non-significant one at a time.

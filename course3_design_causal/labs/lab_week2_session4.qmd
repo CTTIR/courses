@@ -41,9 +41,9 @@ regression.
 
 ## Background
 
-For binary outcomes in clustered data, the two standard approaches
-are generalised linear mixed models (GLMM) and generalised
-estimating equations (GEE). A GLMM is a random-effects model on the
+Binary outcomes in clustered data are commonly analysed using generalised
+linear mixed models (GLMM) or generalised estimating equations (GEE). A
+GLMM is a random-effects model on the
 link scale; its fixed-effect coefficients are conditional on the
 random effect and describe subject-specific effects. A GEE fits a
 marginal model using a working correlation structure; its
@@ -154,8 +154,7 @@ errors are robust.
 
 ## Common pitfalls
 
-- Comparing GLMM and GEE coefficients as if they estimate the same
-  thing.
+- Comparing GLMM and GEE coefficients as estimates of the same quantity.
 - Using a working independence structure in GEE when clusters are
   large and treatment is heterogeneous within them.
 - Ignoring overdispersion in a count GLMM by assuming Poisson when

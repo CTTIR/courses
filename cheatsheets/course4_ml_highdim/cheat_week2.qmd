@@ -51,7 +51,7 @@ nn <- nn_sequential(
 opt <- optim_adam(nn$parameters)
 ```
 
-On small biomedical tabular data, boosted trees usually beat NN. Use
+For small tabular biomedical datasets, boosted trees usually outperform NN. Use
 NN when you need end-to-end training with images, sequences, or text.
 
 ## tidymodels pipeline

@@ -39,8 +39,8 @@ Session 3 (DAGs). Course 2 logistic regression.
 
 ## Background
 
-The propensity score is the probability of being treated given
-covariates. Under the assumptions of conditional exchangeability
+The propensity score is the probability of receiving treatment conditional
+on the covariates. Under the assumptions of conditional exchangeability
 and positivity, conditioning on the propensity score yields an
 unbiased estimate of the average treatment effect. Matching and
 inverse-probability-of-treatment weighting are two ways to do that
@@ -159,8 +159,8 @@ estimate.
 
 ## Common pitfalls
 
-- Matching with replacement without adjusting inference for the
-  repeated use of controls.
+- Matching with replacement without accounting for repeated use of the same
+  controls in the statistical inference.
 - Reporting only the *p*-value for the treatment effect in the
   weighted model without a sandwich or bootstrap standard error.
 - Ignoring extreme weights.

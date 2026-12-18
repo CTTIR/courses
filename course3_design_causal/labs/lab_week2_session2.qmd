@@ -38,9 +38,9 @@ Session 1 of this week (MCAR/MAR/MNAR).
 
 ## Background
 
-Multiple imputation (MI) replaces each missing value with several
-plausible values drawn from a predictive distribution, producing *m*
-completed datasets. Each completed dataset is analysed separately;
+In multiple imputation (MI), plausible values for each missing observation
+are drawn from a predictive distribution to obtain *m* completed datasets.
+Each completed dataset is analysed separately;
 the results are pooled using Rubin's rules so that the standard
 errors reflect both the within-imputation uncertainty (ordinary
 sampling variance) and the between-imputation uncertainty (the
@@ -140,8 +140,8 @@ MNAR". It does not.
 
 ## Common pitfalls
 
-- Imputing the outcome separately from the covariates with
-  incompatible models.
+- Using incompatible models to impute the outcome and the covariates
+  separately.
 - Using *m* = 5 when the fraction of missing information is high.
 - Pooling means or SDs by hand instead of `pool()`.
 - Dropping the outcome from the imputation model because it "feels

@@ -40,8 +40,7 @@ from Course 2.
 
 ## Background
 
-`brms` is an interface that translates R formulas into Stan programs
-and runs Hamiltonian Monte Carlo to draw from the posterior. It is
+The `brms` interface translates R formulas into Stan programs and uses Hamiltonian Monte Carlo to sample from the posterior distribution. It is
 particularly strong for multilevel (hierarchical) models, where the
 benefits of Bayesian computation — full posterior uncertainty, proper
 propagation into predictions — show up most clearly.
@@ -168,8 +167,8 @@ values above 0.7 on many observations invalidate the comparison.
 
 ## Common pitfalls
 
-- Fitting a flat prior in a small-sample hierarchical model and getting
-  a divergent posterior on variance components.
+- Using a flat prior in a hierarchical model with a small sample and obtaining
+  a divergent posterior for the variance components.
 - Comparing LOO elpd differences smaller than about 4 SE without
   noting the uncertainty.
 - Forgetting to scale continuous predictors; default priors assume

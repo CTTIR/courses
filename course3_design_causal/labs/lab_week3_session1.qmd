@@ -38,9 +38,9 @@ Course 2 survival basics; `coxph` syntax.
 
 ## Background
 
-Immortal-time bias arises when a period during which the outcome
-cannot occur (by definition of the exposure) is misclassified as
-follow-up for one of the exposure groups. A classic example: "users
+By definition of the exposure, the outcome cannot occur during a specific
+period. Misclassifying this period as follow-up for one of the exposure
+groups gives rise to immortal-time bias. A classic example: "users
 of drug X" are defined as anyone who ever received a prescription;
 these people must by definition have survived until their first
 prescription, and if you start their follow-up at baseline rather
@@ -171,8 +171,8 @@ follow-up" is suspiciously longer in the exposed group.
 
 ## Common pitfalls
 
-- Defining exposure over the whole follow-up based on events that
-  occur during it.
+- Assigning exposure status for the entire follow-up on the basis of events
+  occurring during follow-up.
 - Picking a landmark time after visually inspecting event curves.
 - Conditioning on a post-baseline mediator via a time-dependent
   covariate and still calling it a total effect.

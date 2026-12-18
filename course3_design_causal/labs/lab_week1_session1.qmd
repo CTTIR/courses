@@ -40,8 +40,9 @@ tibbles and `glm()`.
 
 ## Background
 
-Observational designs differ primarily in how participants enter the
-study and when the outcome is measured relative to the exposure. In a
+Participant selection and the timing of outcome assessment relative to
+exposure are the principal distinctions between observational study
+designs. In a
 cohort we sample on exposure and wait; in a case-control we sample on
 the outcome and look back; in a cross-sectional we sample once and
 measure everything together. The choice is driven by how common the
@@ -178,8 +179,8 @@ slides.
 
 ## Common pitfalls
 
-- Treating a cross-sectional association as evidence of a causal
-  effect when temporality is unknown.
+- Inferring a causal effect from a cross-sectional association when the
+  temporal sequence is unknown.
 - Reporting an odds ratio as a risk ratio when the outcome is
   common.
 - Drawing controls from a different population than the cases.

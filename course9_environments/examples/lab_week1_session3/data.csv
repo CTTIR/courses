@@ -1,0 +1,5 @@
+"service","expected","published","needsKey","granted"
+"web",1,1,0,0
+"analysis",0,0,0,1
+"database",0,1,1,1
+"backup",0,0,1,1

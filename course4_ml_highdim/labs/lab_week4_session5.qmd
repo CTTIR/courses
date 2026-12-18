@@ -39,8 +39,8 @@ Session 3).
 
 ## Background
 
-TRIPOD-AI extends the original TRIPOD statement to cover machine-
-learning prediction models. It asks authors to describe the data
+TRIPOD-AI extends the original TRIPOD statement to prediction models
+developed using machine learning. It asks authors to describe the data
 source, the participants, the outcome, the predictors, sample size
 and missing data, the model specification and its hyperparameter
 tuning, the performance on internal and external data, and the
@@ -190,8 +190,8 @@ appropriate governance.
 
 ## Common pitfalls
 
-- Reporting overall metrics and stopping; fairness gaps are only
-  visible after stratification.
+- Reporting only overall performance measures. Disparities in fairness are
+  only apparent after stratification.
 - Using `targets` as a static pipeline and not updating the DAG when
   inputs change.
 - Treating TRIPOD-AI as a post-hoc checklist rather than a planning

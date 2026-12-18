@@ -40,8 +40,8 @@ UMAP from Week 1 Session 5; RNA-seq from Session 1.
 
 ## Background
 
-Single-cell RNA-seq measures gene expression in thousands of cells
-simultaneously, producing a sparse, noisy, zero-inflated matrix.
+Simultaneous measurement of gene expression in thousands of cells by
+single-cell RNA-seq yields a sparse, noisy, zero-inflated matrix.
 Clustering and cell-type annotation are exploratory steps that require
 a chain of careful preprocessing: drop empty droplets, normalise
 library size, select variable genes, reduce to principal components,
@@ -163,7 +163,7 @@ classic mistake.
 
 ## Common pitfalls
 
-- Clustering before QC; apoptotic cells and empty droplets cluster
+- Clustering before QC, with apoptotic cells and empty droplets clustering
   together.
 - Forgetting that UMAP distances are not biological distances.
 - Using marker genes from a tutorial on a different tissue for

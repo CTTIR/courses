@@ -1,0 +1,34 @@
+---
+title: "Course 3 · Week 5 — Design & Causal"
+subtitle: "Core curriculum · Practical checklist"
+author: "R. Heller"
+format:
+  html: {toc: true, toc-depth: 2, page-layout: full}
+  typst: {papersize: a4, margin: {x: 1.8cm, y: 1.7cm}, fontsize: 10pt}
+---
+
+Specify the target effect, candidate sample sizes and handling of missing observations in a one-page analysis plan. Include a reproducible figure.
+
+## 1 · Define the estimand and identify the independent unit
+
+Hand in the estimand, the signed difference, an identifier check and a rule for a pair with a missing second observation.
+
+## 2 · Plan power and verify the integer solution
+
+Submit three planning scenarios with their units, sizes, achieved power and a short justification of the smallest effect worth detecting.
+
+## 3 · Plan recruitment for incomplete observations
+
+Deliver the shaded event definition, a table of joint probabilities and a contingency rule. Add a separate paragraph on why a larger sample cannot resolve informative dropout by itself.
+
+## 4 · Execute and check a prespecified comparison
+
+Provide the planned result and the sensitivity analysis side by side. Give the estimate in its original units and describe which differences remain compatible with the observations.
+
+## 5 · Report planned contrasts and their uncertainty
+
+Combine the week's estimand, recruitment calculation, analysis code and figure into a one-page plan and a reproducible report. Mark any departures from the plan explicitly.
+
+## Tools
+
+inferguidR, infercalcR, infereportR, pwr, broom and ggplot2.
