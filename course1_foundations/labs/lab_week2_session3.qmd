@@ -200,6 +200,25 @@ on the curve is the "right" one — the right one depends on the
 relative cost of a false positive vs. a false negative.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Update odds after a negative test" appearance="simple" icon=false}
+In a simulated validation set, a test has sensitivity 0.80 and specificity 0.90. Start with a pretest probability of 0.30. Compute the negative likelihood ratio and update the probability. Which assumption lets you apply that ratio in a second setting?
+
+<details>
+<summary>Show the worked answer</summary>
+
+A negative result occurs with probability 0.20 in cases and 0.90 in controls. Multiply pretest odds of 3/7 by 2/9. Converting the resulting odds of 2/21 gives a probability of 2/23. Transfer requires sufficiently similar conditional test behaviour, including the case mix within each outcome group.
+
+Check in R with `plogis(qlogis(0.30) + log((1-0.80)/0.90))`.
+
+The revised probability is about 8.7%.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Reporting sensitivity and specificity at a single cutoff as fixed test

@@ -181,6 +181,25 @@ If time, show that a random filter gives noise; the task of training
 is to learn filters that respond to salient features.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Trace overlap between sequence windows" appearance="simple" icon=false}
+A recording has samples numbered 1 to 12. A training window covers samples 1 through 8 and a test window covers 5 through 12. Their file names differ. How much of the test window has already appeared in training? Design a split for generalisation to new recordings.
+
+<details>
+<summary>Show the worked answer</summary>
+
+The two windows share samples 5 through 8. Assign entire recordings to partitions before constructing windows. If multiple recordings come from one person and the target is a new person, split by person first. Keep the source identifier and start and end times for the overlap audit.
+
+Check in R with `length(intersect(1:8,5:12))/length(5:12)`.
+
+Four of eight test samples overlap training. A different file name gives no guarantee of independence.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Applying a CNN to tabular data without exploiting its inductive bias towards locality.

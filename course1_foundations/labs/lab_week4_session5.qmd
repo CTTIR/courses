@@ -181,6 +181,25 @@ Build the habit early: no results paragraph without an interval; no
 interval without an effect size; no effect size without units.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Budget for incomplete follow-up" appearance="simple" icon=false}
+A planning calculation calls for 64 analysable observations per arm. The expected retention proportions are 0.80 and 0.90. How many should you enrol if recruitment can differ by arm? Which values should the Quarto report expose as assumptions?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Divide the target in each arm by its own retention fraction and round up. Preserve the analysable target, the two retention assumptions and the rounding rule as report inputs. For a required equal allocation, use the larger enrolment target in both groups. Actual retention will still vary.
+
+Check in R with `ceiling(64 / c(.80,.90))`.
+
+The unequal targets are 80 and 72. Equal enrolment would require 80 per arm under this planning rule.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Using a standardised effect size for sample size planning without assessing

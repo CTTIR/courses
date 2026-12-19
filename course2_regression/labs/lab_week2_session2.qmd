@@ -127,6 +127,25 @@ lines are not parallel, the main-effect column in the ANOVA table
 is only a summary, not the headline.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Read the interaction in a table of four means" appearance="simple" icon=false}
+At low workload the mean completion times for tools A and B are 14 and 10 minutes. At high workload they are 22 and 23. Compute B minus A at each workload and the change in that difference. What does a single average tool effect conceal?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Under low workload B saves four minutes. Under high workload B takes one minute longer. Subtract the low-workload contrast from the high-workload contrast. Draw the two lines and report uncertainty for each comparison before concluding that performance reverses in the population.
+
+Check in R with `c(low=10-14, high=23-22, interaction=(23-22)-(10-14))`.
+
+The interaction is five minutes. Averaging the contrasts equally gives −1.5 minutes and hides the reversal.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Reporting the main effects before assessing the interaction.

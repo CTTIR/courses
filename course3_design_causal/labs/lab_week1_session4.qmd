@@ -163,6 +163,25 @@ and one narrow, is usually the clearest way to convey
 pseudoreplication to a wet-lab audience.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Locate the independent replication" appearance="simple" icon=false}
+A measurement comparison uses six reference objects. Each object is measured on two instruments, with four technical repeats on each instrument. A plot displays 48 points. What should the error bars on the mean instrument difference represent?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Average the four repeat readings for each object and instrument. Subtract the means within object. For generalisation to similar objects, estimate uncertainty across the six differences. Retain the individual readings for a separate check of repeatability. Randomise the order of instruments to reduce drift as an explanation.
+
+Check in R with `c(raw = 6*2*4, pairs = 6, paired_df = 6-1)`.
+
+A paired t interval for the six independent differences uses five degrees of freedom.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Treating individual wells, sections or reads as independent samples.

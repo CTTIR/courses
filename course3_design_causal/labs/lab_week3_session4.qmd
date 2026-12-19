@@ -157,6 +157,25 @@ necessary but not sufficient condition for an unbiased effect
 estimate.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Locate the observation driving a weighted estimate" appearance="simple" icon=false}
+Three exposed records have propensity scores 0.05, 0.50 and 0.80. Calculate their unstabilised inverse probability weights. What fraction of the total exposed weight belongs to the first record? Which diagnostic should precede a decision to trim?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Take the reciprocal of each exposed probability. The first observation represents many similar records under the weighting model. Compare score distributions across exposure groups and inspect balance and effective sample size. Trimming may change the population represented, so describe any restriction and repeat the balance checks.
+
+Check in R with `(1/.05)/sum(1/c(.05,.50,.80))`.
+
+The weights are 20, 2 and 1.25. The first record carries about 86% of their total.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Matching with replacement without accounting for repeated use of the same

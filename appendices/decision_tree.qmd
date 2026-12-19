@@ -110,3 +110,22 @@ The first branch is always about the shape of your question: *comparison*,
   [Course 3 W3 S3](../course3_design_causal/labs/lab_week3_session3.qmd).
 - **Non-randomised treatment:** propensity scores or IPTW. [Course 3 W3 S4](../course3_design_causal/labs/lab_week3_session4.qmd).
 - **A plausible instrument:** instrumental-variable regression. [Course 3 W3 S5](../course3_design_causal/labs/lab_week3_session5.qmd).
+
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Identify the unit before following the tree" appearance="simple" icon=false}
+A team compares two interfaces by timing the same 18 people on both. Each person completes three runs per interface in randomly assigned order. The outcome of interest is average completion time. Which branch of the decision tree fits this design? What assumption would a comparison of all runs overlook?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Follow the repeated-measures branch. For a simple paired analysis, average the three runs for each interface within person, then take one difference per person. A mixed model can also represent run order. Separate runs from the same person can share speed and practice effects.
+
+Check in R with `c(timed_runs = 18*2*3, independent_pairs = 18)`.
+
+The 108 runs yield 18 person-level contrasts for the paired analysis.
+
+</details>
+:::
+::::
+:::::

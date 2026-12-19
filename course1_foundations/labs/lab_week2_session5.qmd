@@ -203,6 +203,25 @@ significant on Shapiro-Wilk; small samples will find nothing
 significant even when the distribution is wrong.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Read a Q–Q plot after changing units" appearance="simple" icon=false}
+A set of waiting times in minutes has a pronounced upward bend at the upper end of a normal Q–Q plot. You multiply all times by 60. Predict the effect on the ordering, the reference line and the bend. Would the conversion resolve the discrepancy?
+
+<details>
+<summary>Show the worked answer</summary>
+
+A positive rescaling preserves ranks and the theoretical normal quantiles. The observed quantiles and the slope of the reference line scale by 60. The same observations remain above the line in the upper tail. Investigate long waits and the observation process before considering a different distribution.
+
+Check in R with `all.equal(quantile(60*c(1,2,3,4,19)), 60*quantile(c(1,2,3,4,19)))`.
+
+The equality holds for all five displayed quantiles.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Restricting assessment of a Q-Q plot to its centre and disregarding the tails. The tails

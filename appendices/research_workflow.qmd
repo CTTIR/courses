@@ -98,3 +98,22 @@ The act of writing it down so that others can trust, cite, and build on
 the finding.
 *Covered in:* [Writing a report](writing_a_report.qmd),
 [Course 2 W4 S5](../course2_regression/labs/lab_week4_session5.qmd).
+
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Trace a unit conversion back to acquisition" appearance="simple" icon=false}
+Two centres send follow-up times. One records 14 days and the other 2 weeks for the same interval. A pooled plot shows two peaks. At what stage should the team intervene, and how could a reviewer reproduce the repair?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Check the measurement dictionary and source exports first. Keep the original value and unit, then convert both to days in a versioned import step. Compare the transformed distributions by centre before rerunning the analysis. Pooled adjustment for centre would leave the underlying recording mismatch unresolved.
+
+Check in R with `c(14, 2) * c(1, 7)`.
+
+Both records now represent 14 days.
+
+</details>
+:::
+::::
+:::::

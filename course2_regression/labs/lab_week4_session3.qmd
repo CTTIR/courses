@@ -134,6 +134,25 @@ Emphasise the difference between a median survival comparison (which
 requires enough events) and a Cox model (which uses every event time).
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Build a risk set after censoring" appearance="simple" icon=false}
+Five people enter follow-up at time zero. One event occurs at time 2, one person is censored at time 3, and one event occurs at time 4. The other two remain under observation. Compute the Kaplan–Meier survival estimate just after time 4.
+
+<details>
+<summary>Show the worked answer</summary>
+
+At the first event the risk set has five members, so the first survival factor is four fifths. The censoring removes a person from subsequent risk sets without causing a survival step. Three people remain just before time 4 and the next survival factor is two thirds.
+
+Check in R with `(1-1/5)*(1-1/3)`.
+
+The estimate is approximately 0.533. The small final risk set matters when interpreting uncertainty.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Describing median survival as "undefined" when the median has not been

@@ -163,6 +163,25 @@ single clearest argument against automatic variable-inclusion
 procedures.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="See a collider create an association" appearance="simple" icon=false}
+Two independent binary traits X and Y occur in all four combinations equally often. A record enters a sample if X or Y is present. Draw the arrows from both traits to the selection indicator. Among selected records, compare the frequency of Y when X is absent and present.
+
+<details>
+<summary>Show the worked answer</summary>
+
+Selection removes only the combination with neither trait. When X is absent every selected record must have Y. When X is present both Y values remain possible. Conditioning on the common consequence opens a path between the traits. The original population has a Y frequency of one half in both groups.
+
+Check in R with `c(selected_X0 = 1/1, selected_X1 = 1/2, population = 2/4)`.
+
+The selected sample shows a difference of 0.5 even though the population difference is zero.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Selecting "every variable we measured" for adjustment.

@@ -179,6 +179,25 @@ Draw the likelihood surface by hand first. The contour plot is the
 intuition the students should take away.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Compare a likelihood peak with a rival value" appearance="simple" icon=false}
+A device transmits seven of ten independent messages successfully. Assume a constant success probability. Find the binomial maximum likelihood estimate and compare its likelihood with the likelihood at 0.5. How should the ratio be read?
+
+<details>
+<summary>Show the worked answer</summary>
+
+The likelihood is proportional to the seventh power of the success probability times the third power of the failure probability. Maximising gives the observed proportion, 0.7. The binomial coefficient cancels in the ratio because both candidate values refer to the same observation.
+
+Check in R with `dbinom(7,10,.7) / dbinom(7,10,.5)`.
+
+The observed count is about 2.28 times as likely at 0.7 as at 0.5. A posterior probability would also require a prior.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Reporting a Wald CI for a small sample. Profile CIs are more

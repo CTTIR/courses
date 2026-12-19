@@ -148,6 +148,25 @@ candidates on the same series — the absolute number has no
 interpretation.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Backtest a rolling forecast without looking ahead" appearance="simple" icon=false}
+Daily counts are 4, 8, 6, 12, 9 and 3. Forecast days 4 through 6 using the mean of the preceding three days, updating after each observation. Compute the mean absolute error. Which value would leak information into the forecast for day 4?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Use 4, 8 and 6 for the first forecast. The observed 12 enters the window only when predicting day 5. Advance the window by one day again to predict day 6. A centred moving average for day 4 would use the target itself and a future observation.
+
+Check in R with `mean(abs(c(12,9,3)-c(mean(c(4,8,6)),mean(c(8,6,12)),mean(c(6,12,9)))))`.
+
+The forecasts are 6, about 8.67 and 9. The mean absolute error is about 4.11.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Fitting a daily ARIMA model to data with weekly seasonality without

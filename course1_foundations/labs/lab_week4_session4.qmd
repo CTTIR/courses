@@ -178,6 +178,25 @@ Remind the audience that a *t*-test with log-transformed data is
 often a cleaner answer than a Wilcoxon on the raw data.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Trace ties through a rank comparison" appearance="simple" icon=false}
+Group A has values 1, 2 and 2. Group B has 2, 4 and 5. Assign pooled ranks, then compare every A value with every B value. Give half credit to each tie. What fraction of pairwise comparisons favours a larger B value?
+
+<details>
+<summary>Show the worked answer</summary>
+
+The three twos share ranks 2 through 4 and receive rank 3 each. B wins seven comparisons outright and ties two. The resulting score is eight of nine. This describes the observed ordering and does not by itself establish a location shift between populations.
+
+Check in R with `mean(outer(c(1,2,2), c(2,4,5), function(a,b) (b>a)+0.5*(b==a)))`.
+
+The fraction is approximately 0.889.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Interpreting the Wilcoxon test as a test of medians. It is a test of

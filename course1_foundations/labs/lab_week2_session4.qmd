@@ -183,6 +183,25 @@ Make the binomial → Poisson limit visible: plot the two PMFs on the
 same axes at decreasing *p* and watch them converge.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Decide what one trial means" appearance="simple" icon=false}
+A desk receives an average of two calls per hour. Someone models the number of calls in each hour as one Bernoulli trial with probability two. Repair the model and calculate the chance of at least one call during half an hour under a constant independent arrival process.
+
+<details>
+<summary>Show the worked answer</summary>
+
+A Bernoulli trial can record whether any call occurred. A Poisson variable can count several calls. Half an hour gives an expected count of one. Subtract the probability of zero calls from one to obtain the event probability for the Bernoulli indicator.
+
+Check in R with `1 - dpois(0, lambda = 2 * 0.5)`.
+
+About 63.2% of these half-hour intervals contain at least one call.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Approximating the binomial distribution by the normal distribution for small *n*.

@@ -169,3 +169,22 @@ you want to merge.
 
 *Fix:* add your key via Settings → SSH and GPG keys, or switch the
 remote to HTTPS: `git remote set-url origin https://github.com/...`.
+
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Find the row that made the model fail" appearance="simple" icon=false}
+A group factor contains A and B. The fit fails after you add a baseline covariate. Every baseline value for B is missing. Why does the raw frequency table still look reassuring? Which rows should you count before changing the model?
+
+<details>
+<summary>Show the worked answer</summary>
+
+The raw table includes observations that the fit drops. Count groups again among complete rows for the response and both predictors. The missing covariate takes every B observation out of the model, so the data cannot identify a group contrast. Recover the missing values from the source if possible. Dropping unused levels alone cannot restore the comparison.
+
+Check in R with `table(factor(c("A","A","B","B"))[complete.cases(c(2,3,NA,NA))])`.
+
+A has two usable rows and B has zero.
+
+</details>
+:::
+::::
+:::::

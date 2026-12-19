@@ -142,6 +142,25 @@ Say out loud: *baseline is not a covariate you can be accused of
 choosing to inflate the effect* — it is fixed before randomisation.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Adjust a chance baseline imbalance" appearance="simple" icon=false}
+A randomised study has a follow-up mean of 72 in group A and 68 in group B. Baseline means are 65 and 61. The fitted common baseline slope is 0.6. Calculate the adjusted A minus B contrast from these summaries. What would simple change scores imply?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Subtract the slope times the baseline difference from the follow-up difference. Change scores implicitly subtract the full baseline difference. They therefore give zero here. Check whether a common linear baseline slope is a reasonable model and retain the prespecified adjustment in the report.
+
+Check in R with `c(adjusted = (72-68)-.6*(65-61), change = (72-65)-(68-61))`.
+
+At a shared baseline value the fitted contrast is 1.6 points.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Adjusting for post-baseline covariates, a common problem beyond the scope of

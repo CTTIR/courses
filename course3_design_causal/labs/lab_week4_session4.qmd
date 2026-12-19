@@ -139,6 +139,25 @@ Note that β and γ are not directly observed; they are inferred from
 case counts, and the uncertainty in R₀ propagates from that inference.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Audit a closed system before plotting" appearance="simple" icon=false}
+A numerical solver returns four unnamed compartments for a closed population of 100. At three saved times the vectors are (80, 8, 7, 5), (79, 7, 8, 6) and (78, 6, 9, 6). Which row warrants investigation? What can this check establish about a numerical solution?
+
+<details>
+<summary>Show the worked answer</summary>
+
+For a closed system with no entries or exits, the sum should remain constant within a stated tolerance. Inspect the unrounded output first, then check whether an omitted state or a transcription error explains the discrepancy. Conservation alone cannot establish that the individual trajectories are correct.
+
+Check in R with `rowSums(rbind(c(80,8,7,5),c(79,7,8,6),c(78,6,9,6)))-100`.
+
+The residuals are 0, 0 and −1. The last row falls short by one unit.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Interpreting the trajectories of an SIR model as forecasts rather than as scenarios.

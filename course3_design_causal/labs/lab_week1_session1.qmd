@@ -177,6 +177,25 @@ model — it is about who gets measured. Reinforce that during the
 slides.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Reconstruct the cohort flow" appearance="simple" icon=false}
+A database contains 640 eligible records. Of these, 80 have no follow-up and another 40 lack an exposure date. The analyst reports 52 events among the complete records. Rebuild the participant flow for the report. What information would help a reader assess selection?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Show the two exclusions separately and indicate that they refer to different people. The resulting 520 records provide the denominator for the event proportion. Compare recorded baseline characteristics across the retained and excluded groups. Investigate whether follow-up was easier to obtain for people with an event.
+
+Check in R with `c(retained = 640-80-40, proportion = 52/(640-80-40))`.
+
+The proportion among the retained participants is 10%. Event status remains unknown for those lost to follow-up.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Inferring a causal effect from a cross-sectional association when the

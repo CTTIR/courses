@@ -134,6 +134,25 @@ smooth from interpolating noise. The *p*-value reported for a smooth
 is approximate.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Investigate a smooth near its basis limit" appearance="simple" icon=false}
+A one-dimensional centred smooth uses a basis dimension of 10. The fit reports 8.9 effective degrees of freedom and a residual diagnostic suggests remaining structure. What should you change for the next fit? What would count as evidence that the first basis was restrictive?
+
+<details>
+<summary>Show the worked answer</summary>
+
+After the usual centring constraint this smooth has room for roughly nine degrees of freedom. Refit with a larger basis using the same data and smoothing selection method. Compare the estimated shape in well-supported regions, residual patterns and held-out predictions. A similar curve and error despite a larger basis support retaining the simpler fit.
+
+Check in R with `8.9/(10-1)`.
+
+The smooth uses about 99% of its available degrees of freedom. This fraction motivates a check and does not settle the choice.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Restricting the smooth by choosing too small a value of `k`.

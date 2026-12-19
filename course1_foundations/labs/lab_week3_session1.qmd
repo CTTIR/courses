@@ -179,6 +179,25 @@ The 2x2 facet is the single most compelling picture of the CLT; make
 sure to let the audience see it large, not crowded into a side slide.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Compare two sampling schemes with the same row count" appearance="simple" icon=false}
+A survey can record one reading on each of 100 people or four identical readings on each of 25 people. The population standard deviation of individual readings is 12. How much precision does each design provide for the mean?
+
+<details>
+<summary>Show the worked answer</summary>
+
+With independent people, divide the standard deviation by the square root of the number of people. In the second design each person receives the same weight four times. Averaging the repeated rows produces exactly the mean of the 25 original values. More rows alone cannot supply additional independent information.
+
+Check in R with `12 / sqrt(c(100, 25))`.
+
+The standard errors are 1.2 and 2.4.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Applying the CLT to the individual *data* rather than to the *mean of the

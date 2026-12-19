@@ -167,6 +167,25 @@ Resist the temptation to show a finished plot straight away; the
 pedagogy is in watching a plot grow.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Audit the impression created by two panels" appearance="simple" icon=false}
+Two panels have equal plotting height. A line rises by two units in a panel covering 0 to 4. A second rises by ten in a panel covering 0 to 100. Which line looks steeper over the same horizontal interval? How would you change the chart if absolute gain matters?
+
+<details>
+<summary>Show the worked answer</summary>
+
+The first rise occupies half the available height. The second occupies one tenth. Use the same y limits across panels when comparing absolute gains and label the unit. If a separate plot with free scales helps show local detail, explain the scale change in its caption.
+
+Check in R with `c(first = 2/4, second = 10/100)`.
+
+The smaller numerical gain occupies five times as much vertical space.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Using colour to represent both group *and* magnitude simultaneously. Select

@@ -159,6 +159,25 @@ sqrt(p(1-p)/nsim). With nsim = 50 this is roughly 0.07, which is
 fine for teaching but too loose for planning.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Decide whether a simulation is precise enough" appearance="simple" icon=false}
+A power simulation rejects in 806 of 1,000 independent runs. The analytic approximation predicts 80%. Is a discrepancy of 0.6 percentage points surprising? Estimate how many runs a Monte Carlo standard error of 0.5 percentage points would take near 80% power.
+
+<details>
+<summary>Show the worked answer</summary>
+
+Treat each simulated rejection as a Bernoulli outcome. Estimate the standard error from the observed rejection proportion and the run count. The discrepancy is less than one standard error. For planning, divide the variance at 0.80 by the square of the desired error and round up.
+
+Check in R with `c(se = sqrt(.806*.194/1000), runs = ceiling((80 * 20) / 0.5^2))`.
+
+The estimated error is about 1.25 percentage points. Around 6,400 independent runs meet the precision target.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Applying a power calculation for independent observations to a clustered

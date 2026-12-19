@@ -201,6 +201,25 @@ Insist that students always look at the paired-difference Q-Q plot.
 The before/after line plot is pretty; the Q-Q plot is diagnostic.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Recover the pairing before calculating uncertainty" appearance="simple" icon=false}
+Four operators take 12, 15, 21 and 24 seconds on a first task and 11, 12, 20 and 21 seconds on a second task, in matching order. Calculate the standard error for the paired mean reduction. Why would an independent comparison give a different result?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Subtract the second time from the first for each operator. The reductions are 1, 3, 1 and 3 seconds. Their standard deviation reflects variation in individual gains. An independent comparison would also carry the large variation in typical speed between operators into the error calculation.
+
+Check in R with `sd(c(12,15,21,24)-c(11,12,20,21))/sqrt(4)`.
+
+The average reduction is two seconds and its paired standard error is about 0.577 seconds.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Analysing paired observations with an independent-samples *t*-test and thereby losing power.

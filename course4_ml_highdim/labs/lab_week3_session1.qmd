@@ -156,6 +156,25 @@ evidence and are useful when a point null is the hypothesis of
 interest.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Turn posterior uncertainty into an action" appearance="simple" icon=false}
+A review board assigns a loss of four units to adopting an ineffective process and one unit to missing an effective process. Correct decisions cost zero. At a posterior probability of effectiveness of 0.75, which action minimises expected loss? Find the probability at which the two actions tie.
+
+<details>
+<summary>Show the worked answer</summary>
+
+Adoption carries loss four times the probability of ineffectiveness. Waiting carries loss one times the probability of effectiveness. Equating the two gives a threshold of 0.8. This boundary comes from the stated consequences and the posterior distribution. A long-run false positive rate alone cannot specify it.
+
+Check in R with `c(adopt = 4*(1-.75), wait = .75, tie = 4/(4+1))`.
+
+Waiting has expected loss 0.75, compared with 1 for adoption.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Interpreting a 95% credible interval as a 95% confidence interval. The two

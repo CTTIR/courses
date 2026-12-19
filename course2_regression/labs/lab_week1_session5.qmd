@@ -154,6 +154,25 @@ tree: outliers → robust; known variance pattern → weighted; unknown
 variance pattern → sandwich.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Choose the weight from the variance" appearance="simple" icon=false}
+Two independent estimates of a common mean are 10 and 16, with known standard deviations 1 and 3. Compute the inverse-variance weighted mean. What would changing only the standard error to a sandwich estimate do to an equally weighted fit?
+
+<details>
+<summary>Show the worked answer</summary>
+
+The variance ratio is nine, so the first estimate receives nine times the weight of the second. Changing only the covariance estimator leaves the fitted mean at 13 for the equally weighted analysis. Use precision weights when the variance model and common-mean assumption are defensible.
+
+Check in R with `weighted.mean(c(10,16), w=1/c(1,3)^2)`.
+
+The precision-weighted mean is 10.6. Weighting by inverse standard deviation would give the second observation too much influence.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Fitting the model with `rlm` and testing coefficients with conventional OLS

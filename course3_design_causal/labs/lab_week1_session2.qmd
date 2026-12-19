@@ -151,6 +151,25 @@ answers a different question, and reporting only the one that looks
 good is a quiet form of bias.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Keep randomisation visible after crossover" appearance="simple" icon=false}
+A trial assigns 50 people to each of two study schedules. In the first arm, eight switch schedules and three of the eight miss the final appointment. Seven of the 42 who stay also miss it. In the second arm four people miss it. Everyone has a recorded outcome. Estimate the effect of assignment on non-attendance.
+
+<details>
+<summary>Show the worked answer</summary>
+
+Keep all eight switchers in their allocated group. The first arm has ten missed appointments and the second has four. Describe uptake separately. Comparing people by the schedule they ultimately chose would mix the assignment effect with differences in who chose to switch.
+
+Check in R with `c(arm_one = (3+7)/50, arm_two = 4/50, difference = (10-4)/50)`.
+
+Assignment to the first schedule corresponds to 12 percentage points more missed appointments in this trial.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Describing non-random allocation as "randomised" on the basis of a coin toss

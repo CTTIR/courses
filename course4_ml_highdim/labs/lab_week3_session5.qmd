@@ -220,6 +220,25 @@ intercept of a logistic model) often fixes calibration without
 retraining the whole model.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Explain a negative index of prediction accuracy" appearance="simple" icon=false}
+At the same one-year horizon a validation analysis reports a censoring-adjusted Brier score of 0.18 for a model and 0.15 for the reference predictor. Compute the index of prediction accuracy. What must be comparable before interpreting the result?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Divide the model score by the reference score and subtract the ratio from one. Confirm a common cohort, outcome definition, horizon and censoring adjustment. Inspect calibration at this horizon and check how many observations still contribute, especially if a few receive large weights.
+
+Check in R with `1 - .18/.15`.
+
+The index is −0.20. The model has 20% higher weighted squared error than the reference in this sample.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Reporting only the AUC to describe discrimination in an external cohort.

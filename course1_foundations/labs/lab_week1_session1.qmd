@@ -138,6 +138,25 @@ Spend a minute on biological vs statistical significance during the
 presentation. Most reviewers catch this, most readers do not.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Design a comparison before collecting readings" appearance="simple" icon=false}
+A timing study will compare two interfaces in twelve operators. Each operator can try both interfaces twice. A colleague proposes four independent observations per person. Sketch the data layout and the contrast you would defend.
+
+<details>
+<summary>Show the worked answer</summary>
+
+Use one row per attempt with an operator identifier, interface, order and elapsed time. Counterbalance which interface comes first. Average the two attempts for each operator and interface, then subtract the two means within operator. Keep order information so you can examine practice effects.
+
+Check in R with `c(attempts = 12 * 2 * 2, paired_contrasts = 12)`.
+
+The experiment yields 48 timings and twelve paired contrasts.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Omitting the descriptive assessment and testing data without first plotting

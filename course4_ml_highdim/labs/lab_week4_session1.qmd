@@ -205,6 +205,25 @@ Mention that `vst` or `rlog` transformations are standard before
 PCA or clustering; raw counts should not be used for those tasks.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Spot a confounded count comparison" appearance="simple" icon=false}
+An archived count matrix has four columns. The first two samples belong to group A and batch 1. The others belong to group B and batch 2. Can a model with an intercept, batch and group estimate the group contrast conditional on batch? Check the design before fitting any feature.
+
+<details>
+<summary>Show the worked answer</summary>
+
+The two indicator columns are identical. A shift in the group coefficient can be cancelled by an opposite shift in the batch coefficient without changing fitted means. Library-size normalisation cannot identify the missing comparison. Look for independent observations representing both groups within batches.
+
+Check in R with `qr(cbind(1, c(0,0,1,1), c(0,0,1,1)))$rank`.
+
+The design has rank two for three coefficients. The group and batch effects cannot be separated from these data.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Applying a *t*-test to raw counts despite the inappropriate variance structure.

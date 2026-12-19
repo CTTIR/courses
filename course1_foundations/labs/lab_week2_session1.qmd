@@ -171,6 +171,25 @@ Stress the distinction between Table 1 as description and Table 2 as
 inference. The audience will carry the habit into their own writing.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Make the denominator visible in Table 1" appearance="simple" icon=false}
+A cohort contains 60 people. A questionnaire has 18 positive responses, 32 negative responses and ten blanks. What percentage belongs in the positive row? Show both a response-based summary and an explicit accounting of missing entries.
+
+<details>
+<summary>Show the worked answer</summary>
+
+Among those who answered, 18 of 50 responded positively. Display 36% with that denominator and report ten missing responses out of 60 separately. If the denominator is the entire cohort, 30% have a recorded positive response. The two percentages answer different questions about the same records.
+
+Check in R with `round(100 * c(among_answers = 18/50, recorded_positive = 18/60, missing = 10/60), 1)`.
+
+The percentages are 36.0, 30.0 and 16.7.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Summarising a skewed variable by its mean.

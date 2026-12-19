@@ -197,6 +197,25 @@ one dashed line at the truth. Ask the audience which device they would
 use for a single reading, and which for a large calibration study.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Choose between repeatability and calibration" appearance="simple" icon=false}
+A reference weighs 50 grams. Balance A reports 52.0, 52.1 and 51.9 grams. Balance B reports 49, 50 and 51 grams. Which instrument gives tighter readings? Which average is closer to the reference? Identify a check before correcting either instrument.
+
+<details>
+<summary>Show the worked answer</summary>
+
+A has the smaller spread and a mean two grams above the reference. B has more scatter and a mean of 50. Measure additional reference weights in a random order to see whether A has a constant offset or an error that grows with the load.
+
+Check in R with `sapply(list(A = c(52,52.1,51.9), B = c(49,50,51)), function(x) c(bias = mean(x)-50, spread = sd(x)))`.
+
+The sample standard deviations are 0.1 and 1 gram.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Assuming equally spaced categories when analysing ordinal codes (1 = mild, 2

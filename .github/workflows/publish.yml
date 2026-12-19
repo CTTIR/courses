@@ -67,6 +67,13 @@ jobs:
         with:
           name: lab-validation
           path: ${{ runner.temp }}/lab-checks
+      - name: Apply verified reading images to the public site
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          READING_IMAGES: ${{ secrets.CTTIR_READING_IMAGES_20261219 }}
+        run: |
+          python3 -m pip install --only-binary=:all: --disable-pip-version-check --target "$RUNNER_TEMP/reading-tools" lxml==6.0.2
+          PYTHONPATH="$RUNNER_TEMP/reading-tools" python3 .github/reading/publish.py docs
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3

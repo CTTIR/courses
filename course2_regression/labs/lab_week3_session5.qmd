@@ -151,6 +151,25 @@ Emphasise that AUC alone is a performance *half-story*. Clinicians
 using the predicted probability as a risk need calibration too.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Preserve ranking while changing probability error" appearance="simple" icon=false}
+The outcomes are 0, 0, 1 and 1. Model A assigns probabilities 0.1, 0.2, 0.8 and 0.9. Model B assigns 0.4, 0.45, 0.55 and 0.6. Compare the AUC and Brier score of the two sets. Could four observations establish calibration?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Both models place every positive above every negative, so both empirical AUCs are one. Compute the mean squared distance between forecast and outcome for each. The second model places all its forecasts closer to one half and incurs larger errors here. Assess calibration on a larger independent sample.
+
+Check in R with `sapply(list(A=c(.1,.2,.8,.9),B=c(.4,.45,.55,.6)), function(p) mean((p-c(0,0,1,1))^2))`.
+
+The Brier scores are 0.025 and 0.18125. This ranking example alone cannot establish calibration.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Reporting the AUC obtained in the training data without cross-validation.

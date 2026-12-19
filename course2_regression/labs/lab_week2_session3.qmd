@@ -133,6 +133,25 @@ agree here; the mixed model is useful because it extends cleanly to
 unbalanced designs and longitudinal data.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Compare conditions within each block" appearance="simple" icon=false}
+Three operators each use tools A and B once in random order. The times are 8 and 6 for the first, 20 and 17 for the second, and 32 and 31 for the third. Estimate the typical saving and its standard error across independent operators.
+
+<details>
+<summary>Show the worked answer</summary>
+
+Keep the two times together for each operator. Subtract B from A to remove the operator-specific baseline in an additive block model. Use the spread of the three savings for the uncertainty of their mean. With a single reading per cell, individual tool responses and measurement noise are difficult to separate.
+
+Check in R with `c(mean = mean(c(2,3,1)), se = sd(c(2,3,1))/sqrt(3))`.
+
+The average saving is two units with a standard error of about 0.577.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Applying a two-sample *t*-test without accounting for the paired observations.

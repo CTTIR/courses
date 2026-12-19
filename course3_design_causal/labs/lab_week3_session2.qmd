@@ -178,6 +178,25 @@ The most common reviewer comment on competing-risks papers is
 "report CIFs, not KM curves". Make that the take-home slide.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Allocate probability among competing outcomes" appearance="simple" icon=false}
+Ten records begin in one state. Two enter terminal state A at time 1. At time 2, four of the remaining eight enter terminal state B. There is no censoring. Compute cumulative incidence for B by time 2. Why is the conditional fraction at time 2 larger?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Eight tenths remain eligible to experience B after time 1. Multiply that probability by four eighths. Keeping the original cohort in view also makes the state probabilities easy to check. The fractions in A, B and the initial state must sum to one.
+
+Check in R with `c(A = 2/10, B = (8/10)*(4/8), initial = (8/10)*(4/8))`.
+
+The probabilities are 0.2, 0.4 and 0.4. The value 0.5 conditions on remaining in the initial state at time 2.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Interpreting 1 − KM as the cumulative incidence in the presence of competing

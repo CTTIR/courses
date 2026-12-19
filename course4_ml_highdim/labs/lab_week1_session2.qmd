@@ -149,6 +149,25 @@ for reporting: it is the simplest model within one SE of the
 minimum-CV model.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Predict which coefficients survive shrinkage" appearance="simple" icon=false}
+In a standardised orthogonal regression the unpenalised slopes are 1.6 and −0.3. Use a lasso soft threshold of 0.5 and compare it with a ridge penalty that divides each slope by 1.5. Which variable disappears? Why does scale matter for this calculation?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Soft thresholding subtracts 0.5 from each absolute slope down to zero and restores the sign. Ridge rescales both slopes continuously. A change of measurement units changes raw slope magnitudes, so learn the scaling within each training fold before applying penalties across variables.
+
+Check in R with `rbind(lasso = sign(c(1.6,-.3))*pmax(c(1.6,.3)-.5,0), ridge = c(1.6,-.3)/1.5)`.
+
+Lasso gives 1.1 and zero. Ridge gives approximately 1.067 and −0.2.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Interpreting the coefficients obtained by lasso regression as unbiased estimates of the effects.

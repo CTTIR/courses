@@ -171,6 +171,25 @@ Emphasise that the question — prediction vs functional relationship —
 drives the choice, not a preference for one method.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Reverse the fitted axes" appearance="simple" icon=false}
+For two instruments, the sample correlation is 0.8. The standard deviations of X and Y are 2 and 5. Calculate the ordinary least-squares slope of Y on X and the reciprocal of the slope of X on Y. Why do the two estimates disagree?
+
+<details>
+<summary>Show the worked answer</summary>
+
+The first slope is 0.8 times 5/2. Reversing the regression minimises errors along a different axis, giving a slope of 0.8 times 2/5 before inversion. Use the direction that matches a prediction task. For a measurement relation with noise in both instruments, justify the error model and any assumed variance ratio.
+
+Check in R with `c(forward = .8 * 5/2, inverted = 1/(.8 * 2/5))`.
+
+The slopes expressed in Y per unit X are 2 and 3.125.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Reporting a correlation when the quantity of interest is the slope.

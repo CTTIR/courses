@@ -152,6 +152,25 @@ the GEE; it matters for small samples even though the standard
 errors are robust.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Average probabilities across clusters" appearance="simple" icon=false}
+Two equally represented cluster types have baseline event probabilities 0.10 and 0.70. Within each type an exposure doubles the odds. Average the two baseline probabilities, then the two exposed probabilities. What odds ratio would the population averages suggest?
+
+<details>
+<summary>Show the worked answer</summary>
+
+The baseline average is 0.40. Converting the doubled odds back to probabilities gives about 0.182 and 0.824. Average these probabilities before forming the population odds. This example shows how a conditional logistic coefficient and a marginal contrast can differ even with the same cluster mix.
+
+Check in R with `exp(qlogis(mean(plogis(qlogis(c(.1,.7))+log(2))))-qlogis(.4))`.
+
+The marginal odds ratio is about 1.52. The conditional odds ratio is two in each cluster type.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Comparing GLMM and GEE coefficients as estimates of the same quantity.

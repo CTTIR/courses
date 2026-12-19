@@ -189,6 +189,25 @@ Remind students that OR and RR diverge when the outcome is common.
 This is the single most-quoted basic epidemiology point in Course 2.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Translate events into three effect measures" appearance="simple" icon=false}
+In two simulated groups, 30 of 100 and 15 of 100 experience the event. Use the second group as reference. Calculate the absolute difference, risk ratio and odds ratio. Which one gives the extra events per 100 people?
+
+<details>
+<summary>Show the worked answer</summary>
+
+The first group has 15 more events per 100. Its risk is twice the reference risk. Odds use the number without an event in each denominator, so the odds ratio is larger than two. Describe the absolute difference in percentage points to keep the units clear.
+
+Check in R with `c(difference = .30-.15, risk_ratio = .30/.15, odds_ratio = (30/70)/(15/85))`.
+
+The three summaries are 0.15, 2 and approximately 2.43.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Reporting an OR when an RR would be meaningful and easier to interpret.

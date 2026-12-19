@@ -169,6 +169,25 @@ The giveaway for immortal time in a paper is a table where "mean
 follow-up" is suspiciously longer in the exposed group.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Split person-time at the actual start" appearance="simple" icon=false}
+A participant enters a study on day zero, joins a programme at day 8 and has an event at day 20. A colleague codes the participant as exposed from entry. How should the record enter a time-varying analysis, and what goes wrong with the original code?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Create an unexposed interval ending at day 8 with no event, then an exposed interval ending at day 20 with the event. The participant had to remain event-free until day 8 to join. Giving that guaranteed interval to the exposed group can bias the comparison. Confounding at programme entry still needs attention.
+
+Check in R with `diff(c(0,8,20))`.
+
+Eight person-days belong to the unexposed interval and twelve to the exposed interval.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Assigning exposure status for the entire follow-up on the basis of events

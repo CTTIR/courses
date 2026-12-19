@@ -168,6 +168,25 @@ Make the template rigid here. In subsequent labs the students will
 riff on it; the rigidity at this stage is the anchor.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Choose the target before testing a threshold" appearance="simple" icon=false}
+Measurements are 8, 9, 10, 11 and 17. A report asks whether the mean differs from 10. A second asks whether more than half of measurements exceed 10. Identify the data each test uses and how the value exactly equal to 10 is handled.
+
+<details>
+<summary>Show the worked answer</summary>
+
+A one-sample mean test uses all five magnitudes. For the proportion question, form five indicators for strictly exceeding 10. The observation equal to the threshold remains in the denominator with indicator zero. The large value 17 moves the mean but contributes only one success.
+
+Check in R with `c(mean = mean(c(8,9,10,11,17)), proportion = mean(c(8,9,10,11,17)>10))`.
+
+The mean is 11 and the observed proportion is 0.4.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Choosing a one-sided test to "rescue" a borderline two-sided *p*-value.

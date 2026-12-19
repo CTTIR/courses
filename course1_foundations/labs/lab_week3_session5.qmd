@@ -176,6 +176,25 @@ The flat histogram is the single most important picture in the course.
 It is the demonstration that we understand what a p-value means.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Separate a false alarm rate from an observed result" appearance="simple" icon=false}
+A simulation repeats an analysis 1,000 times under a true null and another 1,000 times under a specified alternative. It rejects 46 times in the first batch and 810 times in the second. Estimate both error probabilities. Can either number tell you whether a particular rejection was wrong?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Under the null the 46 rejections are false positives. Under the alternative the 190 failures to reject are false negatives. The two rates describe repeated performance under stated scenarios. Judging an individual rejection would also require information about which scenarios occur and how the data arose.
+
+Check in R with `c(type_I = 46/1000, type_II = (1000-810)/1000, power = 810/1000)`.
+
+The estimated error rates are 4.6% and 19%, with power of 81% for this alternative.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Treating the distinction between *p* = 0.051 ("not significant") and *p* =

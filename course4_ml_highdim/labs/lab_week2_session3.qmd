@@ -163,6 +163,25 @@ this scale. Neural nets earn their keep when the feature
 representation must be learned.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Check the parameter count before training" appearance="simple" icon=false}
+A dense network takes 12 numeric features, has one hidden layer of eight units and produces one output logit. Both layers include biases. Calculate the number of trainable parameters. Would changing the batch size alter that number?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Each hidden unit needs twelve incoming weights and one bias. The output needs eight incoming weights and one bias. Batch size changes how many examples contribute to a gradient step. The dimensions of the two weight matrices remain fixed. Compare the count with the training summary before fitting.
+
+Check in R with `c(hidden=(12+1)*8, output=8+1, total=(12+1)*8+8+1)`.
+
+The hidden layer has 104 parameters and the output has nine, giving a total of 113.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Fitting a deep MLP to a small tabular dataset and reporting the training

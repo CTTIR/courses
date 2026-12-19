@@ -159,6 +159,25 @@ can only reject MCAR; it cannot prove it. The assumption ultimately
 rests on argument, not on a *p*-value.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Vary an assumption about the missing scores" appearance="simple" icon=false}
+Of 100 scheduled assessments, 80 return a score with a mean of 70. Suppose the missing scores average 70, 60 or 50. Compute the full-cohort mean under each scenario. Would observing a strong link between response and recorded age settle which scenario to use?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Weight the observed and assumed means by their group sizes. Age could help predict response and scores, so include it in a plausible analysis under missing at random. Observed ages alone cannot establish whether the unobserved score still influences response after conditioning on age.
+
+Check in R with `(80*70 + 20*c(70,60,50))/100`.
+
+The three full-cohort means are 70, 68 and 66. Each ten-point shift among nonresponders moves the overall mean by two points.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Interpreting Little's test as evidence *for* MCAR.

@@ -159,6 +159,25 @@ Point out that with n = 32, any CV estimate has very wide
 variability. The example is pedagogical, not a benchmark.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Compare tree splits by weighted impurity" appearance="simple" icon=false}
+A parent node has five events and five non-events. Split A gives two children of size five with four and one events. Split B gives a pure two-event child and a child of size eight with three events. Compare their weighted Gini impurities. Should the pure child decide the choice?
+
+<details>
+<summary>Show the worked answer</summary>
+
+For a binary node with event fraction p the Gini impurity is twice p times (1 − p). Weight each child by its share of rows. The larger child of split B remains mixed. A greedy split rule compares the total reduction across both children, subject to minimum node sizes.
+
+Check in R with `c(A=2*.8*.2, B=.8*2*(3/8)*(5/8))`.
+
+The impurities are 0.32 and 0.375. Relative to the parent impurity of 0.5, split A gives the larger reduction.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Reporting the training error of a forest. Always assess error using OOB or CV.

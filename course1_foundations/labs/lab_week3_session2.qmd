@@ -184,6 +184,25 @@ the observed sampling regime; permutation = test of a sharp null.
 They do not compete.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Resample a paired experiment" appearance="simple" icon=false}
+Three paired differences are 1, 2 and 4. Under a sharp null, assignment within each pair was equally likely in either direction. Enumerate the sign patterns and obtain a two-sided randomisation probability for the absolute mean. How would a paired bootstrap differ?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Eight sign patterns have equal probability. Only the two patterns with equal signs reach the observed absolute mean of 7/3. A bootstrap for uncertainty would sample three pairs with replacement and preserve each observed difference, so a pair could appear twice.
+
+Check in R with `mean(abs(as.matrix(expand.grid(a=c(-1,1),b=c(-1,1),c=c(-1,1))) %*% c(1,2,4)) >= 7)`.
+
+Two of eight assignments are as extreme, giving 0.25.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Using bootstrap SEs for a statistic with heavy tails (eg the

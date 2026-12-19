@@ -127,6 +127,25 @@ Quote τ² and I² alongside the pooled effect. A "significant" pooled
 effect with I² = 90% is a different creature from one with I² = 10%.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Compare precision weights under heterogeneity" appearance="simple" icon=false}
+Two independent studies estimate differences of 2 and 8 with standard errors 1 and 2. Find the inverse-variance weighted mean. Repeat with a stipulated between-study variance of 3 added to each sampling variance. How does the influence of the second study change?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Under a common effect the precision weights are 1 and one quarter. Adding three changes them to one quarter and one seventh. The second study gains relative weight, moving the average towards eight. The stipulated variance illustrates sensitivity and would require estimation or justification in an actual analysis.
+
+Check in R with `sapply(c(0,3), function(v) weighted.mean(c(2,8), 1/(c(1,4)+v)))`.
+
+The weighted means are 3.2 and approximately 4.18.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Pooling estimates with a fixed-effect model despite genuine between-study heterogeneity.

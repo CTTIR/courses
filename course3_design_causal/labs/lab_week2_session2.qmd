@@ -138,6 +138,25 @@ accounts for missing-data uncertainty" does not mean "MI fixes
 MNAR". It does not.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Pool uncertainty across completed data sets" appearance="simple" icon=false}
+Three imputations yield slopes 1, 2 and 3. Each slope has an estimated variance of 0.25. Calculate the pooled slope and standard error using Rubin’s rules. Why would averaging the three standard errors be misleading?
+
+<details>
+<summary>Show the worked answer</summary>
+
+The pooled slope is the mean of the three slopes. Their sample variance is one. Add the average within-imputation variance to the between-imputation variance multiplied by one plus the reciprocal of the number of imputations. Inspect the imputation model before interpreting such a large spread across completed data sets.
+
+Check in R with `c(slope = mean(1:3), se = sqrt(.25+(1+1/3)*var(1:3)))`.
+
+The pooled standard error is about 1.26. The individual standard errors of 0.5 omit between-imputation uncertainty.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Using incompatible models to impute the outcome and the covariates

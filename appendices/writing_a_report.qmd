@@ -99,3 +99,22 @@ source. If the numbers in the text are not the numbers in the
 not reproducible. Quarto, `renv`, and a version-controlled repository
 are together enough to get this right; the `targets` package is the
 next step up for anything large enough to need a dependency graph.
+
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Rewrite a result for a reader who missed the methods" appearance="simple" icon=false}
+A draft says “The intervention worked, p = 0.04.” The estimated difference in time is −2.1 minutes, intervention minus comparison, and the 95% confidence interval runs from −4.1 to −0.1. The team had set a three-minute reduction as its practical target. What can the report defend?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Write that the intervention group finished 2.1 minutes faster on average, with a 95% interval from 0.1 to 4.1 minutes faster. State the contrast and the unit. Reductions smaller and larger than three minutes are compatible with the interval, so the practical target remains uncertain.
+
+Check in R with `sort(-c(-4.1, -0.1))`.
+
+Changing the sign also reverses the order of the interval endpoints.
+
+</details>
+:::
+::::
+:::::

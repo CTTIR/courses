@@ -150,6 +150,25 @@ paper should say which diagnostics were run and what was done about
 any findings.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Investigate a point before deleting it" appearance="simple" icon=false}
+Two observations have the same internally standardised residual of 1 in a simple regression with an intercept. Their leverages are 0.02 and 0.60. Compare their Cook distances. Which record warrants the first sensitivity check?
+
+<details>
+<summary>Show the worked answer</summary>
+
+For a standardised residual r, leverage h and two fitted coefficients, Cook distance is r² × h / [2 × (1 − h)]. The high-leverage observation can rotate the line substantially. Check its source, then compare slopes and predictions with and without it.
+
+Check in R with `c(.02,.60)/(2*(1-c(.02,.60)))`.
+
+The distances are about 0.010 and 0.750. A large value alone does not establish a recording error.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Basing the assessment on a single value of Cook's distance. Always look

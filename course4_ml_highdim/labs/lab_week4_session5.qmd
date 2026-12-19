@@ -188,6 +188,25 @@ audits must be done on protected attributes collected under
 appropriate governance.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Expose an error hidden by pooling" appearance="simple" icon=false}
+An evaluation reports 90 correct classifications among 100 observations. The first group has 81 correct decisions among 85 and the second has nine among 15. What should a reproducible subgroup table show? Could these totals support a claim of equal sensitivity?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Publish each numerator, denominator and proportion with uncertainty and record the precise cohort and cutoff used. Report the nine of fifteen explicitly because the small denominator makes that estimate unstable. Assessing sensitivity requires counts of actual positive outcomes and true positives within each group.
+
+Check in R with `round(100*c(overall = 90/100, first = 81/85, second = 9/15),1)`.
+
+The overall accuracy of 90% combines group accuracies of about 95.3% and 60%.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Reporting only overall performance measures. Disparities in fairness are

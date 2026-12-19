@@ -153,6 +153,25 @@ A nice classroom moment: show both models side-by-side and note that
 `polr` spends one coefficient where `multinom` spends K − 1.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Check a proportional odds assumption by hand" appearance="simple" icon=false}
+An ordered outcome has three levels. In group A the low, middle and high counts are 50, 30 and 20. In B they are 25, 45 and 30. Calculate the B versus A odds ratios for exceeding the low level and exceeding the middle level. Why compare both cutoffs?
+
+<details>
+<summary>Show the worked answer</summary>
+
+At the first cutoff combine middle and high. At the second compare high with the other two levels combined. A proportional odds model uses a common shift at the two cutoffs. The sample ratios differ, so assess their uncertainty and the fit of that restriction before combining them.
+
+Check in R with `c(above_low = (75/25)/(50/50), above_middle = (30/70)/(20/80))`.
+
+The cumulative odds ratios are 3 and about 1.71. Sampling variation can contribute to the difference.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Reporting the odds ratio alone without assessing the proportional-odds

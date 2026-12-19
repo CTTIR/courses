@@ -176,6 +176,25 @@ Show the DatasauRus grid large and silent for ten seconds — the
 visual impact makes the point that no verbal argument can.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Change spacing while preserving ranks" appearance="simple" icon=false}
+Let x equal 1 through 5 and y equal 1, 2, 3, 4 and 100. Sketch the scatterplot and predict which correlation will remain equal to one. What change to the fifth observation would affect both coefficients?
+
+<details>
+<summary>Show the worked answer</summary>
+
+The ranks agree at every position. Spearman correlation therefore gives one. Pearson correlation measures linear alignment and the last point lies far above the straight line through the first four. Changing 100 to 2.5 moves the fifth point below the third and fourth, changing both spacing and order.
+
+Check in R with `sapply(c("pearson","spearman"), function(m) cor(1:5,c(1:4,100),method=m))`.
+
+Pearson correlation is about 0.725 while the rank correlation is exactly one.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Reporting Pearson's *r* for a clearly curvilinear relationship.

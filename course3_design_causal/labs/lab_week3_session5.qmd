@@ -160,6 +160,25 @@ Flag the identifying assumption for each method — IV: exclusion
 restriction; DiD: parallel trends; RDD: continuity at the cutoff.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Challenge a difference-in-differences estimate" appearance="simple" icon=false}
+Two centres record waiting times before and after a booking change at centre A. A moves from 32 to 24 minutes. B keeps its system and moves from 25 to 22. Estimate the change at A beyond the concurrent change at B. What would earlier observations contribute?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Without the change, a parallel trend would put A at 29 minutes. Its observed wait is five minutes shorter. Plot several earlier intervals on the same scale. Earlier divergence or a simultaneous staffing change at A would weaken the argument that the booking system explains the gap.
+
+Check in R with `c(expected_A = 32+(22-25), contrast = (24-32)-(22-25))`.
+
+The estimated contrast is −5 minutes under the stated parallel-trends assumption.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Applying conventional regression adjustment to time-varying confounders.

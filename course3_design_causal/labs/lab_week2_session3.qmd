@@ -151,6 +151,25 @@ boundary of the parameter space, so the reference distribution is a
 mixture of chi-squares. `lmerTest` and `anova()` do this for you.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Predict the effect of unequal group sizes" appearance="simple" icon=false}
+A random-intercept model has grand mean 50, group variance 4 and residual variance 16. Two groups each have sample mean 60, one based on one observation and one based on sixteen. With variance components treated as known, find their partially pooled fitted means.
+
+<details>
+<summary>Show the worked answer</summary>
+
+The sampling variance of a group mean is 16 divided by group size. The weight on its deviation from 50 is the group variance divided by the sum of group and sampling variances. The smaller group supplies less information, so its fitted value moves farther towards the grand mean.
+
+Check in R with `50 + (60-50)*4/(4+16/c(1,16))`.
+
+The fitted means are 52 and 58. Equal raw means need not give equal random-intercept predictions.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Testing random effects with REML-based LRTs without refitting the models.

@@ -134,6 +134,25 @@ Encourage students to always fit both and report the NB when
 dispersion is above 1.2 or so; it will very rarely hurt.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Correct a rate comparison for exposure time" appearance="simple" icon=false}
+Team A logs 24 events in 120 hours and team B logs 18 in 60 hours. Which team has the higher observed rate? How should a count regression incorporate the observation windows? What would persistently excessive dispersion change?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Compare events per hour. In a log-link count model, include the logarithm of hours as an offset with coefficient fixed at one. Inspect heterogeneity and dependence if conditional variance exceeds the fitted Poisson mean. A negative-binomial model can represent extra variability while retaining the same offset.
+
+Check in R with `c(rate_A = 24/120, rate_B = 18/60, ratio_B_A = (18/60)/(24/120))`.
+
+Team B has 1.5 times the observed rate of team A despite the smaller event count.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Omitting the offset despite differences in the denominators.

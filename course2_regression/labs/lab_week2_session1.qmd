@@ -122,6 +122,25 @@ Mention that `aov()` and `lm()` fit the same model; the choice is
 mostly about what functions you want on top.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Specify a contrast before comparing means" appearance="simple" icon=false}
+The fitted means for control, method A and method B are 10, 14 and 18. Compare the equally weighted average of the two new methods with control. Write the contrast coefficients in that order. What extra information is needed for an interval?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Place weight −1 on control and half on each new method. The weights sum to zero, so adding a constant to all three means leaves the comparison unchanged. Use the covariance matrix of the fitted means with these weights to calculate a standard error and choose the appropriate reference distribution.
+
+Check in R with `sum(c(-1,.5,.5)*c(10,14,18))`.
+
+The average of A and B exceeds control by six units, with both methods contributing equally.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Reporting a significant *F*-test without identifying the contrasts

@@ -158,6 +158,25 @@ If time, show bootstrap CIs for AUC with `pROC::ci.auc` and for net
 benefit with resampling.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Compare cutoffs when false alarms have a cost" appearance="simple" icon=false}
+In a simulated set of 100 people, cutoff A identifies 16 true positives and 24 false positives. B identifies 14 true positives and eight false positives. Use a threshold probability of 0.20 for the decision. Which rule gives greater net benefit, and how many extra false positives does A incur per additional true positive?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Weight each false positive by 0.20 divided by 0.80. The two extra true positives with A cost sixteen extra false positives, or eight per gain. At the stated exchange rate only four false positives are worth one true positive. Check the two default strategies before recommending a rule.
+
+Check in R with `(c(A=16,B=14) - c(24,8)*.20/.80)/100`.
+
+The net benefits are 0.10 for A and 0.12 for B.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Reporting the AUC without an assessment of calibration or decision curves.

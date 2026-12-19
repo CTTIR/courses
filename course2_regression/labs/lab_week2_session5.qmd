@@ -130,6 +130,25 @@ student is confronted with finding starts for three parameters from
 scratch, which distracts from the concept.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Pick starting values from a saturation curve" appearance="simple" icon=false}
+A response follows a curve with asymptote A and half-saturation constant K. At input x the mean is A × x / (K + x). A pilot plot levels off near 80 and passes through 40 at x = 3. Suggest starting values for nonlinear least squares.
+
+<details>
+<summary>Show the worked answer</summary>
+
+Set the starting asymptote to 80. At half the asymptote the numerator and denominator imply that x equals K, so start K at 3. Predict a few points before fitting. If every observed input lies close to zero, the data may mostly identify the ratio A/K and leave the plateau poorly constrained.
+
+Check in R with `80*c(1,3,9)/(3+c(1,3,9))`.
+
+The starting curve gives 20, 40 and 60 at inputs 1, 3 and 9.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Selecting starting values that lead the optimiser to a local minimum.

@@ -150,6 +150,25 @@ The point here is that *adjusted* is not a synonym for *causal*, and
 that centring is a small habit with a large readability payoff.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Move the reference point of an interaction" appearance="simple" icon=false}
+A regression uses age centred at 50, a group indicator and their interaction. The estimated group coefficient is 4 and its interaction with centred age is −0.2 per year. What group difference does the model give at ages 40, 50 and 65? What changes if you centre at 65?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Add the interaction contribution to the group coefficient at each age. Centring at 65 would make the group coefficient equal the fitted difference there. The interaction slope and all fitted values stay the same when the model includes both main effects.
+
+Check in R with `4 - .2*(c(40,50,65)-50)`.
+
+The fitted differences are 6, 4 and 1. The recentered group coefficient would be 1.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Interpreting an adjusted coefficient as a population-level causal effect

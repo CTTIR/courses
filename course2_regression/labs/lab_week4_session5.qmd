@@ -151,6 +151,25 @@ explanatory model is an answer to a scientific question; in a predictive
 model it is an implementation detail.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Choose evidence for two different claims" appearance="simple" icon=false}
+Two models predict next-month workload. A uses measurements recorded before scheduling. B also uses the final staffing invoice, which arrives after the month ends. Their apparent root mean squared errors are 9 and 5. What can each model contribute to a report about advance planning?
+
+<details>
+<summary>Show the worked answer</summary>
+
+The invoice can help describe how recorded workload and staffing costs covary. It is unavailable at the forecast date. Freeze the available predictors at that date and evaluate the forecasting procedure on subsequent months. For errors of −6, 0 and 8, square each error before averaging so opposite signs cannot cancel.
+
+Check in R with `sqrt(mean(c(-6,0,8)^2))`.
+
+Those three held-out months give a root mean squared error of about 5.77 workload units.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Selecting predictors by *R*² to support a claim about prediction, or

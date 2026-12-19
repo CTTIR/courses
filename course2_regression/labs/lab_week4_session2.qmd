@@ -156,6 +156,25 @@ Two takeaways: bias and precision are separate components of
 agreement, and neither kappa nor a single correlation captures both.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Detect a constant offset between instruments" appearance="simple" icon=false}
+Instrument B always reports three units above instrument A. A reads 4, 7, 11 and 18. Predict the Pearson correlation and the mean and standard deviation of B minus A. What would a Bland–Altman plot reveal?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Adding a constant preserves order and every centred distance, giving perfect correlation. The paired differences form a horizontal line at three. The absence of spread here follows from the construction of the example. Further paired measurements across the operating range are needed to judge real agreement.
+
+Check in R with `c(correlation=cor(c(4,7,11,18),c(7,10,14,21)), bias=mean(rep(3,4)), spread=sd(rep(3,4)))`.
+
+Correlation is one, mean bias is three units and the difference standard deviation is zero.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Reporting percentage agreement in place of kappa.

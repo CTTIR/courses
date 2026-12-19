@@ -190,6 +190,25 @@ Walk through `anti_join` live — it is the single most useful join for
 data-quality checks, and under-used in practice.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Catch a join that multiplies visits" appearance="simple" icon=false}
+The visit table has one row each for IDs 1, 2 and 3. A lookup table has two entries for ID 1, one for ID 2 and none for ID 3. Predict the row count after a left join. What should the import log record before anyone fills in missing values?
+
+<details>
+<summary>Show the worked answer</summary>
+
+ID 1 expands to two rows. ID 2 keeps its row and ID 3 keeps a row with unmatched fields. Record both the duplicated lookup key and the unmatched visit. Resolve which lookup entry applies by date or another valid key before summarising the visits.
+
+Check in R with `nrow(merge(data.frame(id=1:3), data.frame(id=c(1,1,2), label=letters[1:3]), all.x=TRUE))`.
+
+The output contains four rows. A row-count check alone cannot locate the unmatched key.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Obtaining an NA after omitting `na.rm = TRUE` from a call to `mean()`.

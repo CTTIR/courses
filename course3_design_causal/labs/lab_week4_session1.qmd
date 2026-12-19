@@ -134,6 +134,25 @@ Emphasise the two high-risk items: deduplication and full-text exclusions
 — these are where errors hide.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Reconcile reports with studies in a flow diagram" appearance="simple" icon=false}
+A search finds 240 records, with 30 duplicates removed. Screening excludes 180. Two full texts cannot be retrieved and 20 retrieved reports fail eligibility. Two pairs of included reports each describe a single study. How many records, reports and studies belong in the final stages?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Screen 210 records and seek 30 reports. Assess the 28 retrieved reports and retain eight. Link each companion report to its study using identifiers and recruitment details. Each pair reduces the number of independent studies by one. Keep the report links so extraction decisions can be traced.
+
+Check in R with `c(screened=240-30, sought=210-180, assessed=30-2, included_reports=28-20, studies=8-2)`.
+
+The final eight reports cover six studies. Counting them as eight independent estimates would duplicate evidence.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Conducting ad hoc searches that cannot be reproduced.

@@ -134,6 +134,25 @@ Point out that R² below 30% is common and fine; the estimate is the
 story, not the variance explained.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Distinguish a mean response from a new observation" appearance="simple" icon=false}
+A line fitted to ten observations has residual standard deviation 4. At the mean of the predictor, compare the standard error for the fitted mean with that for predicting a new independent observation. Assume the usual constant-variance linear model.
+
+<details>
+<summary>Show the worked answer</summary>
+
+At the predictor mean the leverage is one tenth. The estimated mean has uncertainty from fitting the line. A new observation also has its own residual variation, which adds another full residual variance. Use the same t multiplier with eight residual degrees of freedom for the two intervals.
+
+Check in R with `4 * sqrt(c(mean = 1/10, new_observation = 1+1/10))`.
+
+The standard errors are about 1.26 and 4.20 in response units.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Extrapolating beyond the observed range of X.

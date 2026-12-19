@@ -164,6 +164,25 @@ Emphasise the universe choice: gene-sets from MSigDB contain human
 gene symbols, but your measured genes may be a biased subset.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Define a reference set for a list comparison" appearance="simple" icon=false}
+A toy catalogue has 1,000 labels, of which 200 pass a measurement-quality check. Among those 200 labels, 40 belong to one category. A shortlist contains 20 measured labels, six from that category. Under uniform sampling from the measured labels, how many category members would you expect?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Only the 200 measured labels could enter the shortlist. The category accounts for one fifth of that pool. Multiply by the shortlist length to find the expectation. Using the full catalogue would include labels with no chance of selection. A ratio above one still requires uncertainty assessment.
+
+Check in R with `c(expected=20*40/200, observed_to_expected=6/(20*40/200))`.
+
+The expectation is four labels and the observed-to-expected ratio is 1.5.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Specifying the entire genome as the ORA universe when only a subset was

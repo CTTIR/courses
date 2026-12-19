@@ -192,6 +192,25 @@ Anchor this session in an example the audience will recognise —
 mammography, PSA, COVID rapid testing. The numbers are memorable.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Work backwards from a flagged item" appearance="simple" icon=false}
+A sorter sees 1,000 items, including 20 with a defect. It flags 90% of defective items and 5% of the others. If you sample a flagged item, what is the chance it has a defect? Draw the two routes into the flagged pile before doing the division.
+
+<details>
+<summary>Show the worked answer</summary>
+
+The defective group contributes 18 flags. The remaining 980 items contribute 49. Among all 67 flags, 18 are true defects. Conditioning on a flag changes the denominator, which explains the gap between the answer and the 90% detection probability.
+
+Check in R with `18 / (18 + 49)`.
+
+The conditional probability is about 0.269.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Interpreting sensitivity as PPV. *P*(T+|D) and *P*(D|T+) are not the

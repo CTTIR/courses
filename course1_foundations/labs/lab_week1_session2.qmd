@@ -185,6 +185,25 @@ once-per-project command; it needs to run any time a package changes.
 Walk through a cold `renv::restore()` on a fresh clone.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Reproduce a result outside the console" appearance="simple" icon=false}
+The console prints a graph from an object named scores. The same Quarto document fails in a clean session because scores is missing. A colleague suggests restoring the lockfile. What test separates a missing package from missing analysis data?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Restart R and render without running any console commands. Locate the first chunk that reads scores. A prior chunk must import the source file or construct that object. The lockfile describes package versions, so restoring it alone cannot reconstruct a data object from a previous session.
+
+Check in R with `exists("scores", envir = new.env(parent = emptyenv()), inherits = FALSE)`.
+
+An empty environment has no binding for scores. Check that the document creates one before use.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Installing packages outside the project library and obtaining different

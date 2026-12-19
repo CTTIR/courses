@@ -161,6 +161,25 @@ integration; clustering on uncorrected data across batches is a
 classic mistake.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Check how unequal sampling changes an average" appearance="simple" icon=false}
+A teaching matrix contains 90 rows from person A and ten from person B. A numerical feature has mean 2 for A and 8 for B. Calculate the mean across all rows and the mean for a person drawn with equal probability. Which summary gives both people equal influence?
+
+<details>
+<summary>Show the worked answer</summary>
+
+The row-level mean gives A nine times as much weight because A contributes more rows. Compute the mean within each person first, then average the two person-level summaries if people are the sampling units of interest. More rows within A provide no additional independent people.
+
+Check in R with `c(row_mean=weighted.mean(c(2,8),c(90,10)), person_mean=mean(c(2,8)))`.
+
+The row-level mean is 2.6. The equally weighted person-level mean is 5.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Clustering before QC, with apoptotic cells and empty droplets clustering

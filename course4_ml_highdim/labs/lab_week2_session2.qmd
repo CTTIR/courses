@@ -146,6 +146,25 @@ Explain briefly that SHAP values are additive by construction: the
 sum of contributions plus the baseline equals the prediction.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Reconstruct a prediction from contributions" appearance="simple" icon=false}
+An explanation gives a baseline of −1 on the log-odds scale and three contributions of 0.8, 0.4 and −0.2. Recover the predicted probability. Why would treating 0.8 as an increase of 80 percentage points be wrong?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Sum the baseline and contributions on the model’s stated scale. Apply the inverse logit once to the total. The resulting decomposition depends on the background data and the treatment of related features. It describes a prediction and cannot by itself identify what an intervention would change.
+
+Check in R with `plogis(-1 + sum(c(.8,.4,-.2)))`.
+
+The contributions sum to one and offset the baseline, giving log odds of zero and a probability of 0.5.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Interpreting SHAP values as estimates of causal effects.

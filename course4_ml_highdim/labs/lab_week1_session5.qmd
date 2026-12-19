@@ -144,6 +144,25 @@ the UMAP essentially unchanged; the picture is about neighbour
 structure, not exchangeable labels.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Check neighbourhoods across two embeddings" appearance="simple" icon=false}
+For one observation the original five nearest neighbours have IDs 2, 4, 6, 8 and 10. A UMAP plot places 2, 4, 5, 6 and 7 closest. A second embedding places 4, 6, 8, 10 and 12 closest. Which retains more of this local neighbourhood? What else should be checked?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Count the overlap with the original five IDs and divide by five. Repeat across observations, random seeds and neighbourhood sizes before preferring a display. Retention for one point provides little information about distances between separated groups in the plot.
+
+Check in R with `sapply(list(c(2,4,5,6,7),c(4,6,8,10,12)),function(x) mean(x %in% c(2,4,6,8,10)))`.
+
+The first embedding retains 60% of the neighbours and the second retains 80%.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Interpreting distances between clusters in a UMAP representation as

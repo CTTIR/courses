@@ -144,6 +144,25 @@ Emphasise the "deviations" norm — pre-registration does not forbid
 change, it requires disclosure of change.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Document a departure from the analysis plan" appearance="simple" icon=false}
+A registered plan names one primary endpoint and four exploratory outcomes. After seeing all five results, the team highlights the smallest p-value as primary. Under five independent true nulls, how often would at least one result fall below 0.05? How should the report handle the change?
+
+<details>
+<summary>Show the worked answer</summary>
+
+The probability of avoiding a small p-value in all five tests is 0.95 to the fifth power. Keep the registered result in its original role and label the additional comparison exploratory. Record when the change was proposed, who had seen the results and why a later confirmatory study might be useful.
+
+Check in R with `1 - .95^5`.
+
+The family probability is about 22.6% under the independence assumption. Dependence would change this calculation.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Completing pre-registration without specifying a concrete analysis plan.

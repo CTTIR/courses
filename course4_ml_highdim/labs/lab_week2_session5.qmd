@@ -141,6 +141,25 @@ Show `last_fit()` as a one-liner for the finalise-then-evaluate step
 if time.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Test when a recipe learns its mean" appearance="simple" icon=false}
+A training fold contains predictor values 2, 4 and 6. Its assessment fold contains 100. A centred assessment value is reported as 72. Which preprocessing step probably used the wrong rows? Reconstruct the expected output of a recipe trained within the fold.
+
+<details>
+<summary>Show the worked answer</summary>
+
+The training mean is four. Including the assessment observation raises the mean to 28 and produces the reported value. Fit the centring step using the analysis rows, then apply those stored parameters to the assessment rows. Check the same boundary for imputation and feature selection.
+
+Check in R with `c(within_fold = 100-mean(c(2,4,6)), pooled = 100-mean(c(2,4,6,100)))`.
+
+A correctly trained recipe produces 96. The value 72 reveals that the assessment value entered preprocessing.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Normalising the entire dataset before splitting it, thereby introducing data

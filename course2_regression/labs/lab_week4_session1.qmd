@@ -156,6 +156,25 @@ If time permits, loop the power simulation at different effect sizes
 to make the power loss visceral.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Predict a fall after selection on a high score" appearance="simple" icon=false}
+Two measurements have the same mean of 50 and the same standard deviation. Their correlation is 0.6, and the conditional mean of the repeat is linear. Select people whose first score is 70. Predict their average repeat score in the absence of an intervention.
+
+<details>
+<summary>Show the worked answer</summary>
+
+The first score is 20 above the population mean. With equal standard deviations, the regression slope equals the correlation. The expected repeat excess is therefore 12 points. A comparison group selected using the same rule helps distinguish this tendency from a change caused by an intervention.
+
+Check in R with `50 + .6*(70-50)`.
+
+The expected repeat score is 62. Selection alone can produce an average fall of eight points.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Dichotomising a variable to avoid evaluating the slope.

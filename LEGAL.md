@@ -1,8 +1,14 @@
 # Legal pages — Pflege- und Build-Hinweise
 
 `impressum.qmd` ist die vorhandene Rechts- und Kontaktseite. Navigation und
-Footer verweisen direkt darauf. Separate Datenschutz- und Haftungsseiten oder
-ein VG-Wort-Filter sind in diesem Projekt derzeit nicht implementiert.
+Footer verweisen direkt darauf.
+
+Die Vorschau und der Suchindex enthalten keine Zählbilder. Erst nach den
+Prüfungen im Hauptzweig vergleicht der Veröffentlichungsschritt jede
+freigegebene Seite mit der geprüften Textfassung. Nur bei Übereinstimmung
+wird die zugehörige Bildadresse eingesetzt. Geänderte Texte bleiben bis
+zur erneuten Prüfung ohne Bild. Die Datenschutzhinweise stehen im
+[Impressum](impressum.qmd#vg-wort).
 
 ## Einbindungen
 

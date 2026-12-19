@@ -165,6 +165,25 @@ Mention that the Pareto k-hat diagnostic from `loo` must be checked:
 values above 0.7 on many observations invalidate the comparison.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Choose a validation unit for a hierarchical model" appearance="simple" icon=false}
+A training set contains 30 centres with ten observations each. The model has a random intercept per centre. The intended users work in centres absent from training. Compare leaving out one observation with leaving out its whole centre. Which predictions answer the intended question?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Leaving out one row still supplies nine neighbours for estimating its centre effect. Holding out a centre removes that information. Predict for a new centre by averaging over uncertainty in its unobserved effect. Use grouped validation and examine the spread of scores across centres before reporting an average.
+
+Check in R with `rbind(rows_in_training = 30*10-c(1,10), same_centre = 10-c(1,10))`.
+
+The two training sets have 299 and 290 rows. The number of training neighbours at the held-out centre falls from nine to zero.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Using a flat prior in a hierarchical model with a small sample and obtaining

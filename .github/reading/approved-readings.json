@@ -1,0 +1,697 @@
+{
+  "site": "https://cttir.github.io/courses/",
+  "readings": {
+    "appendices/common_errors.html": {
+      "characters": 2346,
+      "selection_sha256": "0a345a82f074b2b81aaa52c8d642e4c0d77cbe44327e7ea6fd80f437d56e26de",
+      "body_sha256": "0a345a82f074b2b81aaa52c8d642e4c0d77cbe44327e7ea6fd80f437d56e26de",
+      "omit": [],
+      "address_sha256": "4934e266dd4d6b55c975090c996b241032f18a3355e70597a1d3bb42c7ac8474"
+    },
+    "appendices/glossary.html": {
+      "characters": 5828,
+      "selection_sha256": "322b867a3c7ff49b786ae2911443650e7a19b1ddaca58ca42bd2835b40390312",
+      "body_sha256": "f4d79f141d200becb557b702d30f5156be1f009ce82246f6622cafcb8eca87e1",
+      "omit": [
+        "5.0"
+      ],
+      "address_sha256": "ef0db76092acb9a4f1e52da77eaf1e019d52ade038ea6f97f25addfc12ef537a"
+    },
+    "appendices/research_workflow.html": {
+      "characters": 1879,
+      "selection_sha256": "eda1cd12a604c25f4a64dff4bc23cf60a743a7aae98577dedbc662342aba80a1",
+      "body_sha256": "eda1cd12a604c25f4a64dff4bc23cf60a743a7aae98577dedbc662342aba80a1",
+      "omit": [],
+      "address_sha256": "1e7c5e3fe22199b33a39fdbfbdbef7fcbac71d085990abbc036dc7d7ee2f47ed"
+    },
+    "appendices/writing_a_report.html": {
+      "characters": 3089,
+      "selection_sha256": "7064041e465c0e491504969821f9c3af767a9d90ac4e250e924789554508668d",
+      "body_sha256": "7064041e465c0e491504969821f9c3af767a9d90ac4e250e924789554508668d",
+      "omit": [],
+      "address_sha256": "108376c778e0bbddc6347fb6abd6a5fd5fd1a309d9b972b2ca49317e17660c44"
+    },
+    "course10_responsible_tools/labs/lab_week1_session1.html": {
+      "characters": 2312,
+      "selection_sha256": "a87181c9eae19138380a11d599b5d8845de3eecb012ff3185407cc6ee7a32354",
+      "body_sha256": "6dd4cf7e15afd3e78ea0ab8a6cc182ce06c236827a29ad6919ac4f3815238eec",
+      "omit": [
+        "6.0",
+        "6.1"
+      ],
+      "address_sha256": "6d0871092cd8916f60059fb95bc748aaf53f1e7a41be4e6a631f8934b50fdbb2"
+    },
+    "course10_responsible_tools/labs/lab_week1_session2.html": {
+      "characters": 2401,
+      "selection_sha256": "aecf0bcc13ec0f12c4c4ca129e033d0d7f12a510ffc02b20a9b01bbb8d8185db",
+      "body_sha256": "f8a7457d7bf9b28079a73a17617f02a0edfb355b0aca69e8403d9c578088d801",
+      "omit": [
+        "7.0",
+        "7.1"
+      ],
+      "address_sha256": "959ec8dfab4b0ab434041d931d3fbd4051844d57bc6f550ebbaa4601cebbbb5f"
+    },
+    "course10_responsible_tools/labs/lab_week1_session3.html": {
+      "characters": 2419,
+      "selection_sha256": "197692fda08036b86212bce6d6fc904c6702a17812cfe1000dbf7de4adf243b5",
+      "body_sha256": "5813122c3f412bba8906660c8862864a40d1f3d0bf122557e0f6f32d848d6e30",
+      "omit": [
+        "7.0",
+        "7.1"
+      ],
+      "address_sha256": "4fbb1ed275a2cc9c5961c3992658261e9b1d2f3e51db25566642b61e5aac5fd7"
+    },
+    "course10_responsible_tools/labs/lab_week1_session4.html": {
+      "characters": 2199,
+      "selection_sha256": "913b7f82c7478810fae8591e71161e627d6fc0dae1e9becf20729bc270c08c09",
+      "body_sha256": "42e2f81f89f9bf478e5dee1f2206dc6818718bcfa08d38b628204d20f93180bf",
+      "omit": [
+        "6.0",
+        "6.1"
+      ],
+      "address_sha256": "81ffd730712da804131ccd813cf06eba577845ed21784457ba246cc0748a982f"
+    },
+    "course10_responsible_tools/labs/lab_week1_session5.html": {
+      "characters": 2397,
+      "selection_sha256": "12189845a55afa58dc27a50de72f2c37556cb13b8359034d712f33f01c5810f8",
+      "body_sha256": "f12c06679e34fbb6ff0773f1a4aba3c2075657ecba2f1d622ccaecb14b6d353f",
+      "omit": [
+        "6.0",
+        "6.1"
+      ],
+      "address_sha256": "fe0956264097ebea158441a3b66ea9f2ff97c8dcf31aa52e63c22cd97c513f30"
+    },
+    "course1_foundations/labs/lab_week1_session1.html": {
+      "characters": 2225,
+      "selection_sha256": "a354a0016fd38b5555324f76c38c0932a862a10509734711caddd0ef45fd1781",
+      "body_sha256": "73c91ecce3d3c26f96371c08965d2c614c074cfa45f92fd682c6b78a7594e195",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "e2ff27d1d7031b53de990d287c05e01a41a634f3f975aa90df74b2febace7517"
+    },
+    "course1_foundations/labs/lab_week1_session2.html": {
+      "characters": 2603,
+      "selection_sha256": "85ab3d5da416160db177bca93a92d795a770324b97152c0fa8b904d88b20a732",
+      "body_sha256": "941afaf7725b33deaba5bf570de205fdc336cfd484a644a8508da6659e802efc",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "bb9263467c7f805b733a10a9dfc5fcacbb2a26db023ab03607d8a53e7724266e"
+    },
+    "course1_foundations/labs/lab_week1_session3.html": {
+      "characters": 2326,
+      "selection_sha256": "85af0886e0fb6ac519f4cc404f24d565a39ac51a3f9226cfeb6d94529a9bc878",
+      "body_sha256": "7b05089e7f3b0d49c6c4a672f4c3ce18085a3ea75efae9b516401a625f645a48",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "dabea09bfeeb1dbe51c29f3f0752dfa57424b1b92f7e18b3dcf21d1d26969750"
+    },
+    "course1_foundations/labs/lab_week1_session5.html": {
+      "characters": 2080,
+      "selection_sha256": "d4af57ceae33937dea13eb7d61f45d99ef865bca6a49d4b5bc7d1fab7b01bc5f",
+      "body_sha256": "e7be5e5d4bc745541999c7160d96be891280dc95cd248db090ab393bc0dff621",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "89212aae410dbb25f06d27fb82c5963c776ca3b48f31b13c47f86520e748fdf7"
+    },
+    "course1_foundations/labs/lab_week2_session1.html": {
+      "characters": 2094,
+      "selection_sha256": "2f340b492ae0e3e8122d4aff3bc6a29e61789261d670d861177a54ac316dece4",
+      "body_sha256": "c20c6a2209bf107a6cb46b308c1154f72590ba717e19a3edbe50a46dbc5b501c",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "d1c8725b22bd0f989b3d0ad0ddc64e03fdfec518bc5c75038c68f390cb59311c"
+    },
+    "course1_foundations/labs/lab_week2_session2.html": {
+      "characters": 2289,
+      "selection_sha256": "c6e57b9ee130e160625f5d38a0b474ff659a62dd0e2975b7a5493d12df6cb5ea",
+      "body_sha256": "9f3eba7032f1c070a2c1521f5d09fbb18657cf70fd6a6e9470b4df297dd996a2",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "53f2e63e3d8cb8b8a6467acdc77338380d8f3790e9f4706d5a36c7be58259d30"
+    },
+    "course1_foundations/labs/lab_week2_session3.html": {
+      "characters": 1988,
+      "selection_sha256": "9cc0bbf754ea5e5e82b6f1d8f7c30d8799a88fc646b71d2ee803c869e199351f",
+      "body_sha256": "142cb96675c78fae369da759ecc4788b77ab866f71e9185f4ccf1f9c3373048e",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "948ff89ff15fda04cd3a760ac3d5b89cafb92dccaf78b07b286795cd1f137df1"
+    },
+    "course1_foundations/labs/lab_week2_session4.html": {
+      "characters": 2047,
+      "selection_sha256": "8ccd2dfafad1749901175bf43ea789b79c4f71879684fc0dd047966dea961983",
+      "body_sha256": "812dcb295df56dc39bb1ad463b82a30961844d0f60114ae961ec36b925f9b4e1",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "b33455d96bf17d1d7696a9d614283fa63777ef9883c780e432d3097d1964a209"
+    },
+    "course1_foundations/labs/lab_week2_session5.html": {
+      "characters": 2139,
+      "selection_sha256": "404b497e6056c467b7d29dbacb628b7b6d8ae3802a3f7f9709bd632cc95fb08a",
+      "body_sha256": "69970202f0bcd97278fa3667818e1fdae93b457db777320a675a1244dd38ce64",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "5a41fa90f498bf55be0a63f803b123b49a749bc032277cd2e25d5cd66ad9ab9f"
+    },
+    "course1_foundations/labs/lab_week3_session1.html": {
+      "characters": 2169,
+      "selection_sha256": "7e9cfe7da2c1991df4f33c1732ffc6af4eaa1d2fa901322de8260e3ef7f882e1",
+      "body_sha256": "55ed4c27800adf8807b04ade775724f3519fed233b4ee567aa3add0633ed7941",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "c5ed75f6a54de1f0821d9f7864567729e2fddbd54696d6384844f44c21fb34cd"
+    },
+    "course1_foundations/labs/lab_week3_session2.html": {
+      "characters": 1840,
+      "selection_sha256": "159f196c536ff7d060f5254e8a83c5d640d89007703f276df1ab1f2838990239",
+      "body_sha256": "a01fb33b5270229c59578482a72b6a64a4b5ddb2ba949016f191cff3defe5798",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "bb1b05f9fe46d735fea0ac8b40dd9ca9376a44963b5b6ce394ca2808ddcdf337"
+    },
+    "course1_foundations/labs/lab_week3_session4.html": {
+      "characters": 1852,
+      "selection_sha256": "5f4bb4295eb03ed794703b2a77f3f5999de2d2dbf332afbb39e90c0dabe7f6f0",
+      "body_sha256": "f1bd152133e68aac79f62fa6b8b2c0d60897567d6f4c385f773246fd82dad8df",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "ea50258a4a6139bf92934c9dafd6fb213a5bba71ba462b4eda61d83c8e7f39a9"
+    },
+    "course1_foundations/labs/lab_week3_session5.html": {
+      "characters": 1874,
+      "selection_sha256": "bdeabd96e988e1c3716791cac5fa42cb093845dc14f472879a74f24eab95e0d9",
+      "body_sha256": "5b04daa19b68c82788a053750c2050ddebb2a94c56afd56fb669aa28f36f7716",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "ab8da84225e5092c9542573224d8d669dddf0e75374b6ae7d89406afa6e1536e"
+    },
+    "course1_foundations/labs/lab_week4_session2.html": {
+      "characters": 1943,
+      "selection_sha256": "65c508426d632f9178f584142b7c5d1184fcb0cbfc5f37adcd422a7f5b8c1f58",
+      "body_sha256": "a163b7468683d4dffccdeaf15058bb08d697a0fd51e3d5e8415d75eaf36d7fdf",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "905d7164f3859529e099e7c70fc6adcf47ec35e89e6bc7cc1b3af695d936dda0"
+    },
+    "course1_foundations/labs/lab_week4_session4.html": {
+      "characters": 1922,
+      "selection_sha256": "d7110d2b8f390fcaaaa50540b23c84a5565f19e5310755445f9c909cad6993a7",
+      "body_sha256": "cef82065c708e78d03d131f1635110bdeac58e62e1f2b270853cd554fecaafb7",
+      "omit": [
+        "0.0",
+        "4.0",
+        "4.3",
+        "4.6"
+      ],
+      "address_sha256": "68326269fdc60be74a03ccbc9736a961bfc979573240ac34d431823fcd28bdbb"
+    },
+    "course1_foundations/labs/lab_week4_session5.html": {
+      "characters": 2158,
+      "selection_sha256": "76aea0155e32590e4c4f3351723589f578304bb8a8897ad54aa3e415f6cbe00b",
+      "body_sha256": "87e8f18a37e13dce253605b4c063f61a55fc3371662cf0106a482b560fcd3eba",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "ee356e41a92a6376b038551b1084b5038260821cf0be154fbdbb0d5bc9159749"
+    },
+    "course2_regression/labs/lab_week1_session1.html": {
+      "characters": 2691,
+      "selection_sha256": "85690a12428e8873dda29f15ec6ed4f0169d7332c999048fdb1e177c47937ac3",
+      "body_sha256": "51271e716646c1a1af8c14e6b3a659071fefdcc296de5a876b76813327a960b6",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "419be4c327f07c97fcd021114e0fc2eb567469f884c325b81830e1e702b3bac6"
+    },
+    "course3_design_causal/labs/lab_week1_session1.html": {
+      "characters": 2619,
+      "selection_sha256": "82771f59cbe465364fd78f21ef69dcab346767b6cd8fd53190d2f4ae4e784565",
+      "body_sha256": "82771f59cbe465364fd78f21ef69dcab346767b6cd8fd53190d2f4ae4e784565",
+      "omit": [],
+      "address_sha256": "2135699806a7f5b0b23c03a6790d06aa7dab5d0c2f227f09d966735ec175e532"
+    },
+    "course3_design_causal/labs/lab_week1_session2.html": {
+      "characters": 2357,
+      "selection_sha256": "e43d3dea22355c58e3fcf07d55abb824f32e1d51c90408c882bef71949a61388",
+      "body_sha256": "071b2d68b83650d074274465194a7167a60b39a99c318d99aaf80b2e320b488e",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "55f07ceb8c5579396e259a2a7aa2de1579de4041f00b7147062d8561d5fc94f3"
+    },
+    "course3_design_causal/labs/lab_week1_session3.html": {
+      "characters": 2360,
+      "selection_sha256": "4dcb5048add466d18cae944a43fd9d7a6db43a453de595365bd8abbc98d8aa8c",
+      "body_sha256": "8d562e544ed70d9dccbfb809a28953e739ec8541033d74c5fe9a741d055defea",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "27b2242888495aa610fa52fc399a026b0f2346e9ffd64954ec177a81073881cf"
+    },
+    "course3_design_causal/labs/lab_week1_session4.html": {
+      "characters": 2302,
+      "selection_sha256": "f15f3050c53c1c9e466a783fbc098365ba1ddb465ea9ac9fb4ac95f865fe16c5",
+      "body_sha256": "dbbd8c86aceaa7b605113b7df9594c6a7b08e24534f06c12dd6a5dfa1cee3aec",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "a7d9b956f37914bbb20de02d148833ef7e1e31a1b149079dab69e3fa8d707749"
+    },
+    "course3_design_causal/labs/lab_week1_session5.html": {
+      "characters": 1869,
+      "selection_sha256": "303aea3398e3cf91c26a28ce3d124dcb88f954f5a5605ca68961dbdba98e1c70",
+      "body_sha256": "c1e5b783c2aed4501f3118b20060dd61b979f7e4b4eb50e93772ed5d0a4d69f6",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "2f478aa631485e2130918f721ed98b8318f8ce83de5af71452971f8ebeb89a94"
+    },
+    "course3_design_causal/labs/lab_week2_session1.html": {
+      "characters": 2015,
+      "selection_sha256": "cf467b804bd659b8c6e0c27f0c80c83f5f48fd7e65f640bf500a8e0636dee7e2",
+      "body_sha256": "142da00281c66ce1643c70c2371e284c8135370eb533ea87007bd6c3cc206316",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "367374c474e2a7dc0fa55c350a0d209d110a437b0cb25181e1b29524fe85e0ef"
+    },
+    "course3_design_causal/labs/lab_week3_session5.html": {
+      "characters": 1949,
+      "selection_sha256": "566591d05cc0793d2fad2211c35d84f296647196cbb4b7c684858bc286b24129",
+      "body_sha256": "2e46be76d5f83925b5594a11f9cf022a887f8be4539f18443bd182bb40b88816",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "7d0f81775ceee5497a8841f461aba099ff51d887be99cb5e4b3342b165ac8220"
+    },
+    "course3_design_causal/labs/lab_week5_session1.html": {
+      "characters": 1999,
+      "selection_sha256": "61e7f29c5c5c54829507bd346888d32b25d336ad6bdf200cdbc2256916dd8677",
+      "body_sha256": "329d16c57418041344db6550ae8d3ecf98b64ba9b148e46d7715ac878cc96f2e",
+      "omit": [
+        "5.0",
+        "5.1"
+      ],
+      "address_sha256": "ee73046d2e0e2ccf5af176af8b0daf4b94fdd98a45517561ac65fa62d0b8d310"
+    },
+    "course3_design_causal/labs/lab_week5_session2.html": {
+      "characters": 2041,
+      "selection_sha256": "c7a9ff37bb79a6389d02ee2fbd989b8a8eb43dd786b955108405442bf9181fa2",
+      "body_sha256": "794dc57dabd009574e8cfec624bc4dfbb0e466a4aa8b4b2ccaa7b0fabcb40926",
+      "omit": [
+        "5.0",
+        "5.1"
+      ],
+      "address_sha256": "73f55a230670e9a359fd3b6d633fd1a1fcf3fa77f6f261b63c0880b04f9f04a0"
+    },
+    "course3_design_causal/labs/lab_week5_session3.html": {
+      "characters": 1964,
+      "selection_sha256": "96c0f11fa9642ce80865490d981c8d612dab03467b6ba7bb981b2fe93616dab5",
+      "body_sha256": "6940f6d6336353206be19cd7b6bf1f601bf7480447d7e48b2399e0279ac34085",
+      "omit": [
+        "5.0",
+        "5.1"
+      ],
+      "address_sha256": "ac73eb49e86f42ff9277b6ce514ba639ffa8c3c5c148af5ac77b0d1e9266eb00"
+    },
+    "course3_design_causal/labs/lab_week5_session4.html": {
+      "characters": 2047,
+      "selection_sha256": "a5e0a60696633dd78057e81ea579c80d0764308d40a6f7351ee41fa73c5f4dfe",
+      "body_sha256": "abe1f676eb5d1adb58ea475b1e07abe56c0f1f18a2a4ca7c3c5f32c2ae13d287",
+      "omit": [
+        "5.0",
+        "5.1"
+      ],
+      "address_sha256": "6449ae48e6ab5df38472e954bae3f73038e025ad4396ca6a875b171691496b8e"
+    },
+    "course3_design_causal/labs/lab_week5_session5.html": {
+      "characters": 1996,
+      "selection_sha256": "51f6012af57560403b668671f5043ed0e81689d623c20e014bddeee627239dcc",
+      "body_sha256": "f7bf01063d0b2d105fd3a55018a8b58289eb458892caa351e822acbca0f94e2e",
+      "omit": [
+        "5.0",
+        "5.1"
+      ],
+      "address_sha256": "6df204e170ec898e50fa12c3b006a37586fdabb36c849f1254d0bb51faacbca4"
+    },
+    "course4_ml_highdim/labs/lab_week1_session1.html": {
+      "characters": 2946,
+      "selection_sha256": "48e7b316ff04dae8caff0fec27b9f8585aa24ff13a8234d41bb90d16181a061d",
+      "body_sha256": "e4370a27ec63d7b9ab2d443da11eb7a80fe43e141dd56160faf6896c22734daf",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "c189d2fa7a33b40647240591df33d146e5e5d9f9b5e88c5151a677ee8e04fe2e"
+    },
+    "course4_ml_highdim/labs/lab_week1_session2.html": {
+      "characters": 1993,
+      "selection_sha256": "defc58c257550cfe01dd7725abe3745a97e6c360470f83122ab5385e65cfba57",
+      "body_sha256": "7cc10b7176f937ea1799a7051ecfe788472ceb1e9d2e2d089cf936af127a76ad",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "70407c6ce796bbd8b25148acb58d22474fb0214f38c81c4ca67f9c4057b402f8"
+    },
+    "course4_ml_highdim/labs/lab_week1_session3.html": {
+      "characters": 2013,
+      "selection_sha256": "37a4f41fe7dee9f3f196258d865ba5caa85a4b4ebdd700b44e807a2b29af4aba",
+      "body_sha256": "f6c9478bbb0fb6e3843865e156e551ac68027501ad5f0e12f4928b5b3ccb8481",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "c40a409c0bd82bde2fe4d1120839692fb513713d6f2616520678b297eb49cba8"
+    },
+    "course4_ml_highdim/labs/lab_week3_session1.html": {
+      "characters": 1957,
+      "selection_sha256": "2f5c1cd115831717c22ccf74163c638b0635f2a355cb88812f7be81dbd6b12a7",
+      "body_sha256": "e45cb56a865aafb1cdbc0dc365f07c26feb6c85e077bb46c1e354756e78320d9",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "e2e0bfe91c4cc97026f21a85009c3faa0c15dc4480bd896e800874d24c3e9f2e"
+    },
+    "course4_ml_highdim/labs/lab_week3_session2.html": {
+      "characters": 1804,
+      "selection_sha256": "65abf4e78ad2ab60ead93f0066e824950311abd496ddf2900b0ace9d3b8a07c0",
+      "body_sha256": "98deeccfaf6cc8e8dbe291f7547014516255ea352dc2cb2496405fd655c11f11",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "d8ea25f55689ee1abaca2aed0fa3c0871ccfcef6f4b9aca492412c901de3529f"
+    },
+    "course4_ml_highdim/labs/lab_week3_session3.html": {
+      "characters": 1887,
+      "selection_sha256": "f1216d3c8fd9a589eb47024b9c91bc3e8f49eda794d2e473887bc61c1cad20f7",
+      "body_sha256": "93aaa6e9d61f520ff03411f7061c895b0bb65d17e40208d4dc7a6dcb8e94820c",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "eae9f769bfb71fceb86a77ce7d9f83634b6a015700ad53004fdf198982a2f0d5"
+    },
+    "course4_ml_highdim/labs/lab_week3_session5.html": {
+      "characters": 2242,
+      "selection_sha256": "cf98247cc6a52051c668943190ddf3bc8132fb57f2e22a5e7b1b4d2e524e516e",
+      "body_sha256": "cdec6cd90864e04e7e1c7095f44f068de90fa9448937fe7f85e47482e0542741",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "27ed81255c83dd448730eb30fc6cc8eee83cae8660965b815c40d86891d94be8"
+    },
+    "course4_ml_highdim/labs/lab_week4_session1.html": {
+      "characters": 1891,
+      "selection_sha256": "2abf5a1408138670a74d292773b4ad0ddcfbdc381ae16f9fceaa2b882304ccbb",
+      "body_sha256": "a253851b0f2334a62cc83870097ad3a45509e5d081fcaab089e745df066c8a7c",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "8ef47b46fde70bfcdfdecce9fc4e4cf5803542c1e3aea6fa260f17c019c0378c"
+    },
+    "course4_ml_highdim/labs/lab_week4_session5.html": {
+      "characters": 1988,
+      "selection_sha256": "09e8ea8c2496bd9fb40a5098981b850309fe2a644d357a19de92d39d57f96cca",
+      "body_sha256": "7c8b7fef81b39211152ae43f51167da3e3fac8de22584cd14b69cfc06b43a849",
+      "omit": [
+        "0.0"
+      ],
+      "address_sha256": "23aad44460d44c42c461b5352d1487e63338477ba03a88756689611dfc40b3ed"
+    },
+    "course5_visualisation/labs/lab_week1_session1.html": {
+      "characters": 1883,
+      "selection_sha256": "b528f2794d43a73043422b14fee83464a5173772d63b3196fccc5717503b010a",
+      "body_sha256": "d5ea8f0252a5c33a6d903e3da499ca94b358c038409f3d2c2054140c9ac4962a",
+      "omit": [
+        "5.0",
+        "5.1"
+      ],
+      "address_sha256": "efaf877eb898c72d4a5011ed46cf0050fadfea2a4cc4d2dcd5ec820001af4ae4"
+    },
+    "course5_visualisation/labs/lab_week1_session2.html": {
+      "characters": 1865,
+      "selection_sha256": "8c45b83a8efa0d1a5f9e5c27a266225b9e616b08ca82e1b87b49f3d6f11e1210",
+      "body_sha256": "0e156bf6e84b6485201860a9d662d6c476cce9f76b84b4b23cc14f0289a38739",
+      "omit": [
+        "5.0",
+        "5.1"
+      ],
+      "address_sha256": "9c93c70465aa0afec3434913be042b8c33573ed07b38ed265bf6f46367251878"
+    },
+    "course5_visualisation/labs/lab_week1_session3.html": {
+      "characters": 1977,
+      "selection_sha256": "799f7e1b35b825592b26c02d16cce995f6c4c8df72b05ac8ecef667213cf08ff",
+      "body_sha256": "ec22e6b6a53a41586fd6ebf14652186250d0b86bde862616fae79dc710ac27a3",
+      "omit": [
+        "5.0",
+        "5.1"
+      ],
+      "address_sha256": "76779b688b49c3ecb477ec61568911656006a01e6f7989abbbcd3c9f86d6fb47"
+    },
+    "course5_visualisation/labs/lab_week1_session4.html": {
+      "characters": 1852,
+      "selection_sha256": "5379e7c0ea5f5197b0d8abeac5543042d04060a9af5bcef35c8f067482049b60",
+      "body_sha256": "e223ab7296eeaf98e83e14a956fadae2dae046af7ccbec466da34b0cc4734c3f",
+      "omit": [
+        "5.0",
+        "5.1"
+      ],
+      "address_sha256": "459ac88b7cb6d0d2f016d09c4f2f78ec284042dbe8eef04e0bf05ca3768f5b6c"
+    },
+    "course5_visualisation/labs/lab_week1_session5.html": {
+      "characters": 1882,
+      "selection_sha256": "e013ecf0e131a682aa6fc7f4667784a2a25003c05a2b720a28313a086f31115d",
+      "body_sha256": "1e64cff7b6a2228148a2e2f8506be93f490a8f25c56f103cb7072d26954738fa",
+      "omit": [
+        "5.0",
+        "5.1"
+      ],
+      "address_sha256": "64b26a32bf2044f6d6faaaecf465fae31eda5d197e3f8b1a36398e9e889bff37"
+    },
+    "course6_phenoloom/labs/lab_week1_session1.html": {
+      "characters": 1935,
+      "selection_sha256": "8aed4cb8a7ffcae17fc813aad8ff7005443e8aac2edaae06a9f96807d468d29c",
+      "body_sha256": "77e9e9e46648ab949369cec7048a5773b535db6722b2f6bfd2109d6a58d3ff6e",
+      "omit": [
+        "5.0",
+        "5.1"
+      ],
+      "address_sha256": "d7be0e57901fc7588bc3c5af35d61d478093e399c41c509b334b1e97d6f7099d"
+    },
+    "course6_phenoloom/labs/lab_week1_session2.html": {
+      "characters": 1850,
+      "selection_sha256": "fc273759c61650db6dabcf282d5501eaefce57b356328be61e638e6f9af7df47",
+      "body_sha256": "13695afc340d28dc4169cf67f19db21eda7808c80812818646f5dfa174441595",
+      "omit": [
+        "5.0",
+        "5.1"
+      ],
+      "address_sha256": "7e13b86ad97c9fb4b5885051352f8fe92edcb8b5fe3b9c463fc21d9199554dae"
+    },
+    "course6_phenoloom/labs/lab_week1_session3.html": {
+      "characters": 1892,
+      "selection_sha256": "1165d8b57f29f1ae0ff26ca6c78af2a6fb7521da4217882f0596c4c0572b065d",
+      "body_sha256": "0dfcfec3de203272623acf7c8e6d2477c214038a06119481aee9aed97c96f3e6",
+      "omit": [
+        "5.0",
+        "5.1"
+      ],
+      "address_sha256": "a7bfef2f6189f5c8fcadb051eb403dfc69e12b217fd2ff777450e6a823d2c943"
+    },
+    "course6_phenoloom/labs/lab_week1_session4.html": {
+      "characters": 1859,
+      "selection_sha256": "50e37f923bb575d05544f89e2b3825888d5859018d0438cdac472feb1d8aca6d",
+      "body_sha256": "d50c1da6d9f5f2ba26eb44e36cb4fae9f032f4d9439d5b2788c65f14f30fabdb",
+      "omit": [
+        "5.0",
+        "5.1"
+      ],
+      "address_sha256": "b229beda70a10579229034ce4f0ac283400785212194b86976e336e8ff57c24f"
+    },
+    "course6_phenoloom/labs/lab_week1_session5.html": {
+      "characters": 1926,
+      "selection_sha256": "c3394a03f7a31b15905bec80b52fc3dd2feea6b3f4c0eea3d8fd948f74222697",
+      "body_sha256": "a72b79792b477a5a9b9e183068e730493da6d85929575923d1e5c836fea5db32",
+      "omit": [
+        "5.0",
+        "5.1"
+      ],
+      "address_sha256": "cfd0964ce3dbfbda7e0552dcdcd8bbcf451efd4b06d6bb7079ca9c74d0a2b51d"
+    },
+    "course7_hyperloom/labs/lab_week1_session1.html": {
+      "characters": 1890,
+      "selection_sha256": "138621c0d5591e8954e7a2fab5807a34b4b2543036ff6dd44a6677fe2ee05209",
+      "body_sha256": "9af9f6cfc3445ab24f6f7914c239064da400e9a024dde1486adc9fbceb8b20d9",
+      "omit": [
+        "5.0",
+        "5.1"
+      ],
+      "address_sha256": "722224ecf7c7277480454a07780792992cf44109d89dd58bc935137362314c88"
+    },
+    "course7_hyperloom/labs/lab_week1_session2.html": {
+      "characters": 1887,
+      "selection_sha256": "f98c27553ede2724e27594fd8d89a52ab2861a85d2bd1359639cdf3148997f31",
+      "body_sha256": "30b229ea3ced37be4dac10e536f3e62c65504d3f1ab71dc503c94a2cd76386d5",
+      "omit": [
+        "5.0",
+        "5.1"
+      ],
+      "address_sha256": "1be7c74386025148225546d6fe78f0bafd5d2ea644bfcdf044ccd422303772af"
+    },
+    "course7_hyperloom/labs/lab_week1_session3.html": {
+      "characters": 1940,
+      "selection_sha256": "2e37d80c3f0a0e24d416c0bd9cd1089a1731cc93c91f8f58b6850a005b8af4de",
+      "body_sha256": "cec0b2cedc057db737a2a57a0421b5fe7df43baec6ff85a4ec806bf3a95e0af1",
+      "omit": [
+        "5.0",
+        "5.1"
+      ],
+      "address_sha256": "092c4ea2d62975a674b23c065dea0bedc5a796808732ee70c0a45a73bc11f489"
+    },
+    "course7_hyperloom/labs/lab_week1_session4.html": {
+      "characters": 1853,
+      "selection_sha256": "5fa6d1b460d2e30d3bb7e593527b4b713e395d44af702abd0b77b2ab05be92be",
+      "body_sha256": "8ed101252dee93d80b42f3e80bf19ea0b4e75fffa2e4082674bcfdd457a9ff95",
+      "omit": [
+        "5.0",
+        "5.1"
+      ],
+      "address_sha256": "63c5d41b5c53c531efaf9be2b420cdbdb8376179f5c00a8e8f0beae7f345d80e"
+    },
+    "course7_hyperloom/labs/lab_week1_session5.html": {
+      "characters": 1907,
+      "selection_sha256": "6bc2987a7e523e33a72596b57bbae9cae7e00c7d4d166d39a1b8d585121a34ca",
+      "body_sha256": "5ef590be75825438a92716f76031de734c9c3fc6fdf2ca6576302516157d129e",
+      "omit": [
+        "5.0",
+        "5.1"
+      ],
+      "address_sha256": "196dd90b48dc54205f9dce0d76d5407141d991309f7fc7cd8ccebf5b75eb91ff"
+    },
+    "course8_dicom/labs/lab_week1_session1.html": {
+      "characters": 1928,
+      "selection_sha256": "482f4893657d3b6d8b8a63a22c4c4ac48ba90d981c19eff9d08531a7219ac700",
+      "body_sha256": "c34c52c286bf5fb99fa45ea2ddd4491785d27cb54b681fd51f47c926a4b3aeb8",
+      "omit": [
+        "5.0",
+        "5.1"
+      ],
+      "address_sha256": "f2254139e934b6973bef1947ba2f156dfb027786e74d725f7547609cc5b88fa7"
+    },
+    "course8_dicom/labs/lab_week1_session2.html": {
+      "characters": 1953,
+      "selection_sha256": "8d42e9fbcea9222e4d5130ce9b47f391b17bb0b73574f19f07bbccc925023ff6",
+      "body_sha256": "79513059aa1bce209ea51784d54cf5264f865430bc22cc44d4966ca774be6faf",
+      "omit": [
+        "5.0",
+        "5.1"
+      ],
+      "address_sha256": "a1532c10704e2b2dbc48b96ea753651ee109c235904cbd97df4df487b4ff1f4b"
+    },
+    "course8_dicom/labs/lab_week1_session3.html": {
+      "characters": 1910,
+      "selection_sha256": "479dddce75deb04436d5f6d423637807701d8305e33c6b40df5afa1ac975dc83",
+      "body_sha256": "b221f35ab7b764721a393dba6af196f3caf61610d59cbf8abff8ba7c84142789",
+      "omit": [
+        "5.0",
+        "5.1"
+      ],
+      "address_sha256": "d052b0aa031294ef06675722da7906dc000ec283b8a8a5deedc834d6b15f01bd"
+    },
+    "course8_dicom/labs/lab_week1_session4.html": {
+      "characters": 1859,
+      "selection_sha256": "78ccea651ec1d2107da5aeb379128d7bdd38f4022dfe6bb9a7424ef535f88cd4",
+      "body_sha256": "fd11010ed750bccdaae36825d9f823414bf8d40e474056050500e55e6cc205e0",
+      "omit": [
+        "5.0",
+        "5.1"
+      ],
+      "address_sha256": "dac13fa4fc21fc9b3370861037cca55442aa2efe6c55114c76c96e2cbc12988c"
+    },
+    "course8_dicom/labs/lab_week1_session5.html": {
+      "characters": 1905,
+      "selection_sha256": "7d0c0a3a513da5fea4ede2751bc63144554ac60b36df2cde9f1c30a688b3c9ff",
+      "body_sha256": "357dd80631f3aea54d8254911fef5e630db0ffc0bec4aa55a668e28a7a919b18",
+      "omit": [
+        "5.0",
+        "5.1"
+      ],
+      "address_sha256": "a3095e1ee80f4feea5b2ef80823774a45fd72a2c4fd013717bf606f5db25e550"
+    },
+    "course9_environments/labs/lab_week1_session1.html": {
+      "characters": 2786,
+      "selection_sha256": "2b26af2987682cc2f792a8860e54580ca77444a439f0432b5b87315f05a4f51e",
+      "body_sha256": "d669d34872e4ef17e09adb506cd85956316f89d4e7d43aa86134db65cf9d10e8",
+      "omit": [
+        "7.0",
+        "7.1"
+      ],
+      "address_sha256": "8f6bccc3af80e96608543f3974e10be10e8942c5d84a0c2aee94ee1c3382310a"
+    },
+    "course9_environments/labs/lab_week1_session2.html": {
+      "characters": 2645,
+      "selection_sha256": "b4547cc43cb72258d4792732cb4a70136b3670d45b52b9595fae098526073a67",
+      "body_sha256": "d76764a7fc0d578b7e6ba4c2e4be1c5e412f350a82a79a26ba894049c8c9fdb7",
+      "omit": [
+        "8.0",
+        "8.1"
+      ],
+      "address_sha256": "c7840625e1523560a3e56bdb648e3ca8caeff8de26ffdce5db95f171ac17047a"
+    },
+    "course9_environments/labs/lab_week1_session3.html": {
+      "characters": 2527,
+      "selection_sha256": "5a108c4beb6075fd03f007d7b73995a8c7b3806f7917e7bcb0c774bd90fe7600",
+      "body_sha256": "ac75fa2929b5ed900883c3bf7929cc7246042a233db9ba4d883c470efa807f66",
+      "omit": [
+        "7.0",
+        "7.1"
+      ],
+      "address_sha256": "20471e4336abd95d4ddabf570ec7fc2e07f43ed98f12d7c930b83f78c6a1c073"
+    },
+    "course9_environments/labs/lab_week1_session4.html": {
+      "characters": 2505,
+      "selection_sha256": "65c4d8aa886b2c23e7c5cb5b57f783fc777fdf7c0877c7d7c28dfd92bf2496db",
+      "body_sha256": "253696a1f7eedbd8a9c0c7dc694e8867efaa0630cff0d2046789d69d001d4e24",
+      "omit": [
+        "7.0",
+        "7.1"
+      ],
+      "address_sha256": "ab76bfbf43c6bc8a00284147ad57a264c572d320fc789af04f10aeaf8607bc7c"
+    },
+    "course9_environments/labs/lab_week1_session5.html": {
+      "characters": 2551,
+      "selection_sha256": "a26893a4df290e9429be2787eaa6c7a447502ff84e84c73ae2a151a06f41df54",
+      "body_sha256": "5f70bd22c785a05595980f06cb4d89f9e789124d77c69bec7bdb013633d8105a",
+      "omit": [
+        "7.0",
+        "7.1"
+      ],
+      "address_sha256": "232c7661370396c27309715a4bce9a7bc080082024004dfe5e28f8bae17b10ff"
+    },
+    "get_started.html": {
+      "characters": 2874,
+      "selection_sha256": "80bfd2bc3d054ab870ee2895de0b321bb5fef62a7dcb6c0aa91a5ff19f3907bc",
+      "body_sha256": "80bfd2bc3d054ab870ee2895de0b321bb5fef62a7dcb6c0aa91a5ff19f3907bc",
+      "omit": [],
+      "address_sha256": "616ff6f4b12d7ca56fcfc2ca2a988a6edc55d84750366ea0317f2551358cdbc8"
+    },
+    "shiny.html": {
+      "characters": 3036,
+      "selection_sha256": "342a07de76d31d0c39ad5f9d47a93df97a7eef7fd58ed5a5c1d319cf0d098a53",
+      "body_sha256": "342a07de76d31d0c39ad5f9d47a93df97a7eef7fd58ed5a5c1d319cf0d098a53",
+      "omit": [],
+      "address_sha256": "1822317bf18aafb2f0c244cc42adf9ec5fa392fc8cbf46c81422fa61d9c53cbd"
+    }
+  }
+}

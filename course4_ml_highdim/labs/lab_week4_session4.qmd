@@ -151,6 +151,25 @@ Connect the demo to the replication crisis: none of this corrects
 for analyses that were tried but not reported.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Follow the step-up rule through a borderline result" appearance="simple" icon=false}
+Five hypotheses form a prespecified family with sorted p-values 0.008, 0.021, 0.027, 0.080 and 0.30. Apply the Benjamini–Hochberg procedure at 5%. The second p-value exceeds its rank-specific threshold. Does that stop the search?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Compare each ordered value with its rank times 0.05 divided by five. The third p-value clears its threshold of 0.03. No larger rank qualifies. The step-up procedure therefore retains the first three hypotheses for rejection. Keep the planned family intact when reporting adjusted p-values.
+
+Check in R with `p.adjust(c(.008,.021,.027,.080,.30),method="BH")`.
+
+The adjusted p-values are 0.04, 0.045, 0.045, 0.10 and 0.30.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Using nominal *p* < 0.05 thresholds to report the results of a high-dimensional screen.

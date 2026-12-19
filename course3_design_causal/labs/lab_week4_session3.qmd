@@ -128,6 +128,25 @@ studies with sparse networks and that "best on SUCRA" is not the same
 as "best by pairwise CI".
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Keep directions straight in an indirect comparison" appearance="simple" icon=false}
+Two trials report effects on the same additive scale. A minus C is 5 with standard error 2. B minus C is 3 with standard error 1. Assume independent trials. Derive A minus B and its standard error. What could invalidate the common comparator argument?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Subtract the second contrast from the first so that C cancels. Independent variances add even when effects are subtracted. Compare the distribution of potential effect modifiers, outcome timing and the implementation of C in both trials. Differences there can make the indirect comparison misleading.
+
+Check in R with `c(estimate = 5-3, se = sqrt(2^2+1^2))`.
+
+The indirect difference is 2 with standard error about 2.24. Shared comparator participants would require a covariance term.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Interpreting SUCRA as an effect size.

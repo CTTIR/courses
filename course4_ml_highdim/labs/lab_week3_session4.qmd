@@ -161,6 +161,25 @@ Mention that `randomForestSRC::vimp` has a permutation variant worth
 preferring for correlated predictors.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Score survival predictions at a fixed horizon" appearance="simple" icon=false}
+At month twelve three simulated records have an event by month twelve, confirmed survival past month twelve and censoring at month six, respectively. Their predicted survival probabilities are 0.2, 0.7 and 0.9. Which squared errors are directly observable at this horizon?
+
+<details>
+<summary>Show the worked answer</summary>
+
+The first survival indicator is zero and the second is one. The third is unknown because follow-up ends early. Preserve that missing status and choose a censoring-aware estimator when comparing models. A mean over the two fully observed records alone can give a biased assessment.
+
+Check in R with `(c(0,1,NA)-c(.2,.7,.9))^2`.
+
+The observed squared errors are 0.04 and 0.09. The third record has no directly observed error at month twelve.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Assuming proportional hazards in every Cox model. This assumption is often

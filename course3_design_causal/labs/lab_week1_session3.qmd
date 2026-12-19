@@ -158,6 +158,25 @@ A common exam trap is to confuse "fails to reject superiority" with
 "establishes non-inferiority". They are not the same thing.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Read the same interval against two margins" appearance="simple" icon=false}
+A higher score is better. The prespecified non-inferiority margin for the new method minus the reference is −3 points. Equivalence would require an interval wholly inside −3 to +3. The interval at the planned confidence level runs from −1.2 to 3.8. Which criteria does it meet?
+
+<details>
+<summary>Show the worked answer</summary>
+
+The lower endpoint clears the maximum tolerated loss. A gain of more than three points is also compatible with the observations, so the upper equivalence bound fails. Keep the two planned decisions separate. Choosing a wider margin after seeing the estimate would change the question.
+
+Check in R with `c(lower_clear = -1.2 > -3, upper_clear = 3.8 < 3)`.
+
+The non-inferiority criterion passes. Equivalence remains unresolved.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Selecting the NI margin after inspecting the data.

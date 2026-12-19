@@ -148,6 +148,25 @@ Show how to bootstrap the clustering and compute an ARI across
 resamples to quantify stability if time.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Compare two ways of joining clusters" appearance="simple" icon=false}
+One cluster contains points 0 and 4 on a line. Another contains 5 and 9. Compute the single-linkage and complete-linkage distances between the clusters. Which feature of a scatterplot would make their difference important?
+
+<details>
+<summary>Show the worked answer</summary>
+
+List the four distances across clusters. Single linkage uses the nearest pair, 4 and 5. Complete linkage uses the farthest pair, 0 and 9. A thin bridge of points can connect distant groups early under single linkage. Inspect the geometry alongside any dendrogram cut.
+
+Check in R with `range(abs(outer(c(0,4),c(5,9),"-")))`.
+
+The two distances are 1 and 9. The same observations can merge at very different heights.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Treating the partition obtained by k-means as ground truth. The partition is

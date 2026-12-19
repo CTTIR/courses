@@ -155,6 +155,25 @@ Reviewers increasingly expect decision curves. NRI alone has been
 criticised for optimism under misspecification — do not rely on it.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Find the threshold at which a rule breaks even" appearance="simple" icon=false}
+In 200 validation records a fixed flagging rule yields 18 true positives and 42 false positives. At what threshold probability would its net benefit equal that of flagging nobody? Keep the rule fixed while changing the relative cost of a false alarm.
+
+<details>
+<summary>Show the worked answer</summary>
+
+Set 18 equal to 42 times the threshold odds. Solving for probability gives 18 divided by 60. Below that value the rule has positive net benefit relative to flagging nobody. Comparing with flagging everybody would also require the total number of events.
+
+Check in R with `c(tie = 18/(18+42), net_benefit = (18-42*.30/.70)/200)`.
+
+The break-even probability is 0.30. A tiny computed residual near zero is rounding error.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Reporting the NRI without an interval or the context of a decision-curve analysis.

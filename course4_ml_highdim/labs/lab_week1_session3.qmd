@@ -148,6 +148,25 @@ them as reading. The conceptual move — from unsupervised (PCA, FA) to
 supervised (LDA) to two-view (CCA) — is the point.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Check whether a principal component answers the question" appearance="simple" icon=false}
+Two centred features have variances 100 and 1 and zero covariance. Only the second feature separates two classes. What variance fraction does the first principal component retain? What happens if a classifier sees only that component?
+
+<details>
+<summary>Show the worked answer</summary>
+
+The first component follows the high-variance coordinate. Keeping it alone discards the coordinate carrying the class separation. Standardising both features would give equal eigenvalues here, so a one-component choice would still be arbitrary. Compare predictive performance using both features on held-out data.
+
+Check in R with `100 / sum(c(100,1))`.
+
+About 99% of the variance survives, even though the feature carrying the separation is lost.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Concluding that "PC1 is age" from a correlation between age and the first principal component.

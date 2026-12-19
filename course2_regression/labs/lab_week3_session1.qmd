@@ -145,6 +145,25 @@ rather than per single unit; the per-unit OR sometimes looks
 implausibly close to 1.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Translate a common odds ratio into probabilities" appearance="simple" icon=false}
+A logistic regression estimates an odds ratio of two for a one-unit increase in a predictor. Two profiles have starting probabilities 0.10 and 0.50. Calculate the new probabilities and compare the absolute changes. Assume the model has no interactions.
+
+<details>
+<summary>Show the worked answer</summary>
+
+Convert each starting probability to log odds, add the logarithm of two, and transform back. The model adds the same amount on the log-odds scale at both profiles. The probability scale compresses near zero and one, so the absolute changes differ.
+
+Check in R with `plogis(qlogis(c(.10,.50)) + log(2))`.
+
+The new probabilities are about 0.182 and 0.667. The changes are 8.2 and 16.7 percentage points.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Reporting the log-odds coefficient without exponentiating it.

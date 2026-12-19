@@ -206,6 +206,25 @@ Emphasise that "naive CV" is still useful: it is the inner loop in a
 nested scheme. The crime is reporting it as the final error.
 :::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Count fits in a nested validation plan" appearance="simple" icon=false}
+Five outer folds evaluate a procedure. Within each outer training set, four inner folds compare six parameter settings. Each setting requires its own fit. Count the training fits needed for validation, including a refit on each full outer training set. When should the outer outcomes become visible?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Every outer iteration requires 24 inner fits. Choose the setting using only the inner results, then fit once on the outer training set. Score the untouched outer fold after that choice. Pool those five sets of predictions to evaluate the full selection procedure. A later fit on all observations is a separate step.
+
+Check in R with `5 * (4*6 + 1)`.
+
+The validation plan requires 125 fits, excluding any later deployment fit.
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Using the test fold for tuning and then reporting the error estimated in that same fold.
