@@ -117,6 +117,7 @@ format:
     css: css/comparison.css
     include-in-header:
       - file: colour-mode.html
+      - file: greyscale-mode.html
       - text: '<script defer src="/assets/js/comparison.js"></script>'
       - text: |
           <link rel="preconnect" href="https://fonts.googleapis.com">
