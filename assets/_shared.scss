@@ -182,7 +182,7 @@ hr {
    pages can render their own H1 inside `.hero`. */
 #title-block-header.quarto-title-block:not(.default) { display: none; }
 
-/* CTIR avatar (cross-site logo from CTTIR/website) */
+/* CTTIR home link, with transparent artwork for each theme. */
 .ctir-avatar {
   width: 56px;
   height: 56px;
@@ -190,6 +190,9 @@ hr {
   object-fit: cover;
   display: block;
 }
+.ctir-avatar.mark-dark { display: none; }
+body.quarto-dark .ctir-avatar.mark-light { display: none; }
+body.quarto-dark .ctir-avatar.mark-dark { display: block; }
 .ctir-avatar-link {
   display: inline-block;
   margin-bottom: 0.5rem;
