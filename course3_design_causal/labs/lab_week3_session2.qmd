@@ -197,6 +197,28 @@ The probabilities are 0.2, 0.4 and 0.4. The value 0.5 conditions on remaining in
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Distinguish a failure event from a failed device" appearance="simple" icon=false}
+**Synthetic example.** Ten devices start in service. Four fail during follow-up, two of those return to service and one of the repaired devices fails again. No device is lost. A report lists five failures. How many devices have ever failed and how many are down at the end?
+
+<details>
+<summary>Check the calculation</summary>
+
+Four different devices have failed at least once. Three are currently down, while the event log contains five entries. The first-failure endpoint, the number of transitions and the final state occupancy therefore have different numerators. Retain device identifiers and ordered transitions so all three summaries can be recovered from the same history.
+
+```r
+first <- 4
+repaired <- 2
+again <- 1
+c(first,first-repaired+again,first+again)
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Interpreting 1 − KM as the cumulative incidence in the presence of competing

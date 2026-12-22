@@ -161,6 +161,27 @@ At a shared baseline value the fitted contrast is 1.6 points.
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Check an assumption hidden in the change score" appearance="simple" icon=false}
+**Synthetic example.** A model for follow-up uses an intercept of five, a baseline coefficient of 0.6 and a group effect of two. In the reference group, what changes does it predict for people starting at ten and twenty? Why might comparing raw changes answer a different question?
+
+<details>
+<summary>Check the calculation</summary>
+
+The fitted follow-up values are eleven and seventeen. Subtracting baseline gives changes of plus one and minus three. A model for raw change using only group membership implicitly fixes the baseline coefficient in the follow-up model at one. Adding baseline to the change model allows that coefficient to vary and preserves the adjusted group comparison.
+
+```r
+x <- c(10,20)
+y <- 5+.6*x
+c(y,y-x)
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Adjusting for post-baseline covariates, a common problem beyond the scope of

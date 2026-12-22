@@ -164,6 +164,27 @@ The new probabilities are about 0.182 and 0.667. The changes are 8.2 and 16.7 pe
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Identify the event in a probability column" appearance="simple" icon=false}
+**Synthetic example.** A fitted logistic model returns probabilities of 0.85 and 0.30 for the outcome labelled pass. An interface displays them beside a warning symbol labelled failure. Which displayed probabilities should a reader see if pass and fail are the only outcomes?
+
+<details>
+<summary>Check the calculation</summary>
+
+The probabilities of failure are 0.15 and 0.70. Changing the label alone would reverse the warning order. Write an interface test using two known cases on opposite sides of the action threshold and verify the outcome level encoded as one. Preserve the event label beside the exported probabilities so the same ambiguity cannot recur downstream.
+
+```r
+pass <- c(.85,.30)
+fail <- 1-pass
+c(fail,which.max(fail))
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Reporting the log-odds coefficient without exponentiating it.

@@ -200,6 +200,28 @@ Four of eight test samples overlap training. A different file name gives no guar
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Detect a pattern that pooling removes" appearance="simple" icon=false}
+**Synthetic example.** Two signals are sampled at four times. One has readings 1, 0, 0, 1 and the other 0, 1, 1, 0. A network first takes the maximum of each consecutive pair with stride two. Could any classifier receiving only those two maxima tell the signals apart?
+
+<details>
+<summary>Check the calculation</summary>
+
+Both sequences reduce to 1, 1, so a downstream classifier cannot recover their different timing from those maxima. Apply a short adjacent-difference filter before pooling if the direction of change could matter. The two signals begin with slopes of opposite sign. Retain the original recording to check whether the distinction is stable under noise.
+
+```r
+x <- c(1,0,0,1)
+y <- 1-x
+pool <- function(z)apply(matrix(z,2),2,max)
+c(pool(x),pool(y),diff(x)[1],diff(y)[1])
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Applying a CNN to tabular data without exploiting its inductive bias towards locality.

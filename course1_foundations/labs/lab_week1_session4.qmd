@@ -209,6 +209,27 @@ The output contains four rows. A row-count check alone cannot locate the unmatch
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Distinguish an empty row from a missing match" appearance="simple" icon=false}
+**Synthetic example.** A visit file contains keys A, B and C. A results file contains A and B, with values 7 and missing. After a left join, both B and C have missing results. What can the analyst establish before asking the laboratory for clarification?
+
+<details>
+<summary>Check the calculation</summary>
+
+B has a matching record whose value is missing. C has no matching record. Add a presence flag to the results table before joining, or preserve the match index. A check that only counts missing values merges two different failure modes and sends both records to the same follow-up process.
+
+```r
+m <- match(c("A","B","C"),c("A","B"))
+y <- c(7,NA)[m]
+c(sum(is.na(y)),sum(is.na(m)),sum(!is.na(m)&is.na(y)))
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Obtaining an NA after omitting `na.rm = TRUE` from a call to `mean()`.

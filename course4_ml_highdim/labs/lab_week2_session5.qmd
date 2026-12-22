@@ -160,6 +160,27 @@ A correctly trained recipe produces 96. The value 72 reveals that the assessment
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Keep repeated records from crossing a split" appearance="simple" icon=false}
+**Synthetic example.** A training split contains visits from people A, B and C. An assessment split contains visits from people C, D and E. Every row has a different visit key. What should the pipeline check before it estimates performance on people seen for the first time?
+
+<details>
+<summary>Check the calculation</summary>
+
+There is one shared person despite six distinct visits. Place all visits from each person in the same partition, then recompute the recipe and fit from that split. Save both sets of person identifiers. A row-based split answers a different question if the model can recognise features of a returning participant.
+
+```r
+train <- c("A","B","C")
+test <- c("C","D","E")
+c(length(intersect(train,test)),length(setdiff(test,train)))
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Normalising the entire dataset before splitting it, thereby introducing data

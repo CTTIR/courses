@@ -153,6 +153,28 @@ Team B has 1.5 times the observed rate of team A despite the smaller event count
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Distinguish variability between sites from variability within sites" appearance="simple" icon=false}
+**Synthetic example.** Four equal-duration counts at site A are 1, 2, 1 and 2. At site B they are 8, 9, 8 and 9. A pooled variance greater than the mean prompts a request for a negative-binomial model. What can be checked before changing the distribution?
+
+<details>
+<summary>Check the calculation</summary>
+
+The pooled mean is five and the sample variance is about 14.29. Within either site the sample variance is only one third. The pooled spread reflects a large difference in site means. Fit an appropriate site effect first and check residual variation conditional on that model. Four observations per site provide limited evidence about the remaining dispersion.
+
+```r
+a <- c(1,2,1,2)
+b <- a+7
+x <- c(a,b)
+round(c(mean(x),var(x),var(a),var(b)),2)
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Omitting the offset despite differences in the denominators.

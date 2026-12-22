@@ -153,6 +153,30 @@ The standard errors are about 1.26 and 4.20 in response units.
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Check the units of a fitted line" appearance="simple" icon=false}
+**Synthetic example.** An instrument reads 13, 16, 19 and 22 units after 1, 2, 3 and 4 minutes. A colleague refits the same line after recording time in seconds. How should the slope, intercept and fitted value at 150 seconds compare?
+
+<details>
+<summary>Check the calculation</summary>
+
+The slope falls from three units per minute to 0.05 per second. The intercept stays at ten because both clocks start together. At 150 seconds the fitted reading is 17.5. If the reported prediction changes on conversion, inspect the units of the new observation and the fitted slope together.
+
+```r
+t <- 1:4
+y <- 10+3*t
+a <- lm(y~t)
+seconds <- 60*t
+b <- lm(y~seconds)
+unname(c(coef(a)[2],coef(b),predict(b,data.frame(seconds=150))))
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Extrapolating beyond the observed range of X.

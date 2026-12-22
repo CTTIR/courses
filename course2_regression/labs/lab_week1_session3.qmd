@@ -169,6 +169,28 @@ The fitted differences are 6, 4 and 1. The recentered group coefficient would be
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Explain a coefficient that changes sign" appearance="simple" icon=false}
+**Synthetic example.** Four batches have input levels 1, 2, 3 and 4, with outputs 12, 14, 8 and 10. The first pair used machine A and the second used machine B. Compare the pooled straight line with a model allowing each machine its own intercept.
+
+<details>
+<summary>Check the calculation</summary>
+
+Output rises by two per input unit within each machine, while the pooled slope is negative. The higher inputs were all assigned to the machine with the lower output level. Report the adjusted slope alongside the allocation pattern. Neither machine was observed across the whole input range, so a common slope remains an assumption.
+
+```r
+x <- 1:4
+y <- c(12,14,8,10)
+machine <- gl(2,2)
+unname(c(coef(lm(y~x))[2],coef(lm(y~x+machine))[2]))
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Interpreting an adjusted coefficient as a population-level causal effect

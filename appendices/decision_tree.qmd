@@ -129,3 +129,24 @@ The 108 runs yield 18 person-level contrasts for the paired analysis.
 :::
 ::::
 :::::
+
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Trace a pairing decision before choosing a test" appearance="simple" icon=false}
+**Synthetic example.** A records team finds two columns of six measurements. One column comes from before a software update and one from afterwards. They have six distinct identifiers each, but only four identifiers occur in both. Can a flowchart branch directly to a paired comparison?
+
+<details>
+<summary>Check the calculation</summary>
+
+Only four complete pairs are available. Two records in each period have no partner. A paired analysis of those four changes answers a question about returning units. Matching by row position would invent two pairs and could also misalign the rest. Establish how the units were selected and why some appear once before choosing a method.
+
+```r
+a <- 1:6
+b <- 3:8
+c(length(intersect(a,b)),length(setdiff(a,b)),length(setdiff(b,a)))
+```
+
+</details>
+:::
+::::
+:::::

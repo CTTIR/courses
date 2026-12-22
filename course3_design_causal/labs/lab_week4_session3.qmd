@@ -147,6 +147,29 @@ The indirect difference is 2 with standard error about 2.24. Shared comparator p
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Identify the trial that connects two comparisons" appearance="simple" icon=false}
+**Synthetic example.** A network includes trials comparing A with B, B with C, C with D and A with C. Imagine excluding each trial separately. Which single exclusion prevents estimation of the relative effect of D and A from the remaining comparisons?
+
+<details>
+<summary>Check the calculation</summary>
+
+Removing C against D isolates D. Removing any one edge of the triangle among A, B and C still leaves a path from A to D. This check locates the one study on which every contrast involving D depends. The existence of a path alone cannot show whether the populations justify combining the evidence.
+
+```r
+edges <- rbind(c(1,2),c(2,3),c(3,4),c(1,3))
+sapply(1:4,function(i){m <- diag(4)
+m[edges[-i,]] <- 1
+m <- m+t(m)
+as.integer((m %*% m %*% m)[1,4]>0)})
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Interpreting SUCRA as an effect size.

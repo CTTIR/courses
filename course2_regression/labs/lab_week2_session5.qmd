@@ -149,6 +149,27 @@ The starting curve gives 20, 40 and 60 at inputs 1, 3 and 9.
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Check which observations a fitted decay curve misses" appearance="simple" icon=false}
+**Synthetic example.** A decay model predicts 64, 32, 16 and 8 units at times zero through three. The instrument instead records 68, 36, 20 and 12. Would changing the starting amount while keeping the same halving time remove the pattern?
+
+<details>
+<summary>Check the calculation</summary>
+
+Every residual is plus four. Raising the starting amount from 64 to 68 makes the first fitted value agree but changes the next predictions by two units, one unit and half a unit respectively. Inspect a blank measurement and compare a model with a constant background. More late observations would help distinguish a background from a slower second decay.
+
+```r
+time <- 0:3
+y <- c(68,36,20,12)
+c(y-64*.5^time,y-68*.5^time)
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Selecting starting values that lead the optimiser to a local minimum.

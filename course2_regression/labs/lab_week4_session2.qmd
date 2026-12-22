@@ -175,6 +175,29 @@ Correlation is one, mean bias is three units and the difference standard deviati
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Evaluate the effect of merging labels" appearance="simple" icon=false}
+**Synthetic example.** Two coders use categories A, B and C for six tickets. One records A, A, B, B, C, C and the other B, B, A, A, C, C. What happens to unweighted kappa if A and B are combined?
+
+<details>
+<summary>Check the calculation</summary>
+
+Initially the coders agree on two tickets. Their equal category frequencies also imply two agreements by chance, so kappa is zero. After combining A and B all six tickets agree and kappa is one. The new coding system can distinguish C from the rest. The result gives no evidence that the coders can separate A from B.
+
+```r
+x <- rep(1:3,each=2)
+y <- rep(c(2,1,3),each=2)
+kap <- function(a,b){p <- sum(prop.table(table(a))*prop.table(table(b)))
+(mean(a==b)-p)/(1-p)}
+c(kap(x,y),kap(x==3,y==3))
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Reporting percentage agreement in place of kappa.

@@ -152,6 +152,29 @@ The average saving is two units with a standard error of about 0.577.
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Look for confounding between position and treatment" appearance="simple" icon=false}
+**Synthetic example.** In each of four blocks an experimenter always uses treatment A in position one and B in position two. The response is three units higher in position two in every block. Can a model containing both treatment and position identify their separate contributions?
+
+<details>
+<summary>Check the calculation</summary>
+
+The indicator columns are identical. The observations identify a difference of three units, but no unique allocation of that difference to treatment and position. Adding further blocks with the same order will preserve this ambiguity. Randomise the order within blocks and check that both orders occur before fitting a model with both effects.
+
+```r
+b <- gl(4,2)
+pos <- rep(c(0,1),4)
+trt <- pos
+x <- model.matrix(~b+pos+trt)
+c(ncol(x),qr(x)$rank)
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Applying a two-sample *t*-test without accounting for the paired observations.

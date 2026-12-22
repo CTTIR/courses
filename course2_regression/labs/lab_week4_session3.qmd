@@ -153,6 +153,27 @@ The estimate is approximately 0.533. The small final risk set matters when inter
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Area under a survival curve up to a fixed horizon" appearance="simple" icon=false}
+**Synthetic example.** A machine survival estimate is one from day zero to day two, 0.8 from day two to day five and 0.6 from day five to day eight. How many operating days per machine does the curve imply over the first eight days?
+
+<details>
+<summary>Check the calculation</summary>
+
+Multiply each interval width by its survival level. The three rectangles have areas of two, 2.4 and 1.8 days, giving a restricted mean of 6.2 days. Survival never falls to one half during observation, so the median is unavailable. The restricted mean uses the supported eight days without extrapolating a tail.
+
+```r
+d <- diff(c(0,2,5,8))
+area <- d*c(1,.8,.6)
+c(area,sum(area))
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Describing median survival as "undefined" when the median has not been

@@ -153,6 +153,28 @@ The final eight reports cover six studies. Counting them as eight independent es
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Trace the records that need adjudication" appearance="simple" icon=false}
+**Synthetic example.** Two reviewers screen the same 100 records. Both include eight, the first alone includes six and the second alone includes four. A coordinator reports 90% agreement. How much work remains if every disagreement requires a third opinion?
+
+<details>
+<summary>Check the calculation</summary>
+
+The reviewers agree on eight inclusions and 82 exclusions. Ten records need adjudication. Among the 18 records that at least one reviewer would retain, more than half are disputed. A duplicate list of the decisions and a log of exclusion reasons make it possible to review the specific criteria that divided the reviewers.
+
+```r
+shared <- 8
+disputed <- 6+4
+either <- shared+disputed
+c(100-either,disputed,either,round(disputed/either,3))
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Conducting ad hoc searches that cannot be reproduced.

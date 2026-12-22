@@ -172,6 +172,26 @@ The cumulative odds ratios are 3 and about 1.71. Sampling variation can contribu
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Recover category probabilities from a cumulative table" appearance="simple" icon=false}
+**Synthetic example.** An ordinal model for four ordered levels gives cumulative probabilities of 0.15, 0.55 and 0.90 at the first three boundaries. A dashboard displays those values as the probabilities of individual categories. What should replace them?
+
+<details>
+<summary>Check the calculation</summary>
+
+Take consecutive differences after adding endpoints zero and one. The four probabilities are 0.15, 0.40, 0.35 and 0.10. A basic export test checks that they are nonnegative and sum to one. If the cumulative estimates cross, investigate the model or the ordering of its output columns before drawing a stacked probability plot.
+
+```r
+x <- diff(c(0,.15,.55,.90,1))
+round(c(x,sum(x)),4)
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Reporting the odds ratio alone without assessing the proportional-odds

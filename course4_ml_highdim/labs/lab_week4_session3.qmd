@@ -180,6 +180,26 @@ The row-level mean is 2.6. The equally weighted person-level mean is 5.
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Decompose a mean count across cells" appearance="simple" icon=false}
+**Synthetic example.** One column of a toy count matrix contains 0, 0, 0 and 8 across four cells. A second contains 2, 2, 2 and 2. Both column means equal two. Which summaries would reveal what differs between the columns?
+
+<details>
+<summary>Check the calculation</summary>
+
+For the first column the positive fraction is one quarter and the average positive count is eight. In the second the fraction is one and the conditional mean is two. Multiplying each fraction by its conditional mean recovers the overall mean. These four observations illustrate the arithmetic without establishing why any count was zero.
+
+```r
+m <- cbind(c(0,0,0,8),rep(2,4))
+apply(m,2,function(x)c(mean(x>0),mean(x[x>0]),mean(x)))
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Clustering before QC, with apoptotic cells and empty droplets clustering

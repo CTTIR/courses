@@ -146,6 +146,26 @@ The weighted means are 3.2 and approximately 4.18.
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Pool a ratio on the scale used to estimate it" appearance="simple" icon=false}
+**Synthetic example.** Two independent studies estimate rate ratios of 0.5 and 2. Their log rate ratios have equal standard errors. What pooled rate ratio results from equally weighting the log estimates and transforming back?
+
+<details>
+<summary>Check the calculation</summary>
+
+The log estimates have the same size and opposite signs. Their average is zero, giving a rate ratio of one. An arithmetic average of the two ratios gives 1.25. Exponentiating an average log ratio produces a geometric mean. Even an exact cancellation leaves open why the two studies disagree in direction.
+
+```r
+rr <- c(.5,2)
+c(mean(log(rr)),exp(mean(log(rr))),mean(rr))
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Pooling estimates with a fixed-effect model despite genuine between-study heterogeneity.

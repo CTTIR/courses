@@ -220,6 +220,27 @@ The average reduction is two seconds and its paired standard error is about 0.57
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Follow an incomplete pair into the estimate" appearance="simple" icon=false}
+**Synthetic example.** Three workers record times of 10, 12 and 30 minutes before a change. The first two record 8 and 11 minutes afterwards. The third is absent. What improvement would a paired analysis estimate, and why does subtracting the two available sample means give another number?
+
+<details>
+<summary>Check the calculation</summary>
+
+The complete pairs save two minutes and one minute, averaging 1.5. Subtracting the available means gives about 7.83 minutes because the worker with the longest initial time contributes only to the baseline mean. The paired calculation describes the two returning workers. It cannot determine the change for the absent worker.
+
+```r
+a <- c(10,12,30)
+b <- c(8,11,NA)
+round(c(mean(a-b,na.rm=TRUE),mean(a)-mean(b,na.rm=TRUE)),2)
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Analysing paired observations with an independent-samples *t*-test and thereby losing power.

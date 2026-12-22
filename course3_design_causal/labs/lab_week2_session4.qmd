@@ -171,6 +171,27 @@ The marginal odds ratio is about 1.52. The conditional odds ratio is two in each
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Distinguish a typical cluster from a typical record" appearance="simple" icon=false}
+**Synthetic example.** One school has two participants and both meet the outcome. Another school has eight participants and two meet it. Which rates describe a participant drawn uniformly from all records and a school drawn uniformly before selecting a participant from that school?
+
+<details>
+<summary>Check the calculation</summary>
+
+The pooled participant rate is four out of ten. Equal school weights give the average of one and one quarter, or 62.5%. The distinction matters when cluster size is associated with outcome risk. Specify how the target population is sampled before interpreting a marginal estimate or choosing cluster weights.
+
+```r
+n <- c(2,8)
+events <- c(2,2)
+100*c(sum(events)/sum(n),mean(events/n))
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Comparing GLMM and GEE coefficients as estimates of the same quantity.

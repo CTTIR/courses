@@ -176,6 +176,26 @@ The weights are 20, 2 and 1.25. The first record carries about 86% of their tota
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Check what trimming does to the target population" appearance="simple" icon=false}
+**Synthetic example.** Six observations have estimated treatment probabilities of 0.02, 0.10, 0.20, 0.70, 0.90 and 0.99. The plan retains the closed interval from 0.10 to 0.90. A sensitivity analysis uses strict inequalities. How many observations remain in each analysis?
+
+<details>
+<summary>Check the calculation</summary>
+
+The prespecified inclusive rule retains four observations, while strict bounds retain two. Print the identifiers removed by each rule and compare the covariate distributions before and after trimming. The treatment comparison now describes a restricted population. An apparent increase in precision cannot establish that the answer still applies to people outside the overlap region.
+
+```r
+p <- c(.02,.10,.20,.70,.90,.99)
+c(sum(p>=.10 & p<=.90),sum(p>.10 & p<.90))
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Matching with replacement without accounting for repeated use of the same

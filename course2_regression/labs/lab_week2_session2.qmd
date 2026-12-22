@@ -146,6 +146,27 @@ The interaction is five minutes. Averaging the contrasts equally gives −1.5 mi
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Identify the population behind a marginal mean" appearance="simple" icon=false}
+**Synthetic example.** For settings A and B, a machine produces means of 10 and 20 in the morning and 30 and 40 at night. Setting A has nine morning runs and one night run. B has one morning run and nine night runs. What would equal shift weights change?
+
+<details>
+<summary>Check the calculation</summary>
+
+The observed averages are 12 for A and 38 for B. Giving both settings the same mix of shifts produces means of 20 and 30. The difference shrinks from 26 to 10 even though the within-shift differences agree. State which shift distribution the marginal comparison should represent before choosing weights.
+
+```r
+a <- c(10,30)
+b <- c(20,40)
+c(weighted.mean(a,c(9,1)),weighted.mean(b,c(1,9)),mean(a),mean(b))
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Reporting the main effects before assessing the interaction.

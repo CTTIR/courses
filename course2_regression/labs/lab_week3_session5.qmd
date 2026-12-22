@@ -170,6 +170,26 @@ The Brier scores are 0.025 and 0.18125. This ranking example alone cannot establ
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Measure the effect of a tied prediction" appearance="simple" icon=false}
+**Synthetic example.** A test set has two positive cases scored 0.8 and 0.5 and two negative cases scored 0.5 and 0.2. Compute the area under the ROC curve by comparing every positive case with every negative case. How does the tied pair enter the result?
+
+<details>
+<summary>Check the calculation</summary>
+
+The higher positive score wins both pairs. The lower positive score wins one and ties the other. Assigning half a win for a tie gives 3.5 wins out of four, or 0.875. Keep the unrounded scores for evaluation because display rounding can create ties that change the ranking statistic in a small test set.
+
+```r
+d <- outer(c(.8,.5),c(.5,.2),"-")
+c(sum(d>0),sum(d==0),mean((d>0)+.5*(d==0)))
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Reporting the AUC obtained in the training data without cross-validation.

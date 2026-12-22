@@ -182,6 +182,28 @@ The selected sample shows a difference of 0.5 even though the population differe
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Choose between two paths through a graph" appearance="simple" icon=false}
+**Synthetic example.** Suppose initial preparation affects both enrolment in a tutoring programme and the final score. Tutoring also increases practice time, which improves the score. Assume these four arrows are the entire graph. What should be adjusted for when estimating the total effect of tutoring?
+
+<details>
+<summary>Check the calculation</summary>
+
+Preparation is a common cause and closes the backdoor path when conditioned on. Practice carries part of the effect of tutoring. Adjusting for practice would block that path. As a numerical check, suppose tutoring adds two practice hours and each hour adds three score units, with no direct effect. The implied total change is six units.
+
+```r
+hours <- 2
+per_hour <- 3
+direct <- 0
+c(hours*per_hour+direct,direct)
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Selecting "every variable we measured" for adjustment.

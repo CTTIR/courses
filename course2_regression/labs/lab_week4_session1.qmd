@@ -175,6 +175,26 @@ The expected repeat score is 62. Selection alone can produce an average fall of 
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="See what rounding does at a cut point" appearance="simple" icon=false}
+**Synthetic example.** A print shop logs delays of 9.6, 9.9, 10.1 and 10.4 minutes. A late job is one with a delay of at least ten minutes. Does it matter if the dashboard rounds each delay to the nearest minute before applying the rule?
+
+<details>
+<summary>Check the calculation</summary>
+
+Two jobs meet the rule using the original measurements. Rounding first puts all four at ten minutes and marks every job late. The average delay remains exactly ten minutes either way, so a check of the mean would miss the error. Keep the recorded delays and specify which scale the rule applies to.
+
+```r
+x <- c(9.6,9.9,10.1,10.4)
+c(sum(x>=10),sum(round(x)>=10),mean(x),mean(round(x)))
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Dichotomising a variable to avoid evaluating the slope.

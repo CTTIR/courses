@@ -167,6 +167,26 @@ The two distances are 1 and 9. The same observations can merge at very different
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Test whether relabelling a unit changes a cluster" appearance="simple" icon=false}
+**Synthetic example.** Three sites have coordinates A = (0, 0), B = (3, 0) and C = (0, 2). The second variable is converted from metres to centimetres before Euclidean distances are computed. Which site is now closest to A?
+
+<details>
+<summary>Check the calculation</summary>
+
+C starts two units from A, compared with three for B. After conversion C is 200 units away on the raw scale and B is closest. Linkage decisions can therefore change even though the sites are unchanged. Choose weights or a scaling rule with a scientific rationale and repeat the clustering under another defensible rule.
+
+```r
+d <- function(k) as.numeric(dist(rbind(c(0,0),c(3,0),c(0,2*k))))[1:2]
+c(d(1),d(100))
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Treating the partition obtained by k-means as ground truth. The partition is

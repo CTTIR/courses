@@ -167,6 +167,27 @@ The forecasts are 6, about 8.67 and 9. The mean absolute error is about 4.11.
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Recover the seasonal pattern after differencing" appearance="simple" icon=false}
+**Synthetic example.** Monthly orders are 10, 14 and 9 in the first quarter of last year and 13, 17 and 12 in the corresponding months this year. A colleague reports no trend because the month-to-month changes look identical. What comparison would reveal the change?
+
+<details>
+<summary>Check the calculation</summary>
+
+The two sequences have identical first differences of four and minus five. Comparing each month with the same month a year earlier gives three additional orders throughout the quarter. Carry the month labels into the calculation. With only these two quarters, a persistent trend and a one-time increase are still compatible with the observations.
+
+```r
+a <- c(10,14,9)
+b <- c(13,17,12)
+c(diff(a),diff(b),b-a)
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Fitting a daily ARIMA model to data with weekly seasonality without

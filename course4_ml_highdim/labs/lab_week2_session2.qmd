@@ -165,6 +165,27 @@ The contributions sum to one and offset the baseline, giving log odds of zero an
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Compare explanations against the same reference" appearance="simple" icon=false}
+**Synthetic example.** One explanation reports a baseline prediction of 50 and a contribution of 12 for a feature. A second uses a baseline of 57 and reports five. All other contributions sum to zero. Has the model necessarily become less dependent on the feature?
+
+<details>
+<summary>Check the calculation</summary>
+
+Both explanations reconstruct 62. The reference population has changed, so the change in contribution could arise even with the same model. Match the background population, output scale and treatment of dependent features before comparing contributions. The two decompositions alone cannot establish how the prediction would change under an intervention.
+
+```r
+baseline <- c(50,57)
+effect <- c(12,5)
+c(baseline+effect,diff(effect))
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Interpreting SHAP values as estimates of causal effects.

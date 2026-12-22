@@ -153,6 +153,26 @@ The smooth uses about 99% of its available degrees of freedom. This fraction mot
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Read a smooth on the scale of the outcome" appearance="simple" icon=false}
+**Synthetic example.** A GAM with a log link estimates the smooth contribution at two input values as minus 0.2 and plus 0.3. All other contributions stay fixed. Is the difference of 0.5 an increase of half a unit in the expected outcome?
+
+<details>
+<summary>Check the calculation</summary>
+
+The difference is on the log scale. Exponentiating gives a ratio of about 1.65. With a starting mean of four, the second mean is about 6.59. An uncertainty interval needs the covariance of the two fitted values. Subtracting separate pointwise interval endpoints would ignore their dependence.
+
+```r
+d <- .3-(-.2)
+round(c(exp(d),4*exp(d)),2)
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Restricting the smooth by choosing too small a value of `k`.

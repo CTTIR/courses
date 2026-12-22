@@ -170,6 +170,26 @@ The fitted means are 52 and 58. Equal raw means need not give equal random-inter
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Separate the prediction for a new group" appearance="simple" icon=false}
+**Synthetic example.** A mixed model gives an intercept of 20, a slope of two per hour and an estimated random intercept of minus three for laboratory A. At hour four, what should a prediction for A and a population-level prediction show? What remains uncertain for a new laboratory?
+
+<details>
+<summary>Check the calculation</summary>
+
+Laboratory A has a fitted mean of 25, while the fixed effects give 28. For an unseen laboratory the fitted deviation for A provides no direct evidence of its deviation. A prediction interval for a future measurement in a new laboratory should reflect both between-laboratory variation and variation within a laboratory.
+
+```r
+fixed <- 20+2*4
+c(fixed-3,fixed)
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Testing random effects with REML-based LRTs without refitting the models.

@@ -195,6 +195,27 @@ Pearson correlation is about 0.725 while the rank correlation is exactly one.
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Detect a reversal after combining sites" appearance="simple" icon=false}
+**Synthetic example.** Three learners at one site practise for 1, 2 and 3 hours and score 8, 9 and 10. At another site three other learners practise for 6, 7 and 8 hours and score 1, 2 and 3. What relationship appears when the site labels are dropped?
+
+<details>
+<summary>Check the calculation</summary>
+
+Both sites have perfect positive correlations within their three observations. Combining them gives a Pearson correlation of about minus 0.86 and a Spearman correlation of about minus 0.54. The site with longer practice times also has much lower scores. Colouring the scatterplot by site makes this distinction visible before anyone interprets a pooled association as a change within a site.
+
+```r
+x <- c(1:3,6:8)
+y <- c(8:10,1:3)
+round(c(cor(x[1:3],y[1:3]),cor(x[4:6],y[4:6]),cor(x,y),cor(x,y,method="spearman")),2)
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Reporting Pearson's *r* for a clearly curvilinear relationship.

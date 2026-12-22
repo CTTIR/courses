@@ -170,6 +170,27 @@ The adjusted p-values are 0.04, 0.045, 0.045, 0.10 and 0.30.
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Average discovery errors across simulation runs" appearance="simple" icon=false}
+**Synthetic example.** A simulation with known truth makes one discovery in its first run and nine in its second. The first is false and all nine in the other run are true. A third run has no discoveries. How does an empirical false discovery rate differ from the proportion obtained by pooling all discoveries?
+
+<details>
+<summary>Check the calculation</summary>
+
+The false discovery proportions are one, zero and zero. By convention a run with no discoveries contributes zero. Their average is one third. Pooling yields only one false discovery in ten because it gives the second run nine times the weight of the first and omits the third. The two calculations target different summaries.
+
+```r
+r <- c(1,9,0)
+v <- c(1,0,0)
+round(c(v/pmax(r,1),mean(v/pmax(r,1)),sum(v)/sum(r)),3)
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Using nominal *p* < 0.05 thresholds to report the results of a high-dimensional screen.

@@ -141,6 +141,29 @@ The average of A and B exceeds control by six units, with both methods contribut
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Read the reference level without changing the model" appearance="simple" icon=false}
+**Synthetic example.** Three group means are 8, 11 and 15 for A, B and C. A model uses treatment coding with A as reference. How do the intercept and coefficients change when C becomes the reference, and what happens to the fitted means?
+
+<details>
+<summary>Check the calculation</summary>
+
+With A as reference, the intercept is eight and the differences are three and seven. With C as reference, the intercept is fifteen and the differences are minus seven and minus four. The fitted means stay fixed. Identify the reference category before interpreting a coefficient table or comparing it with a named contrast.
+
+```r
+g <- factor(rep(LETTERS[1:3],each=2))
+y <- c(7,9,10,12,14,16)
+f <- lm(y~g)
+h <- lm(y~relevel(g,"C"))
+unname(round(c(coef(f),coef(h),max(abs(fitted(f)-fitted(h)))),6))
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Reporting a significant *F*-test without identifying the contrasts

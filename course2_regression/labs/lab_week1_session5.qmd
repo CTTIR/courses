@@ -173,6 +173,27 @@ The precision-weighted mean is 10.6. Weighting by inverse standard deviation wou
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Identify what a sandwich correction leaves alone" appearance="simple" icon=false}
+**Synthetic example.** An unweighted regression fits a straight line to four observations. A coauthor says that changing from the conventional covariance matrix to HC0 will make the line less sensitive to an extreme response. Use inputs 1 to 4 and responses 2, 4, 6 and 20 to check the claim.
+
+<details>
+<summary>Check the calculation</summary>
+
+HC0 changes the estimated covariance of the coefficients while retaining the fitted least-squares line. The four-point slope is 5.6. Leaving the last point out gives two. Report that sensitivity separately. If the goal is to limit the influence of large residuals on the fit, compare a robust fitting method and describe its target.
+
+```r
+x <- 1:4
+y <- c(2,4,6,20)
+c(unname(coef(lm(y~x))[2]),unname(coef(lm(y[-4]~x[-4]))[2]))
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Fitting the model with `rlm` and testing coefficients with conventional OLS

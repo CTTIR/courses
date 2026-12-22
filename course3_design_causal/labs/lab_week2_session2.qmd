@@ -157,6 +157,27 @@ The pooled standard error is about 1.26. The individual standard errors of 0.5 o
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Catch an inconsistency in a derived variable" appearance="simple" icon=false}
+**Synthetic example.** Two completed datasets give a rectangle dimensions of 2 by 8 and 6 by 4, respectively. Its area is derived from the completed dimensions. A student calculates the area from the pooled mean width and mean height. Does this give the same answer?
+
+<details>
+<summary>Check the calculation</summary>
+
+The completed areas are 16 and 24, giving a mean of 20. The product of the mean dimensions gives 24. Derive the area within each completed dataset, then fit the intended analysis there. For inference, retain both the estimate and its sampling variance in every fit before pooling.
+
+```r
+w <- c(2,6)
+h <- c(8,4)
+c(w*h,mean(w*h),mean(w)*mean(h))
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Using incompatible models to impute the outcome and the covariates

@@ -183,6 +183,28 @@ The expectation is four labels and the observed-to-expected ratio is 1.5.
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Move two labels along a ranked list" appearance="simple" icon=false}
+**Synthetic example.** A library ranks six titles by demand. Two are on a reading list. Starting at zero, add one half for a listed title and subtract one quarter otherwise. Compare ranks one and two with ranks five and six. What happens to the largest absolute departure from zero and its sign?
+
+<details>
+<summary>Check the calculation</summary>
+
+The first arrangement reaches plus one after the second title. The other reaches minus one after the fourth. Both walks end at zero and both include exactly two listed titles. The signed extreme records where those titles sit in the ranking. A null distribution is still needed before treating either pattern as surprising.
+
+```r
+walk <- function(j)cumsum(ifelse(1:6 %in% j,.5,-.25))
+a <- walk(1:2)
+b <- walk(5:6)
+c(max(a),min(b),a[6],b[6])
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Specifying the entire genome as the ORA universe when only a subset was

@@ -182,6 +182,27 @@ The hidden layer has 104 parameters and the output has nine, giving a total of 1
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Trace a feature scale through the first layer" appearance="simple" icon=false}
+**Synthetic example.** A neuron receives the same length twice, once in metres and once in centimetres. Its weight is 0.4 and its bias is minus one. For three metres, compare the pre-activation before and after the unit change if the weight is left untouched. What weight restores the original result?
+
+<details>
+<summary>Check the calculation</summary>
+
+The pre-activation rises from 0.2 to 119 when the input changes from three to 300. Dividing the weight by 100 restores 0.2. Save units and preprocessing parameters with the fitted network. A model file can load successfully while producing unintended values if the receiving system interprets its inputs differently.
+
+```r
+x <- c(3,300,300)
+w <- c(.4,.4,.004)
+round(w*x-1,4)
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Fitting a deep MLP to a small tabular dataset and reporting the training

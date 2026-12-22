@@ -158,6 +158,28 @@ The residuals are 0, 0 and −1. The last row falls short by one unit.
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Read a delayed transition in a compartment diagram" appearance="simple" icon=false}
+**Synthetic example.** An information campaign uses a simple compartment model. Each day six people hear a message and two stop sharing it. A model with an intermediate waiting group allows only three people from that group to start sharing today. How much does the active group change under immediate and delayed entry?
+
+<details>
+<summary>Check the calculation</summary>
+
+Immediate entry adds six and removes two, a net increase of four. With the waiting group, only three enter active sharing, so the increase is one. The other change is a net gain of three in the waiting group. The distinction between an incoming flow and the stock of active people is the same one represented by an extra compartment in SEIR.
+
+```r
+incoming <- 6
+leave <- 2
+move <- 3
+c(incoming-leave,move-leave,incoming-move)
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Interpreting the trajectories of an SIR model as forecasts rather than as scenarios.

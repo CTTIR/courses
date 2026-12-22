@@ -174,6 +174,28 @@ The break-even probability is 0.30. A tiny computed residual near zero is roundi
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Compare a decision rule with a default policy" appearance="simple" icon=false}
+**Synthetic example.** In 100 synthetic records there are 30 target events. A rule flags 24 of them and 30 other records. At a threshold probability of 0.2, what is the gain in net benefit compared with flagging everyone?
+
+<details>
+<summary>Check the calculation</summary>
+
+The false positive weight is 0.2 divided by 0.8, or one quarter. The rule has net benefit 0.165 and flagging everyone gives 0.125. The gain is 0.04, equivalent to four additional true positives per 100 at the stated exchange rate. It does not imply four extra observed cases because the rule misses six events.
+
+```r
+w <- .2/.8
+rule <- (24-30*w)/100
+all_flag <- (30-70*w)/100
+c(w,rule,all_flag,rule-all_flag)
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Reporting the NRI without an interval or the context of a decision-curve analysis.

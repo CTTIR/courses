@@ -180,6 +180,26 @@ The observed squared errors are 0.04 and 0.09. The third record has no directly 
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Check whether a survival curve can be interpreted" appearance="simple" icon=false}
+**Synthetic example.** A prediction system returns survival probabilities of 0.91, 0.83 and 0.87 at months three, six and nine for the same unit using the same baseline information. Does each probability lying between zero and one establish that the output is valid?
+
+<details>
+<summary>Check the calculation</summary>
+
+An ordinary survival curve must be nonincreasing. The last two values would imply minus four percentage points of event probability between months six and nine. Check the horizon order and whether separate models supplied the estimates. Predictions updated with new information at different times require a different comparison because their conditioning sets change.
+
+```r
+s <- c(.91,.83,.87)
+round(c(-diff(s),sum(diff(s)>0)),4)
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Assuming proportional hazards in every Cox model. This assumption is often

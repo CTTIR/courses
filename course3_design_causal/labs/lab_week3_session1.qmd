@@ -188,6 +188,27 @@ Eight person-days belong to the unexposed interval and twelve to the exposed int
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Decide who is still eligible at a landmark" appearance="simple" icon=false}
+**Synthetic example.** A study asks whether a recorded status at day 30 predicts a later event. Five people have last observed days 12, 24, 45, 70 and 82. The first person experienced the event and the second was lost before day 30. How many can enter a day-30 analysis with known status?
+
+<details>
+<summary>Check the calculation</summary>
+
+Only three are still observed and event-free at the landmark. Their follow-up after the landmark is 15, 40 and 52 days. Define the status from information available by day 30. The resulting comparison concerns people who reached that day under observation and cannot be extended automatically to everyone enrolled at baseline.
+
+```r
+last <- c(12,24,45,70,82)
+keep <- last>30
+c(sum(keep),last[keep]-30)
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Assigning exposure status for the entire follow-up on the basis of events

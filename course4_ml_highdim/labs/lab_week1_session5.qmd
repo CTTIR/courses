@@ -163,6 +163,27 @@ The first embedding retains 60% of the neighbours and the second retains 80%.
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Compare maps after a rotation" appearance="simple" icon=false}
+**Synthetic example.** Three embedded samples sit at (0, 0), (3, 0) and (0, 4). A second map rotates every point by a quarter turn around the origin. A reader interprets the altered horizontal coordinates as evidence that the biological order has reversed. How can you check?
+
+<details>
+<summary>Check the calculation</summary>
+
+All three pairwise distances remain three, four and five. The axes changed while the triangle retained its shape. Use matched sample identifiers and compare distances or neighbour ranks before interpreting differences. Even perfect agreement after rotation would only establish that these two maps agree, leaving their fidelity to the original measurements open.
+
+```r
+x <- rbind(c(0,0),c(3,0),c(0,4))
+z <- cbind(-x[,2],x[,1])
+c(as.numeric(dist(x)),max(abs(dist(x)-dist(z))))
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Common pitfalls
 
 - Interpreting distances between clusters in a UMAP representation as
